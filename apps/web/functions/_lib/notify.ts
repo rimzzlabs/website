@@ -29,7 +29,13 @@ export async function sendEmail(env: NotifyEnv, email: Email) {
 			attachments: email.attachments && [...email.attachments],
 			react: email.react,
 		})
-		.catch(() => null);
+		.catch((error: unknown) => {
+			console.error("Email send failed:", error);
+			return null;
+		});
+	if (response?.error) {
+		console.error("Resend rejected the email:", response.error);
+	}
 
 	return Boolean(response && !response.error);
 }
