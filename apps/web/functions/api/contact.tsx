@@ -1,3 +1,5 @@
+/** @jsxRuntime automatic */
+/** @jsxImportSource react */
 import { AR, pipe, R } from "@mobily/ts-belt";
 import {
 	type ContactInput,
