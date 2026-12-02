@@ -1,3 +1,5 @@
+/** @jsxRuntime automatic */
+/** @jsxImportSource react */
 import type { Dictionary } from "@rimzzlabs/i18n/en";
 import { en } from "@rimzzlabs/i18n/en";
 import { fill } from "@rimzzlabs/i18n/fill";

@@ -1,3 +1,5 @@
+/** @jsxRuntime automatic */
+/** @jsxImportSource react */
 import { A, AR, pipe, R } from "@mobily/ts-belt";
 import {
 	checkAttachment,

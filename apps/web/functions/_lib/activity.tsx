@@ -1,3 +1,5 @@
+/** @jsxRuntime automatic */
+/** @jsxImportSource react */
 import { O, pipe } from "@mobily/ts-belt";
 import type { GuestbookEntry } from "@rimzzlabs/guestbook/schema";
 import {
