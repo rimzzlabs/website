@@ -659,7 +659,7 @@
 			"get": {
 				"summary": "Get the track that Rizki plays now, or played last",
 				"operationId": "getNowPlaying",
-				"description": "Read from Last.fm. The response is cached for 60 seconds.",
+				"description": "Read from ListenBrainz. The response is cached for 60 seconds.",
 				"responses": {
 					"200": {
 						"description": "The current or last track. The track is null when no data is available.",
@@ -690,7 +690,7 @@
 														"url": {
 															"type": "string",
 															"format": "uri",
-															"description": "The Last.fm page of the track."
+															"description": "The page of the track: the music service it played on, MusicBrainz, or the ListenBrainz profile."
 														},
 														"cover": {
 															"type": ["string", "null"],
