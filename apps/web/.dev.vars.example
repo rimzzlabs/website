@@ -34,8 +34,10 @@ GITHUB_CLIENT_SECRET=
 PAGES_DEPLOY_HOOK_URL=
 
 # --- Now playing widget in the footer (functions/api/now-playing.ts) ---
-# Last.fm API key: https://www.last.fm/api/account/create
-# Connect Spotify in Last.fm settings > Applications, so Last.fm records your
-# plays. If these are empty, the footer hides the widget.
-LASTFM_API_KEY=
-LASTFM_USERNAME=
+# ListenBrainz username: https://listenbrainz.org
+# Connect Spotify in ListenBrainz settings > Music services, so ListenBrainz
+# records your plays. If the username is empty, the footer shows no track.
+LISTENBRAINZ_USERNAME=
+# Optional user token from https://listenbrainz.org/settings/. With it, the
+# Function finds album covers for tracks that ListenBrainz did not map yet.
+LISTENBRAINZ_TOKEN=

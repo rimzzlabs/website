@@ -112,7 +112,7 @@ function NotPlayingCard(props: FooterNowPlayingProps) {
 			<TrackText
 				label={props.copy.notPlaying}
 				title={props.copy.notPlayingBody}
-				detail="Last.fm"
+				detail="ListenBrainz"
 			/>
 		</div>
 	);
