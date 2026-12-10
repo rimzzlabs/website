@@ -1,6 +1,7 @@
 import type { Dictionary } from "@rimzzlabs/i18n/en";
+import { MAYARIN_BOOKING, PROJECTS } from "@/data/projects";
 
-export const NOW_UPDATED_AT = "10/16/2026";
+export const NOW_UPDATED_AT = "12/11/2026";
 
 export const NOW_INTRO_LINKS = {
 	derek: { href: "https://sive.rs", label: "Derek Sivers" },
@@ -12,47 +13,28 @@ export interface NowLink {
 	href: string;
 }
 
-export interface NowItem {
-	label: string;
-	title: string;
-	description: string;
-	links: ReadonlyArray<NowLink>;
+export const NOW_WORK_LINKS: ReadonlyArray<NowLink> = [
+	{ label: "kolosal.ai", href: "https://kolosal.ai" },
+];
+
+function projectLink(key: (typeof PROJECTS)[number]["key"]) {
+	const project = PROJECTS.find((item) => item.key === key);
+	return { label: project?.name ?? key, href: project?.href ?? "" };
 }
 
-export function getNowItems(t: Dictionary): ReadonlyArray<NowItem> {
-	return [
-		{
-			...t.now.work,
-			links: [{ label: "kolosal.ai", href: "https://kolosal.ai" }],
+/** Links for the {placeholders} in the /now prose that do not depend on the page. */
+export function getNowProseLinks(t: Dictionary) {
+	return {
+		mayarin: projectLink("mayarin"),
+		lanjut: projectLink("lanjut"),
+		ayawe: projectLink("ayawe"),
+		bookMayarin: {
+			label: t.now.building.bookMayarin,
+			href: MAYARIN_BOOKING,
 		},
-		{
-			...t.now.building,
-			links: [{ label: "mayarin.xyz", href: "https://mayarin.xyz" }],
+		sourceCode: {
+			label: t.now.site.sourceCode,
+			href: "https://github.com/rimzzlabs/website",
 		},
-		{
-			...t.now.sideProjects,
-			links: [
-				{ label: "lanjut.org", href: "https://lanjut.org" },
-				{
-					label: "github.com/rimzzlabs/absqir",
-					href: "https://github.com/rimzzlabs/absqir",
-				},
-				{
-					label: "github.com/rimzzlabs/ayawe",
-					href: "https://github.com/rimzzlabs/ayawe",
-				},
-			],
-		},
-		{
-			label: t.now.site.label,
-			title: t.now.site.title,
-			description: t.now.site.description,
-			links: [
-				{
-					label: t.now.site.sourceCode,
-					href: "https://github.com/rimzzlabs/website",
-				},
-			],
-		},
-	];
+	};
 }

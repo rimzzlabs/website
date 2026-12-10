@@ -1,8 +1,15 @@
+export const MAYARIN_BOOKING =
+	"https://calendly.com/ryzxkzky/30min?hide_event_type_details=1&hide_gdpr_banner=1&utm_source=rimzzlabs.com";
+
 export const PROJECTS = [
-	{ key: "mayarin", name: "Mayarin", href: "https://mayarin.xyz" },
+	{
+		key: "mayarin",
+		name: "Mayarin",
+		href: "https://mayarin.xyz",
+		booking: MAYARIN_BOOKING,
+	},
 	{ key: "lanjut", name: "Lanjut", href: "https://lanjut.org" },
 	{ key: "ayawe", name: "Ayawe", href: "https://ayawe.rimzzlabs.com" },
-	{ key: "absqir", name: "Absqir", href: "https://absqir.rimzzlabs.com" },
 ] as const;
 
 export const PROJECT_NOTES: Partial<

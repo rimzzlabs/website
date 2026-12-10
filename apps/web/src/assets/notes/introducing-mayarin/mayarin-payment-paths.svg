@@ -5,14 +5,27 @@
 	aria-label="Tiga cara mendanai pembayaran Mayarin. Orang dengan wallet membayar lewat kontrak PaymentRouter. Siapa pun yang hanya bisa transfer membayar ke alamat deposit khusus per pembayaran. Program atau AI agent membayar dengan otorisasi x402. Ketiganya memakai satu payment intent, satu model status, dan satu ledger."
 >
 	<defs>
-		<marker id="paths-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+		<marker
+			id="paths-arrow"
+			viewBox="0 0 10 10"
+			refX="9"
+			refY="5"
+			markerWidth="7"
+			markerHeight="7"
+			orient="auto"
+		>
 			<path d="M0 0 L10 5 L0 10 z" fill="#38BDF8" />
 		</marker>
 	</defs>
 
 	<rect width="800" height="420" rx="16" fill="#1C1917" />
 
-	<g font-family="system-ui, sans-serif" font-size="11" fill="#78716C" letter-spacing="1">
+	<g
+		font-family="system-ui, sans-serif"
+		font-size="11"
+		fill="#78716C"
+		letter-spacing="1"
+	>
 		<text x="30" y="42">SIAPA YANG BAYAR</text>
 		<text x="270" y="42">CARA DANANYA MASUK</text>
 		<text x="590" y="42">YANG SELALU SAMA</text>
@@ -74,7 +87,16 @@
 	</g>
 
 	<!-- shared box -->
-	<rect x="590" y="60" width="180" height="306" rx="12" fill="#292524" stroke="#FFDD00" stroke-width="2" />
+	<rect
+		x="590"
+		y="60"
+		width="180"
+		height="306"
+		rx="12"
+		fill="#292524"
+		stroke="#FFDD00"
+		stroke-width="2"
+	/>
 	<g font-family="system-ui, sans-serif">
 		<g font-size="14" font-weight="600" fill="#FFDD00">
 			<text x="608" y="160">Satu payment intent</text>
@@ -83,7 +105,14 @@
 		</g>
 	</g>
 
-	<text x="400" y="400" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#A8A29E">
+	<text
+		x="400"
+		y="400"
+		text-anchor="middle"
+		font-family="system-ui, sans-serif"
+		font-size="13"
+		fill="#A8A29E"
+	>
 		Checkout otomatis memilih jalur yang cocok untuk tiap pelanggan.
 	</text>
 </svg>

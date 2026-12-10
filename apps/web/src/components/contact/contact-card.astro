@@ -1,0 +1,47 @@
+---
+import { ArrowUpRightIcon } from "@phosphor-icons/react";
+import { getDictionary, type Locale } from "@rimzzlabs/i18n";
+import { cn } from "cn";
+import { HomeContactMessage } from "@/components/home/home-contact/home-contact-message";
+import { buttonVariants } from "@/components/ui/button";
+import { CONTACT_CALENDAR_HREF } from "@/data/contact";
+
+interface Props {
+  locale: Locale;
+  class?: string;
+}
+
+const props = Astro.props;
+const t = getDictionary(props.locale);
+---
+
+<section
+  id="contact"
+  aria-labelledby="contact-title"
+  class={cn("scroll-mt-20 rounded-xl bg-accent p-6 sm:p-8", props.class)}
+>
+  <p class="font-mono text-xs text-accent-foreground">{t.contactCard.label}</p>
+  <h2
+    id="contact-title"
+    class="pt-2 font-serif text-[1.35em] font-semibold text-balance text-accent-foreground"
+  >
+    {t.contactCard.title}
+  </h2>
+  <p class="pt-1 text-sm/relaxed text-pretty text-accent-foreground">
+    <Fragment set:html={t.contactCard.description} />
+  </p>
+
+  <div class="flex flex-col gap-2 pt-6 sm:flex-row">
+    <a
+      href={CONTACT_CALENDAR_HREF}
+      target="_blank"
+      rel="noopener noreferrer"
+      class={buttonVariants()}
+    >
+      {t.contactCard.book}
+      <ArrowUpRightIcon aria-hidden="true" />
+      <span class="sr-only">{t.common.opensInNewTab}</span>
+    </a>
+    <HomeContactMessage client:visible copy={t.contact} variant="outline" />
+  </div>
+</section>

@@ -14,12 +14,13 @@ import {
 
 interface HomeContactDrawerProps {
 	copy: Dictionary["contact"];
+	variant?: "default" | "outline";
 }
 
 export function HomeContactDrawer(props: HomeContactDrawerProps) {
 	return (
 		<Drawer showSwipeHandle>
-			<DrawerTrigger render={<Button />}>
+			<DrawerTrigger render={<Button variant={props.variant} />}>
 				<ChatCircleTextIcon />
 				{props.copy.trigger}
 			</DrawerTrigger>

@@ -5,14 +5,27 @@
 	aria-label="Three ways to fund a Mayarin payment. A person with a wallet pays through the PaymentRouter contract. Anyone with a plain transfer pays to a per-payment deposit address. A program or AI agent pays with a signed x402 authorization. All three share one payment intent, one status model, and one ledger."
 >
 	<defs>
-		<marker id="paths-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+		<marker
+			id="paths-arrow"
+			viewBox="0 0 10 10"
+			refX="9"
+			refY="5"
+			markerWidth="7"
+			markerHeight="7"
+			orient="auto"
+		>
 			<path d="M0 0 L10 5 L0 10 z" fill="#38BDF8" />
 		</marker>
 	</defs>
 
 	<rect width="800" height="420" rx="16" fill="#1C1917" />
 
-	<g font-family="system-ui, sans-serif" font-size="11" fill="#78716C" letter-spacing="1">
+	<g
+		font-family="system-ui, sans-serif"
+		font-size="11"
+		fill="#78716C"
+		letter-spacing="1"
+	>
 		<text x="30" y="42">WHO PAYS</text>
 		<text x="270" y="42">HOW IT IS FUNDED</text>
 		<text x="590" y="42">WHAT STAYS THE SAME</text>
@@ -74,7 +87,16 @@
 	</g>
 
 	<!-- shared box -->
-	<rect x="590" y="60" width="180" height="306" rx="12" fill="#292524" stroke="#FFDD00" stroke-width="2" />
+	<rect
+		x="590"
+		y="60"
+		width="180"
+		height="306"
+		rx="12"
+		fill="#292524"
+		stroke="#FFDD00"
+		stroke-width="2"
+	/>
 	<g font-family="system-ui, sans-serif">
 		<g font-size="14" font-weight="600" fill="#FFDD00">
 			<text x="608" y="160">One payment intent</text>
@@ -83,7 +105,14 @@
 		</g>
 	</g>
 
-	<text x="400" y="400" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#A8A29E">
+	<text
+		x="400"
+		y="400"
+		text-anchor="middle"
+		font-family="system-ui, sans-serif"
+		font-size="13"
+		fill="#A8A29E"
+	>
 		The hosted checkout picks the path that fits the payer.
 	</text>
 </svg>

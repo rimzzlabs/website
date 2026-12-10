@@ -5,14 +5,27 @@
 	aria-label="How an AI agent pays an invoice or a payment link. First it finds what merchants chose to list. Then it asks for a 402, which quotes the full balance and holds the price for about sixty seconds. Then it signs. If it signs in time, the payment settles and the merchant is credited. If it signs too late, it gets a 410 and asks for a new quote. If another agent paid first, it gets a 409 and is refused."
 >
 	<defs>
-		<marker id="pay-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+		<marker
+			id="pay-blue"
+			viewBox="0 0 10 10"
+			refX="9"
+			refY="5"
+			markerWidth="7"
+			markerHeight="7"
+			orient="auto"
+		>
 			<path d="M0 0 L10 5 L0 10 z" fill="#38BDF8" />
 		</marker>
 	</defs>
 
 	<rect width="800" height="440" rx="16" fill="#1C1917" />
 
-	<g font-family="system-ui, sans-serif" font-size="11" fill="#78716C" letter-spacing="1">
+	<g
+		font-family="system-ui, sans-serif"
+		font-size="11"
+		fill="#78716C"
+		letter-spacing="1"
+	>
 		<text x="30" y="42">1. FIND</text>
 		<text x="290" y="42">2. GET A QUOTE</text>
 		<text x="550" y="42">3. SIGN</text>
@@ -54,13 +67,24 @@
 	</g>
 
 	<!-- outcomes -->
-	<rect x="30" y="248" width="220" height="110" rx="10" fill="#292524" stroke="#FFDD00" stroke-width="2" />
+	<rect
+		x="30"
+		y="248"
+		width="220"
+		height="110"
+		rx="10"
+		fill="#292524"
+		stroke="#FFDD00"
+		stroke-width="2"
+	/>
 	<g fill="#292524" stroke="#44403C" stroke-width="1.5">
 		<rect x="290" y="248" width="220" height="110" rx="10" />
 		<rect x="550" y="248" width="220" height="110" rx="10" />
 	</g>
 	<g font-family="system-ui, sans-serif">
-		<text x="48" y="280" font-size="14" font-weight="600" fill="#FFDD00">Signed in time</text>
+		<text x="48" y="280" font-size="14" font-weight="600" fill="#FFDD00">
+			Signed in time
+		</text>
 		<g font-size="14" font-weight="600" fill="#E7E5E4">
 			<text x="308" y="280">Signed too late: 410</text>
 			<text x="568" y="280">Someone paid first: 409</text>
@@ -78,7 +102,15 @@
 		</g>
 	</g>
 
-	<text x="400" y="404" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#A8A29E">
-		The same invoices and links a person pays through the checkout, paid by an agent over x402.
+	<text
+		x="400"
+		y="404"
+		text-anchor="middle"
+		font-family="system-ui, sans-serif"
+		font-size="13"
+		fill="#A8A29E"
+	>
+		The same invoices and links a person pays through the checkout, paid by an
+		agent over x402.
 	</text>
 </svg>

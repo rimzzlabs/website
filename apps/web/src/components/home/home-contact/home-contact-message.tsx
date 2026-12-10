@@ -5,11 +5,13 @@ import { useMediaQuery } from "@/lib/hooks/use-media-query";
 
 interface HomeContactMessageProps {
 	copy: Dictionary["contact"];
+	variant?: "default" | "outline";
 }
 
 export function HomeContactMessage(props: HomeContactMessageProps) {
 	const desktop = useMediaQuery("(min-width: 48rem)");
 
-	if (desktop) return <HomeContactDialog copy={props.copy} />;
-	return <HomeContactDrawer copy={props.copy} />;
+	if (desktop)
+		return <HomeContactDialog copy={props.copy} variant={props.variant} />;
+	return <HomeContactDrawer copy={props.copy} variant={props.variant} />;
 }
