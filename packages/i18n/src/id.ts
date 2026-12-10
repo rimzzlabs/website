@@ -57,9 +57,11 @@ export const id = {
 		lastUpdated: "Terakhir diperbarui",
 	},
 	home: {
-		seoTitle: "Rizki Citra, Software Engineer",
+		personDescription:
+			"Full-stack engineer di Kolosal AI yang membangun produk berbasis AI, berlatar belakang fintech dan platform trading kripto.",
+		seoTitle: "Rizki Citra, Full-Stack Engineer",
 		seoDescription:
-			"Saya Rizki Citra, software engineer yang membangun infrastruktur frontend di Kolosal AI. Di sini kamu bisa melihat proyek, catatan, dan beberapa foto saya.",
+			"Saya Rizki Citra, software engineer yang membangun produk berbasis AI di Kolosal AI. Di sini kamu bisa melihat proyek, catatan, dan beberapa foto saya.",
 		heroWork:
 			'Saya seorang <em lang="en">remote software engineer</em>. Di {kolosal}, saya menggarap infrastruktur <em lang="en">frontend</em>: <em lang="en">tooling</em> dan fondasi di balik aplikasi tempat orang berkolaborasi dengan akal imitasi.',
 		heroPast:
