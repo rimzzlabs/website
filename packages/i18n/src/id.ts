@@ -377,6 +377,11 @@ export const id = {
 		guestbookSigned: "{count} orang sudah mengisi",
 		guestbookSignedMore: "{count}+ orang sudah mengisi",
 		nowTitle: "Yang sedang saya fokuskan sekarang",
+		nowItems: [
+			"Membangun produk Kolosal AI dari hulu ke hilir",
+			"Ikut mendirikan Mayarin, sudah jalan di mainnet",
+			"Menulis catatan dan merawat Lanjut serta Ayawe",
+		],
 		updated: "Diperbarui {date}",
 		archiveTitle: "{count} tahun membangun sesuatu, tahun demi tahun",
 		archiveDescription: "Pekerjaan, jalan memutar, dan semua di antaranya.",

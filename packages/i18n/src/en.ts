@@ -370,6 +370,11 @@ export const en = {
 		guestbookSigned: "{count} people signed it",
 		guestbookSignedMore: "{count}+ people signed it",
 		nowTitle: "What I'm focused on right now",
+		nowItems: [
+			"Building the product at Kolosal AI, end to end",
+			"Co-founding Mayarin, live on mainnet",
+			"Writing notes and tending Lanjut and Ayawe",
+		],
 		updated: "Updated {date}",
 		archiveTitle: "{count} years of building things, year by year",
 		archiveDescription: "The jobs, the detours, and everything in between.",

@@ -125,10 +125,7 @@ async function localePaths(
 				date: formatDate(undefined, locale)(parsePublishedAt(NOW_UPDATED_AT)),
 			}),
 			title: t.og.nowTitle,
-			items: [t.now.work, t.now.building, t.now.site].map((item) => ({
-				meta: "",
-				text: stripTags(item.title),
-			})),
+			items: t.og.nowItems.map((text) => ({ meta: "", text })),
 			bullets: true,
 			highlight: true,
 		},
