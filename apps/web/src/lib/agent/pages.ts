@@ -12,7 +12,7 @@ import {
 	NOW_WORK_LINKS,
 	type NowLink,
 } from "@/data/now";
-import { PROJECTS } from "@/data/projects";
+import { MAYARIN_BOOKING, PROJECTS } from "@/data/projects";
 import { htmlToMarkdown, richText } from "@/lib/agent/convert";
 import { imageMarkdown } from "@/lib/agent/images";
 import { noteBodyMarkdown } from "@/lib/agent/note-body";
@@ -61,6 +61,9 @@ export function buildHomeMarkdown(locale: Locale, notes: ReadonlyArray<Note>) {
 			const copy = t.home.projects[project.key];
 			return `- [${project.name}](${project.href}) (${htmlToMarkdown(copy.role)}): ${htmlToMarkdown(copy.description)}`;
 		}),
+		`- [${t.home.projectsMore.title}](https://github.com/rimzzlabs): ${t.home.projectsMore.description}`,
+		"",
+		`${t.home.projectMenu.bookCall} (Mayarin): ${MAYARIN_BOOKING}`,
 		"",
 		`## ${t.home.notesTitle}`,
 		"",
