@@ -55,9 +55,11 @@ export const en = {
 		lastUpdated: "Last updated",
 	},
 	home: {
-		seoTitle: "Rizki Citra, Software Engineer",
+		personDescription:
+			"Full-stack engineer at Kolosal AI who builds AI-powered products, with roots in fintech and crypto trading platforms.",
+		seoTitle: "Rizki Citra, Full-Stack Engineer",
 		seoDescription:
-			"I'm Rizki Citra, a software engineer who builds frontend infrastructure at Kolosal AI. Here are my projects, notes, and a few photos.",
+			"I'm Rizki Citra, a software engineer building AI-powered products at Kolosal AI. Here you'll find my projects, notes, and a few photos.",
 		heroWork:
 			"I'm a remote software engineer. At {kolosal}, I work on frontend infrastructure: the tooling and foundations behind the app where people work with large language models.",
 		heroPast:
