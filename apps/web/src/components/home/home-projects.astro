@@ -9,6 +9,8 @@ interface Props {
   locale: Locale;
 }
 
+const GITHUB_URL = "https://github.com/rimzzlabs";
+
 const props = Astro.props;
 const t = getDictionary(props.locale);
 
@@ -16,6 +18,7 @@ const projects = PROJECTS.map((project) => ({
   ...project,
   ...t.home.projects[project.key],
   note: PROJECT_NOTES[project.key],
+  booking: "booking" in project ? project.booking : undefined,
 }));
 ---
 
@@ -49,8 +52,34 @@ const projects = PROJECTS.map((project) => ({
           name={project.name}
           href={project.href}
           note={project.note && localizePath(project.note, props.locale)}
+          booking={project.booking}
         />
       </li>
     ))}
+
+    <li class="group/project relative flex items-baseline gap-4 py-3 border-b transition hover:bg-muted-foreground/2 active:bg-muted-foreground/5">
+      <div class="min-w-0 flex-1">
+        <h3 class="inline-flex items-center gap-1 text-[1.05em] font-medium font-serif">
+          <a
+            href={GITHUB_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-ring"
+          >
+            {t.home.projectsMore.title}
+            <span class="sr-only">{t.common.opensInNewTab}</span>
+          </a>
+          <ArrowUpRightIcon
+            aria-hidden="true"
+            className="size-3.5 text-muted-foreground transition group-hover/project:-translate-y-0.5 group-hover/project:translate-x-0.5"
+          />
+        </h3>
+        <p class="text-sm text-pretty text-muted-foreground">
+          {t.home.projectsMore.description}
+        </p>
+      </div>
+
+      <p class="shrink-0 text-sm text-muted-foreground">@rimzzlabs</p>
+    </li>
   </ul>
 </section>

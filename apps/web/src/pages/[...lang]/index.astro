@@ -8,7 +8,7 @@ import {
   localeStaticPaths,
   localizePath,
 } from "@rimzzlabs/i18n";
-import HomeContact from "@/components/home/home-contact/home-contact.astro";
+import ContactCard from "@/components/contact/contact-card.astro";
 import { HomeContactMessage } from "@/components/home/home-contact/home-contact-message";
 import { HomeGallery } from "@/components/home/home-gallery";
 import HomeProjects from "@/components/home/home-projects.astro";
@@ -120,7 +120,9 @@ const images = await pipe(
 
     <Separator className="mt-10 wrapper" />
 
-    <HomeContact {locale} />
+    <div class="wrapper pt-10">
+      <ContactCard {locale} />
+    </div>
   </main>
 
   <Footer {locale} />

@@ -14,12 +14,13 @@ import {
 
 interface HomeContactDialogProps {
 	copy: Dictionary["contact"];
+	variant?: "default" | "outline";
 }
 
 export function HomeContactDialog(props: HomeContactDialogProps) {
 	return (
 		<Dialog>
-			<DialogTrigger render={<Button />}>
+			<DialogTrigger render={<Button variant={props.variant} />}>
 				<ChatCircleTextIcon />
 				{props.copy.trigger}
 			</DialogTrigger>

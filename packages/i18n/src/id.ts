@@ -63,7 +63,7 @@ export const id = {
 		seoDescription:
 			"Saya Rizki Citra, software engineer yang membangun produk berbasis AI di Kolosal AI. Di sini kamu bisa melihat proyek, catatan, dan beberapa foto saya.",
 		heroWork:
-			'Saya seorang <em lang="en">remote software engineer</em>. Di {kolosal}, saya menggarap infrastruktur <em lang="en">frontend</em>: <em lang="en">tooling</em> dan fondasi di balik aplikasi tempat orang berkolaborasi dengan akal imitasi.',
+			'Saya seorang <em lang="en">remote software engineer</em>. Di {kolosal}, saya membangun produknya dari hulu ke hilir, dari <em lang="en">database</em> sampai layar yang dipakai orang untuk berkolaborasi dengan akal imitasi.',
 		heroPast:
 			'Sebelumnya, saya lebih banyak berkecimpung di dunia <em lang="en">fintech</em>. Di {bitwyre}, saya ikut membangun platform <em lang="en">trading</em> kripto <em lang="en">perpetual futures</em> dan aplikasi <em lang="en">mobile</em> kartu kripto. Di {skyshi}, saya menggarap produk <em lang="en">fintech</em> dan <em lang="en">internal tools</em> untuk banyak klien, dan belajar banyak dari sana.',
 		resume: "CV saya",
@@ -71,6 +71,7 @@ export const id = {
 			label: "Tautan {name}",
 			visit: "Kunjungi {name}",
 			readStory: "Baca ceritanya",
+			bookCall: "Atur jadwal ngobrol",
 			opensInNewTab: ", terbuka di tab baru",
 		},
 		projectsTitle: "Proyek",
@@ -78,9 +79,9 @@ export const id = {
 			"Dari proyek iseng sampai produk besar yang ikut saya bangun.",
 		projects: {
 			mayarin: {
-				role: "Maintainer",
+				role: "Co-Founder",
 				description:
-					"Infrastruktur pembayaran untuk ekonomi lintas negara. Saya membangunnya bersama teman.",
+					'Lapisan kliring pembayaran kripto yang sekarang sudah jalan di <em lang="en">mainnet</em>. Saya mendirikannya bersama teman, dan kami senang sekali bisa ngobrol dengan merchant maupun calon pendukung awal.',
 			},
 			lanjut: {
 				role: "Pembuat",
@@ -92,11 +93,11 @@ export const id = {
 				description:
 					'Tempat menyimpan file .env yang terenkripsi dan <em lang="en">open source</em>. Enkripsinya berjalan di <em lang="en">browser</em> kamu, jadi server tidak bisa membaca isinya.',
 			},
-			absqir: {
-				role: "Pembuat",
-				description:
-					'Aplikasi absensi <em lang="en">open source</em> yang bisa kamu <em lang="en">host</em> sendiri. Cukup satu perintah CLI untuk memasangnya.',
-			},
+		},
+		projectsMore: {
+			title: "Selengkapnya di GitHub",
+			description:
+				"Mau lihat lebih banyak? Proyek dan eksperimen saya yang lain ada di GitHub.",
 		},
 		notesTitle: "Catatan Terbaru",
 		notesDescription:
@@ -105,14 +106,6 @@ export const id = {
 		galleryTitle: "Galeri",
 		galleryDescription:
 			"Potongan momen dari acara, perjalanan, dan keseharian saya.",
-		originLabel:
-			"Ilustrasi animasi Gunung Pulosari di belakang sawah berundak, dengan pohon kelapa, pohon mangga, kerbau, dan SD tempat saya dulu sekolah. Ikut tema situs: siang ada burung dan tupai, malam ada bintang, kunang-kunang, dan burung hantu.",
-		originCaption:
-			"Gunung Pulosari di Pandeglang, Banten, dilihat dari seberang sawah.",
-		contactTitle: "Punya ide menarik?",
-		contactBody:
-			"Saya selalu senang diajak ngobrol soal proyek yang menarik. Kalau kamu punya, jangan ragu menyapa.",
-		scheduleCall: "Jadwalkan obrolan",
 	},
 	contact: {
 		trigger: "Hubungi saya",
@@ -155,6 +148,13 @@ export const id = {
 			messageMin: "Pesan minimal 10 karakter.",
 			messageMax: "Pesan maksimal 2.000 karakter.",
 		},
+	},
+	contactCard: {
+		label: "Ngobrol dengan saya",
+		title: "Mau ngobrol langsung dengan saya?",
+		description:
+			'Kirim pesan atau pilih waktu di kalender pribadi saya, terpisah dari Mayarin. Ceritakan proyek <em lang="en">freelance</em>, tulisan saya yang kamu baca, atau apa pun yang sedang kamu kerjakan.',
+		book: "Pilih waktu dengan saya",
 	},
 	notes: {
 		seoTitle: "Catatan, Rizki Citra",
@@ -314,7 +314,7 @@ export const id = {
 	now: {
 		seoTitle: "Sekarang, Rizki Citra",
 		seoDescription:
-			"Hal yang sedang saya fokuskan: infrastruktur frontend di Kolosal AI, proyek sampingan seperti Mayarin dan Lanjut, catatan berikutnya, dan situs ini.",
+			"Hal yang sedang saya fokuskan: produk di Kolosal AI, Mayarin, beberapa alat open source, catatan, dan situs ini.",
 		title: "Sekarang",
 		intro:
 			"Gambaran singkat tentang apa yang sedang saya tekuni saat ini. Ini adalah halaman /now, ide dari {derek}. Halaman serupa lainnya bisa kamu temukan di {nownownow}.",
@@ -322,39 +322,32 @@ export const id = {
 		sectionLabel: "Yang sedang saya kerjakan",
 		work: {
 			label: "Kerja",
-			title:
-				'Membangun infrastruktur <em lang="en">frontend</em> di Kolosal AI',
+			title: "Membangun produk Kolosal AI dari hulu ke hilir",
 			description:
-				'Sekarang saya jarang mengurus tampilan, lebih banyak mengurus apa yang ada di baliknya: <em lang="en">tooling</em> dan fondasi untuk aplikasi tempat orang berkolaborasi dengan akal imitasi. Sepenuhnya <em lang="en">remote</em>.',
+				'Sekarang kerjaan saya mulai dari skema <em lang="en">database</em> sampai piksel terakhir: API, data, dan layar yang dipakai orang untuk bekerja dengan AI. Makin banyak bagian produk yang jadi urusan saya. Sepenuhnya <em lang="en">remote</em>.',
 		},
 		building: {
 			label: "Membangun",
-			title: "Mayarin, bersama teman",
-			description: "Infrastruktur pembayaran untuk ekonomi lintas negara.",
-		},
-		sideProjects: {
-			label: "Proyek sampingan",
-			title: "Lanjut, Absqir, dan Ayawe",
-			description:
-				'Lanjut adalah aplikasi pembuat CV yang <em lang="en">local-first</em> dan ramah ATS. Absqir adalah aplikasi absensi <em lang="en">open source</em> yang bisa kamu <em lang="en">host</em> sendiri. Ayawe adalah brankas kecil untuk <em lang="en">environment variables</em>, terenkripsi di <em lang="en">browser</em> kamu.',
-		},
-		site: {
-			label: "Situs ini",
-			title: "Mengutak-atik rimzzlabs.com",
-			description:
-				'Desain barunya tayang pada 27 September 2026. Sejak itu, situs ini dapat animasi Gunung Pulosari di kartu kontak, tombol suka di catatan, <em lang="en">scrolling</em> yang lebih halus, dan halaman Inspirasi.',
-			sourceCode: "Source code",
-		},
-		writing: {
-			label: "Tulisan",
-			title: "Catatan dari hal yang saya pelajari",
-			body: "Sejauh ini ada {count} catatan. Yang terbaru berjudul {note}.",
+			body: 'Di luar kerjaan, saya ikut mendirikan {mayarin} bersama teman: lapisan kliring pembayaran kripto yang sekarang sudah jalan di <em lang="en">mainnet</em>. Kami masih di tahap awal dan banyak belajar dari setiap obrolan. Kalau bisnismu mungkin cocok memakainya, atau kamu tertarik mendukung tim kecil seperti kami, kami senang sekali kalau kita bisa {bookMayarin}.',
+			bookMayarin: "atur jadwal ngobrol",
 		},
 		openTo: {
 			label: "Terbuka untuk",
-			title: 'Proyek <em lang="en">freelance</em>, yang menarik tentunya',
-			body: 'Masih ada ruang di meja saya untuk satu proyek lagi. Kalau kamu sedang membangun sesuatu dan butuh bantuan di sisi <em lang="en">frontend</em>, dari UI sampai proses <em lang="en">build</em>, {sayHello}.',
+			body: 'Masih ada ruang di meja saya untuk satu proyek <em lang="en">freelance</em> lagi, yang menarik tentunya. Kalau kamu sedang membangun sesuatu dan butuh bantuan dari UI sampai <em lang="en">database</em>, {sayHello}.',
 			sayHello: "jangan ragu menyapa",
+		},
+		writing: {
+			label: "Tulisan",
+			body: "Saya mencatat hal yang saya pelajari sambil membangun. Sejauh ini ada {count} catatan, dan yang terbaru berjudul {note}.",
+		},
+		sideProjects: {
+			label: "Proyek sampingan",
+			body: 'Ada juga dua alat kecil yang saya garap secara <em lang="en">open source</em>: {lanjut}, pembuat CV yang berjalan sepenuhnya di <em lang="en">browser</em>, dan {ayawe}, brankas yang mengenkripsi isi <em lang="en">.env</em> kamu sebelum keluar dari <em lang="en">browser</em>.',
+		},
+		site: {
+			label: "Situs ini",
+			body: 'Situs ini terus berubah. Belakangan ini, situs ini dapat tombol suka di catatan, <em lang="en">scrolling</em> yang lebih halus, dan halaman Inspirasi. {sourceCode} ada di GitHub.',
+			sourceCode: "Kode sumbernya",
 		},
 	},
 	archive: {
@@ -384,6 +377,11 @@ export const id = {
 		guestbookSigned: "{count} orang sudah mengisi",
 		guestbookSignedMore: "{count}+ orang sudah mengisi",
 		nowTitle: "Yang sedang saya fokuskan sekarang",
+		nowItems: [
+			"Membangun produk Kolosal AI dari hulu ke hilir",
+			"Ikut mendirikan Mayarin, sudah jalan di mainnet",
+			"Menulis catatan dan merawat Lanjut serta Ayawe",
+		],
 		updated: "Diperbarui {date}",
 		archiveTitle: "{count} tahun membangun sesuatu, tahun demi tahun",
 		archiveDescription: "Pekerjaan, jalan memutar, dan semua di antaranya.",

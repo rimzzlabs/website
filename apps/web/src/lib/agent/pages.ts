@@ -3,10 +3,16 @@ import { fill, getDictionary, HTML_LANG, type Locale } from "@rimzzlabs/i18n";
 import { formatISODate, toISODate } from "@rimzzlabs/utils/datetime";
 import type { ImageMetadata } from "astro";
 import { getArchive } from "@/data/archive";
+import { CONTACT_CALENDAR_HREF } from "@/data/contact";
 import { HERO_LINKS } from "@/data/home";
 import { INSPIRATIONS, inspirationDomain } from "@/data/inspiration";
-import { getNowItems, NOW_INTRO_LINKS } from "@/data/now";
-import { PROJECTS } from "@/data/projects";
+import {
+	getNowProseLinks,
+	NOW_INTRO_LINKS,
+	NOW_WORK_LINKS,
+	type NowLink,
+} from "@/data/now";
+import { MAYARIN_BOOKING, PROJECTS } from "@/data/projects";
 import { htmlToMarkdown, richText } from "@/lib/agent/convert";
 import { imageMarkdown } from "@/lib/agent/images";
 import { noteBodyMarkdown } from "@/lib/agent/note-body";
@@ -55,6 +61,9 @@ export function buildHomeMarkdown(locale: Locale, notes: ReadonlyArray<Note>) {
 			const copy = t.home.projects[project.key];
 			return `- [${project.name}](${project.href}) (${htmlToMarkdown(copy.role)}): ${htmlToMarkdown(copy.description)}`;
 		}),
+		`- [${t.home.projectsMore.title}](https://github.com/rimzzlabs): ${t.home.projectsMore.description}`,
+		"",
+		`${t.home.projectMenu.bookCall} (Mayarin): ${MAYARIN_BOOKING}`,
 		"",
 		`## ${t.home.notesTitle}`,
 		"",
@@ -64,11 +73,11 @@ export function buildHomeMarkdown(locale: Locale, notes: ReadonlyArray<Note>) {
 		"",
 		`${fill(t.home.notesMore, { count: notes.length })}: ${siteUrl("/notes", locale)}`,
 		"",
-		`## ${t.home.contactTitle}`,
+		`## ${t.contactCard.title}`,
 		"",
-		htmlToMarkdown(t.home.contactBody),
+		htmlToMarkdown(t.contactCard.description),
 		"",
-		"- Schedule a call: https://cal.com/rimzzlabs",
+		`- ${t.contactCard.book}: ${CONTACT_CALENDAR_HREF}`,
 		`- Feedback on this site: ${siteUrl("/feedback", locale)}`,
 		"",
 		`## ${t.footer.pages}`,
@@ -127,6 +136,21 @@ export async function buildNoteMarkdown(locale: Locale, note: Note) {
 	].join("\n");
 }
 
+function nowSection(
+	label: string,
+	body: string,
+	links: ReadonlyArray<NowLink> = [],
+) {
+	const list = links.map((link) => `- [${link.label}](${link.href})`);
+	return [
+		`## ${label}`,
+		"",
+		body,
+		"",
+		...(list.length > 0 ? [...list, ""] : []),
+	];
+}
+
 export function buildNowMarkdown(
 	locale: Locale,
 	notes: ReadonlyArray<Note>,
@@ -134,6 +158,17 @@ export function buildNowMarkdown(
 ) {
 	const t = getDictionary(locale);
 	const latest = notes[0];
+	const links = {
+		...getNowProseLinks(t),
+		sayHello: {
+			href: `${siteUrl("/now", locale)}#contact`,
+			label: t.now.openTo.sayHello,
+		},
+		note: {
+			href: `${SITE}${latest?.url ?? ""}`,
+			label: latest?.data.title ?? "",
+		},
+	};
 	return [
 		...header(
 			t.now.title,
@@ -145,32 +180,27 @@ export function buildNowMarkdown(
 		"",
 		`${t.now.lastUpdated}: ${updated}`,
 		"",
-		...getNowItems(t).flatMap((item) => [
-			`## ${item.label}: ${htmlToMarkdown(item.title)}`,
-			"",
-			htmlToMarkdown(item.description),
-			"",
-			...item.links.map((link) => `- [${link.label}](${link.href})`),
-			"",
-		]),
-		`## ${t.now.writing.label}: ${htmlToMarkdown(t.now.writing.title)}`,
-		"",
-		richText(fill(t.now.writing.body, { count: notes.length }), {
-			note: {
-				href: `${SITE}${latest?.url ?? ""}/`,
-				label: latest?.data.title ?? "",
-			},
-		}),
-		"",
-		`## ${t.now.openTo.label}: ${htmlToMarkdown(t.now.openTo.title)}`,
-		"",
-		richText(t.now.openTo.body, {
-			sayHello: {
-				href: `${siteUrl("/", locale)}#contact`,
-				label: t.now.openTo.sayHello,
-			},
-		}),
-		"",
+		...nowSection(
+			`${t.now.work.label}: ${htmlToMarkdown(t.now.work.title)}`,
+			htmlToMarkdown(t.now.work.description),
+			NOW_WORK_LINKS,
+		),
+		...nowSection(t.now.building.label, richText(t.now.building.body, links)),
+		...nowSection(t.now.openTo.label, richText(t.now.openTo.body, links)),
+		...nowSection(
+			t.now.writing.label,
+			richText(fill(t.now.writing.body, { count: notes.length }), links),
+		),
+		...nowSection(
+			t.now.sideProjects.label,
+			richText(t.now.sideProjects.body, links),
+		),
+		...nowSection(t.now.site.label, richText(t.now.site.body, links)),
+		...nowSection(
+			`${t.contactCard.label}: ${t.contactCard.title}`,
+			htmlToMarkdown(t.contactCard.description),
+			[{ label: t.contactCard.book, href: CONTACT_CALENDAR_HREF }],
+		),
 	].join("\n");
 }
 

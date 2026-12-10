@@ -6,6 +6,18 @@
 	},
 	"entries": [
 		{
+			"identifier": "urn:air:rimzzlabs.com:doc:llms-txt",
+			"displayName": "llms.txt: who Rizki Citra is and a map of rimzzlabs.com",
+			"type": "text/plain",
+			"url": "https://rimzzlabs.com/llms.txt",
+			"representativeQueries": [
+				"who is Rizki Citra",
+				"what does Rizki Citra do at Kolosal AI",
+				"what is Mayarin and who founded it",
+				"how do I contact Rizki Citra"
+			]
+		},
+		{
 			"identifier": "urn:air:rimzzlabs.com:api:public-api",
 			"displayName": "rimzzlabs.com public API",
 			"type": "application/openapi+json",

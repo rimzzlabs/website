@@ -61,7 +61,7 @@ export const en = {
 		seoDescription:
 			"I'm Rizki Citra, a software engineer building AI-powered products at Kolosal AI. Here you'll find my projects, notes, and a few photos.",
 		heroWork:
-			"I'm a remote software engineer. At {kolosal}, I work on frontend infrastructure: the tooling and foundations behind the app where people work with large language models.",
+			"I'm a remote software engineer. At {kolosal}, I build the product end to end, from the database to the screens people use to work with large language models.",
 		heroPast:
 			"Much of my past work is in fintech. At {bitwyre}, I helped build a crypto perpetual futures trading platform and a crypto card mobile app. At {skyshi}, I worked with many clients on fintech products and internal tools, and I learned a lot along the way.",
 		resume: "My résumé",
@@ -69,6 +69,7 @@ export const en = {
 			label: "{name} links",
 			visit: "Visit {name}",
 			readStory: "Read the story",
+			bookCall: "Set up a call with us",
 			opensInNewTab: ", opens in a new tab",
 		},
 		projectsTitle: "Projects",
@@ -76,9 +77,9 @@ export const en = {
 			"A mix of hobby projects and bigger products I help build.",
 		projects: {
 			mayarin: {
-				role: "Maintainer",
+				role: "Co-Founder",
 				description:
-					"Payments infrastructure for the borderless economy. I build it with a friend.",
+					"A crypto payment clearing layer, now live on mainnet. I co-founded it with a friend, and we would love to hear from merchants and early backers.",
 			},
 			lanjut: {
 				role: "Creator",
@@ -90,25 +91,17 @@ export const en = {
 				description:
 					"An open source vault for your .env files. Your browser encrypts the values, so the server stores only ciphertext.",
 			},
-			absqir: {
-				role: "Creator",
-				description:
-					"Open source attendance you host yourself. One small CLI command sets it up.",
-			},
+		},
+		projectsMore: {
+			title: "More on GitHub",
+			description:
+				"Want to see more? The rest of my projects and experiments live on my GitHub.",
 		},
 		notesTitle: "Latest Notes",
 		notesDescription: "I write about what I learn while I build things.",
 		notesMore: "Want more? Browse all {count} notes",
 		galleryTitle: "Gallery",
 		galleryDescription: "A few moments from events, trips, and everyday life.",
-		originLabel:
-			"An animated illustration of Mount Pulosari behind terraced rice fields, with coconut palms, a mango tree, water buffaloes, and my old elementary school. It follows the site theme: birds and a squirrel by day, stars, fireflies, and an owl by night.",
-		originCaption:
-			"Mount Pulosari in Pandeglang, Banten, seen across the rice fields.",
-		contactTitle: "Got something interesting?",
-		contactBody:
-			"I'm always up for an interesting project or a good conversation. If you have one in mind, say hello.",
-		scheduleCall: "Schedule a call",
 	},
 	contact: {
 		trigger: "Get in touch",
@@ -150,6 +143,13 @@ export const en = {
 			messageMin: "Please write at least 10 characters.",
 			messageMax: "Please keep your message under 2,000 characters.",
 		},
+	},
+	contactCard: {
+		label: "Talk to me",
+		title: "Want to talk with me directly?",
+		description:
+			"Send me a message or book a time on my personal calendar, separate from Mayarin. Tell me about a freelance project, something I wrote, or whatever you are working on.",
+		book: "Book a time with me",
 	},
 	notes: {
 		seoTitle: "Notes, Rizki Citra",
@@ -307,7 +307,7 @@ export const en = {
 	now: {
 		seoTitle: "Now, Rizki Citra",
 		seoDescription:
-			"What I'm focused on right now: frontend infrastructure at Kolosal AI, side projects like Mayarin and Lanjut, my next notes, and this site.",
+			"What I'm focused on right now: the product at Kolosal AI, Mayarin, a few open source tools, my notes, and this site.",
 		title: "Now",
 		intro:
 			"A snapshot of what I'm focused on at this point in my life. It's a /now page, an idea from {derek}. You can find many more on {nownownow}.",
@@ -315,38 +315,32 @@ export const en = {
 		sectionLabel: "What I'm doing now",
 		work: {
 			label: "Work",
-			title: "Building frontend infrastructure at Kolosal AI",
+			title: "Building the product at Kolosal AI, end to end",
 			description:
-				"Fewer screens, more of what sits under them: the tooling and foundations behind the app where people work with large language models. Fully remote.",
+				"These days my work runs from the database schema to the last pixel: the APIs, the data, and the screens people use to work with AI. More of the product is mine to look after now. Fully remote.",
 		},
 		building: {
 			label: "Building",
-			title: "Mayarin, with a friend",
-			description: "Payments infrastructure for the borderless economy.",
-		},
-		sideProjects: {
-			label: "Side projects",
-			title: "Lanjut, Absqir, and Ayawe",
-			description:
-				"Lanjut is a local-first, ATS-friendly resume builder. Absqir is open source attendance you host yourself. Ayawe is a small vault for environment variables, encrypted in your browser.",
-		},
-		site: {
-			label: "This site",
-			title: "Tinkering with rimzzlabs.com",
-			description:
-				"The redesign went live on September 27, 2026. Since then, it got an animated Mount Pulosari on the contact card, hearts on notes, smoother scrolling, and an Inspiration page.",
-			sourceCode: "Source code",
-		},
-		writing: {
-			label: "Writing",
-			title: "Notes on what I learn while I build",
-			body: "{count} notes so far. The latest one is {note}.",
+			body: "On the side, I co-founded {mayarin} with a friend: a crypto payment clearing layer, now live on mainnet. It is still early, and we learn a lot from every conversation. If your business could use it, or you are curious about backing a small team, we would love to {bookMayarin}.",
+			bookMayarin: "set up a call",
 		},
 		openTo: {
 			label: "Open to",
-			title: "Freelance projects, the interesting kind",
-			body: "My desk still has room for one more. If you're building something and want a hand with the frontend, from the UI down to the build, {sayHello}.",
+			body: "My desk still has room for one more freelance project, the interesting kind. If you're building something and want a hand from the UI down to the database, {sayHello}.",
 			sayHello: "say hello",
+		},
+		writing: {
+			label: "Writing",
+			body: "I keep notes on what I learn while I build. There are {count} so far, and the latest is {note}.",
+		},
+		sideProjects: {
+			label: "Side projects",
+			body: "Two small tools also live in the open: {lanjut}, a resume builder that runs entirely in your browser, and {ayawe}, a vault that encrypts your .env values before they leave it.",
+		},
+		site: {
+			label: "This site",
+			body: "This site keeps changing. Lately it got hearts on notes, smoother scrolling, and an Inspiration page. The {sourceCode} is on GitHub.",
+			sourceCode: "source code",
 		},
 	},
 	archive: {
@@ -376,6 +370,11 @@ export const en = {
 		guestbookSigned: "{count} people signed it",
 		guestbookSignedMore: "{count}+ people signed it",
 		nowTitle: "What I'm focused on right now",
+		nowItems: [
+			"Building the product at Kolosal AI, end to end",
+			"Co-founding Mayarin, live on mainnet",
+			"Writing notes and tending Lanjut and Ayawe",
+		],
 		updated: "Updated {date}",
 		archiveTitle: "{count} years of building things, year by year",
 		archiveDescription: "The jobs, the detours, and everything in between.",

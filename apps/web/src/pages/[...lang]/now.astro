@@ -5,16 +5,20 @@ import {
   getDictionary,
   type Locale,
   localeStaticPaths,
-  localizePath,
 } from "@rimzzlabs/i18n";
 import { formatDate, parsePublishedAt } from "@rimzzlabs/utils/datetime";
+import ContactCard from "@/components/contact/contact-card.astro";
 import Footer from "@/components/layouts/footer.astro";
 import NavigationBar from "@/components/layouts/navigation-bar.astro";
 import Root from "@/components/layouts/root.astro";
 import Seo from "@/components/layouts/seo.astro";
 import RichText from "@/components/rich-text.astro";
-import Link from "@/components/ui/link.astro";
-import { getNowItems, NOW_INTRO_LINKS, NOW_UPDATED_AT } from "@/data/now";
+import {
+  getNowProseLinks,
+  NOW_INTRO_LINKS,
+  NOW_UPDATED_AT,
+  NOW_WORK_LINKS,
+} from "@/data/now";
 import { getNotes } from "@/lib/notes";
 
 export function getStaticPaths() {
@@ -32,7 +36,43 @@ const notes = await getNotes(locale);
 const latestNote = notes[0];
 const updatedAt = parsePublishedAt(NOW_UPDATED_AT);
 
-const ITEMS = getNowItems(t);
+const PROSE_LINK_CLASS = "px-0 text-foreground";
+
+function proseLinks(extra: Record<string, { href: string; label: string }>) {
+  const merged = { ...getNowProseLinks(t), ...extra };
+  return Object.fromEntries(
+    Object.entries(merged).map(([key, link]) => [
+      key,
+      { ...link, class: PROSE_LINK_CLASS },
+    ]),
+  );
+}
+
+const sections = [
+  { id: "building", ...t.now.building },
+  { id: "open-to", ...t.now.openTo },
+  ...(latestNote
+    ? [
+        {
+          id: "writing",
+          label: t.now.writing.label,
+          body: fill(t.now.writing.body, { count: notes.length }),
+        },
+      ]
+    : []),
+  { id: "side-projects", ...t.now.sideProjects },
+  { id: "site", ...t.now.site },
+];
+
+const links = proseLinks({
+  sayHello: {
+    href: "#contact",
+    label: t.now.openTo.sayHello,
+  },
+  ...(latestNote && {
+    note: { href: latestNote.url, label: latestNote.data.title },
+  }),
+});
 ---
 
 <Root {locale}>
@@ -56,10 +96,7 @@ const ITEMS = getNowItems(t);
       </p>
 
       <p class="flex items-center gap-2 pt-4 font-mono text-xs text-muted-foreground">
-        <span aria-hidden="true" class="relative flex size-2">
-          <span class="absolute inline-flex size-full rounded-full bg-primary opacity-60 motion-ok:animate-ping"></span>
-          <span class="relative inline-flex size-2 rounded-full bg-primary"></span>
-        </span>
+        <span aria-hidden="true" class="size-2 rounded-full bg-primary"></span>
         {t.now.lastUpdated}
         <time datetime={updatedAt.toISOString()}>
           {formatDate(undefined, locale)(updatedAt)}
@@ -68,87 +105,50 @@ const ITEMS = getNowItems(t);
     </header>
 
     <section class="wrapper pt-12" aria-label={t.now.sectionLabel}>
-      <ul>
-        {ITEMS.map((item) => (
-          <li class="flex flex-col gap-1 border-b py-5 first-of-type:border-t sm:grid sm:grid-cols-[6.75rem_minmax(0,1fr)] sm:items-baseline sm:gap-x-6">
-            <p class="font-mono text-xs text-muted-foreground">{item.label}</p>
-            <div>
-              <h2 class="font-serif text-[1.05em] font-medium text-pretty">
-                <Fragment set:html={item.title} />
-              </h2>
-              <p
-                class="pt-1 text-sm/relaxed text-pretty text-muted-foreground"
-                set:html={item.description}
-              />
-              <p class="flex flex-wrap gap-x-4 gap-y-1 pt-2 text-sm">
-                {item.links.map((link) => (
-                  <a
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1 text-muted-foreground link-underline hover:text-foreground"
-                  >
-                    {link.label}
-                    <ArrowUpRightIcon
-                      aria-hidden="true"
-                      className="size-[1em]"
-                    />
-                    <span class="sr-only">{t.common.opensInNewTab}</span>
-                  </a>
-                ))}
-              </p>
-            </div>
-          </li>
+      <article class="border-b pb-10">
+        <p class="font-mono text-xs text-muted-foreground">
+          {t.now.work.label}
+        </p>
+        <h2 class="pt-3 font-serif text-[1.6em] leading-snug font-semibold text-balance">
+          {t.now.work.title}
+        </h2>
+        <p class="max-w-[60ch] pt-3 text-pretty text-muted-foreground">
+          <Fragment set:html={t.now.work.description} />
+        </p>
+        <p class="pt-3 text-sm">
+          {NOW_WORK_LINKS.map((link) => (
+            <a
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 text-muted-foreground link-underline hover:text-foreground"
+            >
+              {link.label}
+              <ArrowUpRightIcon aria-hidden="true" className="size-[1em]" />
+              <span class="sr-only">{t.common.opensInNewTab}</span>
+            </a>
+          ))}
+        </p>
+      </article>
+
+      <div class="flex max-w-[62ch] flex-col gap-8 pt-10">
+        <h2 class="sr-only">{t.now.sectionLabel}</h2>
+        {sections.map((section) => (
+          <section aria-labelledby={`now-${section.id}`}>
+            <h3
+              id={`now-${section.id}`}
+              class="font-serif text-[1.1em] font-semibold text-pretty"
+            >
+              {section.label}
+            </h3>
+            <p class="pt-1.5 leading-relaxed text-pretty text-muted-foreground">
+              <RichText text={section.body} {links} />
+            </p>
+          </section>
         ))}
+      </div>
 
-        {latestNote && (
-          <li class="flex flex-col gap-1 border-b py-5 sm:grid sm:grid-cols-[6.75rem_minmax(0,1fr)] sm:items-baseline sm:gap-x-6">
-            <p class="font-mono text-xs text-muted-foreground">
-              {t.now.writing.label}
-            </p>
-            <div>
-              <h2 class="font-serif text-[1.05em] font-medium text-pretty">
-                {t.now.writing.title}
-              </h2>
-              <p class="pt-1 text-sm/relaxed text-pretty text-muted-foreground">
-                <RichText
-                  text={fill(t.now.writing.body, { count: notes.length })}
-                  links={{
-                    note: {
-                      href: latestNote.url,
-                      label: latestNote.data.title,
-                      class: "inline px-0 text-foreground",
-                    },
-                  }}
-                />
-              </p>
-            </div>
-          </li>
-        )}
-
-        <li class="flex flex-col gap-1 border-b py-5 sm:grid sm:grid-cols-[6.75rem_minmax(0,1fr)] sm:items-baseline sm:gap-x-6">
-          <p class="font-mono text-xs text-muted-foreground">
-            {t.now.openTo.label}
-          </p>
-          <div>
-            <h2 class="font-serif text-[1.05em] font-medium text-pretty">
-              <Fragment set:html={t.now.openTo.title} />
-            </h2>
-            <p class="pt-1 text-sm/relaxed text-pretty text-muted-foreground">
-              <RichText
-                text={t.now.openTo.body}
-                links={{
-                  sayHello: {
-                    href: `${localizePath("/", locale)}#contact`,
-                    label: t.now.openTo.sayHello,
-                    class: "inline px-0 text-foreground",
-                  },
-                }}
-              />
-            </p>
-          </div>
-        </li>
-      </ul>
+      <ContactCard {locale} class="mt-12" />
     </section>
   </main>
 

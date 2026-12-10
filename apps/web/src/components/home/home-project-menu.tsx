@@ -1,4 +1,8 @@
-import { ArrowUpRightIcon, BookOpenTextIcon } from "@phosphor-icons/react";
+import {
+	ArrowUpRightIcon,
+	BookOpenTextIcon,
+	CalendarBlankIcon,
+} from "@phosphor-icons/react";
 import type { Dictionary } from "@rimzzlabs/i18n/en";
 import { fill } from "@rimzzlabs/i18n/fill";
 import {
@@ -14,6 +18,7 @@ interface HomeProjectMenuProps {
 	name: string;
 	href: string;
 	note?: string;
+	booking?: string;
 }
 
 export function HomeProjectMenu(props: HomeProjectMenuProps) {
@@ -44,6 +49,19 @@ export function HomeProjectMenu(props: HomeProjectMenuProps) {
 						{fill(props.copy.visit, { name: props.name })}
 						<span className="sr-only">{props.copy.opensInNewTab}</span>
 					</DropdownMenuLinkItem>
+
+					{props.booking && (
+						<DropdownMenuLinkItem
+							href={props.booking}
+							target="_blank"
+							rel="noopener noreferrer"
+							closeOnClick
+						>
+							<CalendarBlankIcon aria-hidden="true" />
+							{props.copy.bookCall}
+							<span className="sr-only">{props.copy.opensInNewTab}</span>
+						</DropdownMenuLinkItem>
+					)}
 
 					{props.note && (
 						<DropdownMenuLinkItem href={props.note} closeOnClick>
