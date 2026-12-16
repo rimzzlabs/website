@@ -12,5 +12,6 @@ export function getAbout(locale: Locale) {
 	return ABOUT[locale];
 }
 
+export { groupByOrg, type TimelineGroup } from "./group";
 export { formatPeriod, yearOf } from "./period";
 export type { About, AboutPhoto, TimelineEntry } from "./types";

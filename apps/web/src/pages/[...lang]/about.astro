@@ -14,7 +14,12 @@ import { PageLightbox } from "@/components/media/image-lightbox/page-lightbox";
 import PhotoGallery from "@/components/media/photo-gallery/photo-gallery.astro";
 import RichText from "@/components/rich-text.astro";
 import { buttonVariants } from "@/components/ui/button";
-import { formatPeriod, getAbout, type TimelineEntry } from "@/data/about";
+import {
+  formatPeriod,
+  getAbout,
+  groupByOrg,
+  type TimelineGroup,
+} from "@/data/about";
 import { ABOUT_LINKS } from "@/data/home";
 import { toPhotoSource } from "@/lib/photo-source";
 
@@ -34,10 +39,18 @@ const photos = await Promise.all(about.photos.map(toPhotoSource));
 const sections: ReadonlyArray<{
   id: string;
   title: string;
-  entries: ReadonlyArray<TimelineEntry>;
+  groups: ReadonlyArray<TimelineGroup>;
 }> = [
-  { id: "experience", title: t.about.experience, entries: about.experience },
-  { id: "education", title: t.about.education, entries: about.education },
+  {
+    id: "experience",
+    title: t.about.experience,
+    groups: groupByOrg(about.experience),
+  },
+  {
+    id: "education",
+    title: t.about.education,
+    groups: groupByOrg(about.education),
+  },
 ];
 ---
 
@@ -102,45 +115,45 @@ const sections: ReadonlyArray<{
         <section aria-labelledby={section.id} class="pt-16">
           <h2
             id={section.id}
-            class="scroll-mt-20 font-serif text-[1.5em] font-semibold leading-tight tracking-tight"
+            class="scroll-mt-20 pb-4 font-serif text-[1.35em] font-semibold text-balance leading-tight tracking-tight"
           >
             {section.title}
           </h2>
-          <div
-            aria-hidden="true"
-            class="mt-3 h-0.5 w-12 rounded-full bg-primary"
-          />
 
-          <ol class="max-w-[65ch] divide-y divide-border pt-4">
-            {section.entries.map((entry) => (
-              <li class="grid gap-1 py-5 sm:grid-cols-[10rem_1fr] sm:gap-6">
-                <p class="pt-0.5 font-mono text-xs text-muted-foreground tabular-nums">
-                  {formatPeriod(entry, locale, t.about.present)}
-                </p>
-                <div>
-                  <h3 class="font-semibold leading-snug">
-                    {entry.role}
-                    <span class="font-normal text-muted-foreground">
-                      {" · "}
-                      {entry.href && (
-                        <a
-                          href={entry.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="link-underline hover:text-foreground"
-                        >
-                          {entry.org}
-                          <span class="sr-only">{t.common.opensInNewTab}</span>
-                        </a>
-                      )}
-                      {!entry.href && entry.org}
-                    </span>
-                  </h3>
-                  <p
-                    class="pt-1.5 text-sm leading-relaxed text-pretty text-muted-foreground"
-                    set:html={entry.summary}
-                  />
-                </div>
+          <ol class="max-w-[65ch]">
+            {section.groups.map((group) => (
+              <li class="border-b py-6 first-of-type:border-t">
+                <h3 class="font-serif text-[1.15em] font-semibold leading-snug">
+                  {group.href && (
+                    <a
+                      href={group.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="link-underline"
+                    >
+                      {group.org}
+                      <span class="sr-only">{t.common.opensInNewTab}</span>
+                    </a>
+                  )}
+                  {!group.href && group.org}
+                </h3>
+
+                <ol class="flex flex-col gap-5 pt-3">
+                  {group.entries.map((entry) => (
+                    <li>
+                      <p class="flex flex-wrap items-baseline justify-between gap-x-4">
+                        <span class="font-medium">{entry.role}</span>
+                        <span class="text-sm text-muted-foreground tabular-nums">
+                          {formatPeriod(entry, locale, t.about.present)}
+                        </span>
+                      </p>
+                      <p
+                        class="pt-1.5 leading-relaxed text-pretty text-muted-foreground"
+                        set:html={entry.summary}
+                      />
+                    </li>
+                  ))}
+                </ol>
               </li>
             ))}
           </ol>
