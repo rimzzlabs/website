@@ -1,8 +1,7 @@
 ---
-import { A, AR, pipe } from "@mobily/ts-belt";
+import { AR, pipe } from "@mobily/ts-belt";
 import { FileTextIcon } from "@phosphor-icons/react";
 import {
-  fill,
   getDictionary,
   type Locale,
   localeStaticPaths,
@@ -11,6 +10,7 @@ import {
 import ContactCard from "@/components/contact/contact-card.astro";
 import { HomeContactMessage } from "@/components/home/home-contact/home-contact-message";
 import { HomeGallery } from "@/components/home/home-gallery";
+import HomeNotes from "@/components/home/home-notes.astro";
 import HomeProjects from "@/components/home/home-projects.astro";
 import HomeSectionHeading from "@/components/home/home-section-heading.astro";
 import Footer from "@/components/layouts/footer.astro";
@@ -18,13 +18,11 @@ import NavigationBar from "@/components/layouts/navigation-bar.astro";
 import PresenceBadge from "@/components/layouts/presence-badge.astro";
 import Root from "@/components/layouts/root.astro";
 import Seo from "@/components/layouts/seo.astro";
-import NoteList from "@/components/notes/note-list.astro";
 import RichText from "@/components/rich-text.astro";
 import { buttonVariants } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { getImageGallery } from "@/data/gallery";
 import { HERO_LINKS } from "@/data/home";
-import { getNotes } from "@/lib/notes";
 
 export function getStaticPaths() {
   return localeStaticPaths();
@@ -37,8 +35,6 @@ interface Props {
 const locale = Astro.props.locale;
 const t = getDictionary(locale);
 
-const notes = await getNotes(locale);
-const latestNotes = pipe(notes, A.slice(0, 6));
 const images = await pipe(
   getImageGallery(locale),
   AR.make,
@@ -97,18 +93,7 @@ const images = await pipe(
 
     <HomeProjects {locale} />
 
-    <section class="wrapper pt-20">
-      <HomeSectionHeading description={t.home.notesDescription}>
-        {t.home.notesTitle}
-      </HomeSectionHeading>
-
-      <NoteList
-        {locale}
-        notes={latestNotes}
-        moreHref={localizePath("/notes", locale)}
-        moreLabel={fill(t.home.notesMore, { count: notes.length })}
-      />
-    </section>
+    <HomeNotes {locale} />
 
     <section class="wrapper pt-20">
       <HomeSectionHeading description={t.home.galleryDescription}>

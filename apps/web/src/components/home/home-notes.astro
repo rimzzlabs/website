@@ -1,0 +1,81 @@
+---
+import { A, pipe } from "@mobily/ts-belt";
+import { ArrowRightIcon } from "@phosphor-icons/react";
+import {
+  fill,
+  getDictionary,
+  type Locale,
+  localizePath,
+} from "@rimzzlabs/i18n";
+import { formatDate } from "@rimzzlabs/utils/datetime";
+import { getNotes } from "@/lib/notes";
+import HomeSectionHeading from "./home-section-heading.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const props = Astro.props;
+const t = getDictionary(props.locale);
+const format = formatDate(undefined, props.locale);
+const notes = await getNotes(props.locale);
+const latest = pipe(notes, A.head);
+const rest = pipe(notes, A.slice(1, 5));
+const linkClass =
+  "after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-ring";
+const rowClass =
+  "relative grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 border-b py-3 transition hover:bg-muted-foreground/2 active:bg-muted-foreground/5";
+---
+
+<section class="wrapper pt-20">
+  <HomeSectionHeading description={t.home.notesDescription}>
+    {t.home.notesTitle}
+  </HomeSectionHeading>
+
+  <ol>
+    {latest && (
+      <li class="relative border-y py-5 transition hover:bg-muted-foreground/2 active:bg-muted-foreground/5">
+        <p class="text-sm text-muted-foreground tabular-nums">
+          <time datetime={latest.dateISO}>{format(latest.dateISO)}</time>
+        </p>
+        <h3 class="pt-1 font-serif text-[1.35em] font-semibold leading-snug text-balance">
+          <a href={latest.url} class={linkClass}>
+            {latest.data.title}
+          </a>
+        </h3>
+        <p class="max-w-[65ch] pt-2 leading-relaxed text-pretty text-muted-foreground">
+          {latest.data.description}
+        </p>
+      </li>
+    )}
+
+    {rest.map((note) => (
+      <li class={rowClass}>
+        <h3 class="font-serif text-[1.05em] font-medium text-pretty">
+          <a href={note.url} class={linkClass}>
+            {note.data.title}
+          </a>
+        </h3>
+        <p class="shrink-0 text-sm whitespace-nowrap text-muted-foreground tabular-nums">
+          <time datetime={note.dateISO}>{format(note.dateISO)}</time>
+        </p>
+      </li>
+    ))}
+
+    <li class:list={[rowClass, "group/more"]}>
+      <a
+        href={localizePath("/notes", props.locale)}
+        class:list={[
+          linkClass,
+          "inline-flex items-center gap-1.5 font-serif text-[1.05em] font-medium text-muted-foreground transition group-hover/more:text-foreground",
+        ]}
+      >
+        {fill(t.home.notesMore, { count: notes.length })}
+        <ArrowRightIcon
+          aria-hidden="true"
+          className="size-4 transition group-hover/more:translate-x-0.5"
+        />
+      </a>
+    </li>
+  </ol>
+</section>
