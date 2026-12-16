@@ -23,6 +23,23 @@ const GROUPS = [
       ...nav
         .filter((link) => link.href !== localizePath("/", props.locale))
         .map((link) => ({ ...link, external: false })),
+    ],
+  },
+  {
+    id: "footer-others",
+    title: t.footer.others,
+    links: [
+      {
+        label: "a11y",
+        srLabel: t.footer.accessibility,
+        href: localizePath("/accessibility", props.locale),
+        external: false,
+      },
+      {
+        label: t.footer.privacy,
+        href: localizePath("/privacy", props.locale),
+        external: false,
+      },
       {
         label: t.footer.inspiration,
         href: localizePath("/inspiration", props.locale),
@@ -31,38 +48,6 @@ const GROUPS = [
       {
         label: t.footer.feedback,
         href: localizePath("/feedback", props.locale),
-        external: false,
-      },
-    ],
-  },
-  {
-    id: "footer-resources",
-    title: t.footer.resources,
-    links: [
-      {
-        label: t.footer.resume,
-        href: "/attachments/rizki_citra_resume.pdf",
-        external: true,
-      },
-      {
-        label: t.footer.sourceCode,
-        href: "https://github.com/rimzzlabs/website",
-        external: true,
-      },
-      {
-        label: t.footer.privacy,
-        href: localizePath("/privacy", props.locale),
-        external: false,
-      },
-      {
-        label: "a11y",
-        srLabel: t.footer.accessibility,
-        href: localizePath("/accessibility", props.locale),
-        external: false,
-      },
-      {
-        label: "RSS",
-        href: localizePath("/notes/rss.xml", props.locale),
         external: false,
       },
     ],
@@ -83,9 +68,30 @@ const GROUPS = [
         external: true,
       },
       {
-        label: "Instagram",
-        href: "https://www.instagram.com/rimzzlabs",
+        label: "Threads",
+        href: "https://www.threads.com/@rimzzlabs",
         external: true,
+      },
+    ],
+  },
+  {
+    id: "footer-resources",
+    title: t.footer.resources,
+    links: [
+      {
+        label: t.footer.resume,
+        href: "/attachments/rizki_citra_resume.pdf",
+        external: true,
+      },
+      {
+        label: t.footer.sourceCode,
+        href: "https://github.com/rimzzlabs/website",
+        external: true,
+      },
+      {
+        label: "RSS",
+        href: localizePath("/notes/rss.xml", props.locale),
+        external: false,
       },
     ],
   },

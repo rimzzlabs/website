@@ -47,7 +47,7 @@ export function buildLlmsTxt(notes: ReadonlyArray<Note>) {
 		"- Mayarin won the Builder Recognition Award at the NTU InnovateX 2026 finals in Singapore.",
 		"- Earlier work, mostly fintech: at Bitwyre (https://bitwyre.com), a crypto perpetual futures trading platform and a crypto card mobile app. At Skyshi (https://skyshi.com), fintech products and internal tools for many clients.",
 		"- Open source: Lanjut (https://lanjut.org) and Ayawe (https://ayawe.rimzzlabs.com).",
-		"- Handle: rimzzlabs on GitHub, LinkedIn, X, Instagram, and Facebook.",
+		"- Handle: rimzzlabs on GitHub, LinkedIn, X, Threads, and Facebook.",
 		"",
 		"## Pages",
 		"",
