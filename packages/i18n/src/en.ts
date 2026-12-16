@@ -30,6 +30,7 @@ export const en = {
 		love: "love",
 		mitLicensed: "MIT Licensed",
 		pages: "This Site",
+		others: "Others",
 		connect: "Connect",
 		resources: "Resources",
 		now: "Now",
