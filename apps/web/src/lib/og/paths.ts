@@ -4,7 +4,7 @@ export const OG_PAGES = [
 	"notes",
 	"guestbook",
 	"now",
-	"archive",
+	"about",
 	"privacy",
 	"accessibility",
 	"feedback",

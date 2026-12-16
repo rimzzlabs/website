@@ -3,7 +3,7 @@ import { getDictionary, LOCALES, type Locale } from "@rimzzlabs/i18n";
 import { fill } from "@rimzzlabs/i18n/fill";
 import { formatDate, parsePublishedAt } from "@rimzzlabs/utils/datetime";
 import type { APIRoute, GetStaticPaths } from "astro";
-import { getArchive } from "@/data/archive";
+import { getAbout, yearOf } from "@/data/about";
 import { NOW_UPDATED_AT } from "@/data/now";
 import { getGuestbookAtBuild } from "@/lib/guestbook/build";
 import { getNotes } from "@/lib/notes";
@@ -85,7 +85,10 @@ async function localePaths(
 ): Promise<Array<OgPath>> {
 	const t = getDictionary(locale);
 	const notes = await getNotes(locale);
-	const years = getArchive(locale).map((entry) => entry.year);
+	const about = getAbout(locale);
+	const years = [...about.experience, ...about.education].map((entry) =>
+		yearOf(entry.start),
+	);
 	const firstYear = Math.min(...years);
 	const lastYear = Math.max(...years);
 
@@ -129,12 +132,12 @@ async function localePaths(
 			bullets: true,
 			highlight: true,
 		},
-		archive: {
+		about: {
 			kind: "page",
-			label: t.footer.archive,
+			label: t.nav.about,
 			meta: `${firstYear}–${lastYear}`,
-			title: fill(t.og.archiveTitle, { count: lastYear - firstYear }),
-			description: t.og.archiveDescription,
+			title: t.og.aboutTitle,
+			description: t.og.aboutDescription,
 			watermark: String(firstYear),
 		},
 		privacy: await legalCard(locale, "privacy"),

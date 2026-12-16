@@ -1,6 +1,6 @@
 ---
 import { A, AR, pipe } from "@mobily/ts-belt";
-import { ArrowUpRightIcon } from "@phosphor-icons/react";
+import { FileTextIcon } from "@phosphor-icons/react";
 import {
   fill,
   getDictionary,
@@ -73,6 +73,9 @@ const images = await pipe(
           <RichText text={t.home.heroWork} links={HERO_LINKS.work} />
         </p>
         <p>
+          <RichText text={t.home.heroBuilding} links={HERO_LINKS.building} />
+        </p>
+        <p>
           <RichText text={t.home.heroPast} links={HERO_LINKS.past} />
         </p>
       </div>
@@ -85,7 +88,8 @@ const images = await pipe(
           rel="noopener noreferrer"
           class={buttonVariants({ variant: "secondary" })}
         >
-          {t.home.resume} <ArrowUpRightIcon aria-hidden="true" />
+          <FileTextIcon aria-hidden="true" />
+          {t.home.resume}
           <span class="sr-only">{t.common.opensInNewTab}</span>
         </a>
       </div>

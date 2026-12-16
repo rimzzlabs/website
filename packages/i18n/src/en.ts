@@ -9,10 +9,10 @@ export const en = {
 	nav: {
 		main: "Main",
 		home: "Home",
+		about: "About",
 		notes: "Notes",
 		guestbook: "Guestbook",
 		now: "Now",
-		archive: "Archive",
 		settings: "Settings",
 		language: "Language",
 		animation: "Animation",
@@ -33,7 +33,6 @@ export const en = {
 		connect: "Connect",
 		resources: "Resources",
 		now: "Now",
-		archive: "Archive",
 		resume: "Résumé",
 		sourceCode: "Source code",
 		privacy: "Privacy Policy",
@@ -64,6 +63,8 @@ export const en = {
 			"I'm a remote software engineer. At {kolosal}, I build the product end to end, from the database to the screens people use to work with large language models.",
 		heroPast:
 			"Much of my past work is in fintech. At {bitwyre}, I helped build a crypto perpetual futures trading platform and a crypto card mobile app. At {skyshi}, I worked with many clients on fintech products and internal tools, and I learned a lot along the way.",
+		heroBuilding:
+			"On the side, I co-founded {mayarin} with a friend. Merchants price in their own currency, customers pay the way they already pay, and the money settles in stablecoins. It started as a hackathon entry in Singapore, and now it runs on mainnet.",
 		resume: "My résumé",
 		projectMenu: {
 			label: "{name} links",
@@ -343,20 +344,21 @@ export const en = {
 			sourceCode: "source code",
 		},
 	},
-	archive: {
-		seoTitle: "Archive, Rizki Citra",
+	about: {
+		seoTitle: "About, Rizki Citra",
 		seoDescription:
-			"My journey in software engineering, year by year since 2019: vocational school, an internship at Skyshi, crypto at Bitwyre, and AI at Kolosal AI.",
-		title: "Archive",
+			"Rizki Citra is a full-stack engineer at Kolosal AI and the co-founder of Mayarin. Experience in fintech, crypto trading, and AI products since 2022.",
+		title: "About",
 		intro:
-			"My software engineering journey started in 2019. This is the longer version, year by year: the jobs, the detours, and everything in between.",
-		now: "Now",
+			"I'm Rizki Citra, a full-stack engineer based in Indonesia. At {kolosal}, I build the product end to end, from the database to the screens people use to work with AI. I work fully remote.",
+		building:
+			"I also co-founded {mayarin} with my friend {rizky}. Mayarin lets a merchant set prices in their own currency and get paid in USDC or USDT, straight to a wallet they control. Their customers pay with whatever they already use. Rizky leads the product. I design the UX and build the app merchants use. We started it as our entry for NTU InnovateX 2026 in Singapore, where we won the Builder Recognition Award, and it now runs on mainnet.",
+		past: "Before that, I spent almost four years building frontends, mostly for fintech. At {bitwyre}, I built the frontend of a crypto exchange and features for a crypto card app. At {skyshi}, I went from intern to frontend developer and shipped products for many clients.",
+		experience: "Experience",
+		education: "Education",
+		present: "Present",
+		photosLabel: "Photos from work",
 		seeNow: "See what I'm doing now",
-		burnAlt:
-			"AI-generated infographic titled Burn Damage Stages. Five hands show normal skin, then first-, second-, third-, and fourth-degree burns, from light redness to blisters to charred skin. Below them, a cross section of skin shows each burn reaching deeper: first degree stays in the epidermis, second degree reaches the dermis, third degree destroys the epidermis and dermis, and fourth degree extends into fat, muscle, and bone.",
-		burnCaptionLead: "AI-generated illustration.",
-		burnCaption:
-			"It shows the burn stages from normal skin to fourth degree. It may not be medically accurate, so treat it as a rough picture, not a reference. Tap to zoom in.",
 	},
 	og: {
 		homeTagline:
@@ -376,8 +378,8 @@ export const en = {
 			"Writing notes and tending Lanjut and Ayawe",
 		],
 		updated: "Updated {date}",
-		archiveTitle: "{count} years of building things, year by year",
-		archiveDescription: "The jobs, the detours, and everything in between.",
+		aboutTitle: "Co-founder of Mayarin, engineer at Kolosal AI",
+		aboutDescription: "Experience, education, and the work I do now.",
 	},
 	lightbox: {
 		viewer: "Image viewer",

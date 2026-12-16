@@ -2,9 +2,9 @@ import type { GuestbookPage } from "@rimzzlabs/guestbook/schema";
 import { fill, getDictionary, HTML_LANG, type Locale } from "@rimzzlabs/i18n";
 import { formatISODate, toISODate } from "@rimzzlabs/utils/datetime";
 import type { ImageMetadata } from "astro";
-import { getArchive } from "@/data/archive";
+import { formatPeriod, getAbout, type TimelineEntry } from "@/data/about";
 import { CONTACT_CALENDAR_HREF } from "@/data/contact";
-import { HERO_LINKS } from "@/data/home";
+import { ABOUT_LINKS, HERO_LINKS } from "@/data/home";
 import { INSPIRATIONS, inspirationDomain } from "@/data/inspiration";
 import {
 	getNowProseLinks,
@@ -51,6 +51,8 @@ export function buildHomeMarkdown(locale: Locale, notes: ReadonlyArray<Note>) {
 		),
 		richText(t.home.heroWork, HERO_LINKS.work),
 		"",
+		richText(t.home.heroBuilding, HERO_LINKS.building),
+		"",
 		richText(t.home.heroPast, HERO_LINKS.past),
 		"",
 		`## ${t.home.projectsTitle}`,
@@ -83,7 +85,7 @@ export function buildHomeMarkdown(locale: Locale, notes: ReadonlyArray<Note>) {
 		`## ${t.footer.pages}`,
 		"",
 		`- [${t.footer.now}](${siteUrl("/now", locale)})`,
-		`- [${t.footer.archive}](${siteUrl("/archive", locale)})`,
+		`- [${t.nav.about}](${siteUrl("/about", locale)})`,
 		`- [${t.nav.guestbook}](${siteUrl("/guestbook", locale)})`,
 		`- [${t.footer.inspiration}](${siteUrl("/inspiration", locale)})`,
 		`- [${t.footer.resume}](${SITE}/attachments/rizki_citra_resume.pdf)`,
@@ -204,44 +206,43 @@ export function buildNowMarkdown(
 	].join("\n");
 }
 
-export async function buildArchiveMarkdown(locale: Locale) {
+export async function buildAboutMarkdown(locale: Locale) {
 	const t = getDictionary(locale);
-	const years = await Promise.all(
-		getArchive(locale).map(async (year) => {
-			const sections = await Promise.all(
-				(year.sections ?? []).map(async (section) => [
-					`### ${htmlToMarkdown(section.heading)}`,
-					"",
-					...section.paragraphs.flatMap((paragraph) => [
-						htmlToMarkdown(paragraph),
-						"",
-					]),
-					...(await photoLines(section.photos ?? [])),
-				]),
-			);
-			return [
-				`## ${year.year}: ${htmlToMarkdown(year.title)}`,
-				"",
-				...year.paragraphs.flatMap((paragraph) => [
-					htmlToMarkdown(paragraph),
-					"",
-				]),
-				...(await photoLines(year.photos)),
-				...sections.flat(),
-			];
-		}),
-	);
+	const about = getAbout(locale);
+	const timeline = (title: string, entries: ReadonlyArray<TimelineEntry>) => [
+		`## ${title}`,
+		"",
+		...entries.map(
+			(entry) =>
+				`- **${entry.role}**, ${entryOrg(entry)} (${formatPeriod(entry, locale, t.about.present)}): ${htmlToMarkdown(entry.summary)}`,
+		),
+		"",
+	];
 	return [
 		...header(
-			t.archive.title,
-			t.archive.seoDescription,
-			siteUrl("/archive", locale),
+			t.about.title,
+			t.about.seoDescription,
+			siteUrl("/about", locale),
 			locale,
 		),
-		htmlToMarkdown(t.archive.intro),
+		richText(t.about.intro, ABOUT_LINKS.intro),
 		"",
-		...years.flat(),
+		richText(t.about.building, ABOUT_LINKS.building),
+		"",
+		richText(t.about.past, ABOUT_LINKS.past),
+		"",
+		`- [${t.home.resume}](${SITE}/attachments/rizki_citra_resume.pdf)`,
+		`- [${t.about.seeNow}](${siteUrl("/now", locale)})`,
+		"",
+		...(await photoLines(about.photos)),
+		...timeline(t.about.experience, about.experience),
+		...timeline(t.about.education, about.education),
 	].join("\n");
+}
+
+function entryOrg(entry: TimelineEntry) {
+	if (entry.href === undefined) return entry.org;
+	return `[${entry.org}](${entry.href})`;
 }
 
 async function photoLines(
