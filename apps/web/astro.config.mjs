@@ -18,6 +18,10 @@ export default defineConfig({
 	site: "https://rimzzlabs.com",
 	prefetch: true,
 	server: { port: 5600 },
+	redirects: {
+		"/archive": "/about/",
+		"/id/archive": "/id/about/",
+	},
 	env: {
 		schema: {
 			PUBLIC_CF_TURNSTILE_SITE_KEY: envField.string({

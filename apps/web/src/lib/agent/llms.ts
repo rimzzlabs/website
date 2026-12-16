@@ -12,9 +12,9 @@ const PAGES = [
 	{ path: "/now", title: "Now", about: "what Rizki is focused on right now" },
 	{ path: "/notes", title: "Notes", about: "every note, newest first" },
 	{
-		path: "/archive",
-		title: "Archive",
-		about: "the career story, year by year",
+		path: "/about",
+		title: "About",
+		about: "who Rizki is, experience, and education",
 	},
 	{ path: "/guestbook", title: "Guestbook", about: "messages from visitors" },
 	{ path: "/inspiration", title: "Inspiration", about: "sites Rizki admires" },

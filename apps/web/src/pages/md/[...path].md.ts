@@ -5,7 +5,7 @@ import type { APIRoute, GetStaticPaths } from "astro";
 import { NOW_UPDATED_AT } from "@/data/now";
 import { toMarkdownPath } from "@/lib/agent/markdown-path";
 import {
-	buildArchiveMarkdown,
+	buildAboutMarkdown,
 	buildFeedbackMarkdown,
 	buildGuestbookMarkdown,
 	buildHomeMarkdown,
@@ -52,7 +52,7 @@ async function localePaths(locale: Locale): Promise<Array<MarkdownPath>> {
 		"": () => buildHomeMarkdown(locale, notes),
 		notes: () => buildNotesMarkdown(locale, notes),
 		now: () => buildNowMarkdown(locale, notes, updated),
-		archive: () => buildArchiveMarkdown(locale),
+		about: () => buildAboutMarkdown(locale),
 		guestbook: () => buildGuestbookMarkdown(locale, guestbook),
 		feedback: () => buildFeedbackMarkdown(locale),
 		inspiration: () => buildInspirationMarkdown(locale),

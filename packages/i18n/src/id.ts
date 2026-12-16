@@ -11,10 +11,10 @@ export const id = {
 	nav: {
 		main: "Utama",
 		home: "Beranda",
+		about: "Tentang Saya",
 		notes: "Catatan",
 		guestbook: "Buku Tamu",
 		now: "Sekarang",
-		archive: "Arsip",
 		settings: "Pengaturan",
 		language: "Bahasa",
 		animation: "Animasi",
@@ -35,7 +35,6 @@ export const id = {
 		connect: "Terhubung",
 		resources: "Lainnya",
 		now: "Sekarang",
-		archive: "Arsip",
 		resume: "CV",
 		sourceCode: "Source code",
 		privacy: "Kebijakan Privasi",
@@ -66,6 +65,8 @@ export const id = {
 			'Saya seorang <em lang="en">remote software engineer</em>. Di {kolosal}, saya membangun produknya dari hulu ke hilir, dari <em lang="en">database</em> sampai layar yang dipakai orang untuk berkolaborasi dengan akal imitasi.',
 		heroPast:
 			'Sebelumnya, saya lebih banyak berkecimpung di dunia <em lang="en">fintech</em>. Di {bitwyre}, saya ikut membangun platform <em lang="en">trading</em> kripto <em lang="en">perpetual futures</em> dan aplikasi <em lang="en">mobile</em> kartu kripto. Di {skyshi}, saya menggarap produk <em lang="en">fintech</em> dan <em lang="en">internal tools</em> untuk banyak klien, dan belajar banyak dari sana.',
+		heroBuilding:
+			'Saya juga ikut mendirikan {mayarin} bareng teman saya, {rizky}. Lewat Mayarin, bisnis bisa menerima pembayaran kripto dari mana saja, dan dananya cair dalam bentuk <em lang="en">stablecoin</em>. Versi pertamanya kami bangun untuk {innovatex} di Singapura, dan di sana kami memenangkan Builder Recognition Award. Sekarang Mayarin sudah jalan.',
 		resume: "CV saya",
 		projectMenu: {
 			label: "Tautan {name}",
@@ -350,20 +351,21 @@ export const id = {
 			sourceCode: "Kode sumbernya",
 		},
 	},
-	archive: {
-		seoTitle: "Arsip, Rizki Citra",
+	about: {
+		seoTitle: "Tentang Saya, Rizki Citra",
 		seoDescription:
-			"Perjalanan saya di dunia software engineering dari tahun ke tahun sejak 2019: SMK, magang di Skyshi, kripto di Bitwyre, sampai AI di Kolosal AI.",
-		title: "Arsip",
+			"Rizki Citra adalah full-stack engineer di Kolosal AI dan co-founder Mayarin. Berpengalaman di fintech, trading kripto, dan produk AI sejak 2022.",
+		title: "Tentang Saya",
 		intro:
-			'Perjalanan saya sebagai <em lang="en">software engineer</em> dimulai tahun 2019. Ini versi lengkapnya, tahun demi tahun: pekerjaan, liku-likunya, dan semua yang terjadi di antaranya.',
-		now: "Sekarang",
+			'Saya Rizki Citra, <em lang="en">full-stack engineer</em> yang tinggal di Indonesia. Di {kolosal}, saya membangun produknya dari hulu ke hilir, dari <em lang="en">database</em> sampai layar yang dipakai orang untuk bekerja dengan AI. Saya kerja sepenuhnya <em lang="en">remote</em>.',
+		building:
+			'Saya juga ikut mendirikan {mayarin} bareng teman saya, {rizky}. Lewat Mayarin, bisnis bisa menerima pembayaran kripto dari mana saja, dan dananya cair dalam bentuk <em lang="en">stablecoin</em>. Rizky memimpin produknya. Saya merancang UX-nya dan membangun aplikasi yang dipakai <em lang="en">merchant</em>. Awalnya ini proyek kami untuk {innovatex} di Singapura, dan di sana kami memenangkan Builder Recognition Award. Sekarang Mayarin sudah jalan.',
+		past: 'Sebelumnya, hampir empat tahun saya membangun <em lang="en">frontend</em>, kebanyakan untuk <em lang="en">fintech</em>. Di {bitwyre}, saya membangun <em lang="en">frontend</em> bursa kripto dan fitur aplikasi kartu kripto. Di {skyshi}, saya mulai dari magang sampai jadi <em lang="en">frontend developer</em>, dan menggarap produk untuk banyak klien.',
+		experience: "Pengalaman",
+		education: "Pendidikan",
+		present: "Sekarang",
+		photosLabel: "Foto dari pekerjaan",
 		seeNow: "Lihat yang sedang saya kerjakan",
-		burnAlt:
-			"Infografik buatan AI berjudul Burn Damage Stages. Lima tangan menunjukkan kulit normal, lalu luka bakar derajat satu, dua, tiga, dan empat, dari kemerahan ringan, melepuh, sampai kulit yang gosong. Di bawahnya, potongan melintang kulit menunjukkan tiap luka bakar masuk makin dalam: derajat satu hanya di epidermis, derajat dua sampai dermis, derajat tiga merusak epidermis dan dermis, dan derajat empat menembus lemak, otot, sampai tulang.",
-		burnCaptionLead: "Ilustrasi buatan AI.",
-		burnCaption:
-			"Gambar ini menunjukkan tahapan luka bakar dari kulit normal sampai derajat empat. Belum tentu akurat secara medis, jadi anggap saja sebagai gambaran kasar, bukan acuan. Ketuk untuk memperbesar.",
 	},
 	og: {
 		homeTagline:
@@ -383,8 +385,8 @@ export const id = {
 			"Menulis catatan dan merawat Lanjut serta Ayawe",
 		],
 		updated: "Diperbarui {date}",
-		archiveTitle: "{count} tahun membangun sesuatu, tahun demi tahun",
-		archiveDescription: "Pekerjaan, jalan memutar, dan semua di antaranya.",
+		aboutTitle: "Co-founder Mayarin, engineer di Kolosal AI",
+		aboutDescription: "Pengalaman, pendidikan, dan pekerjaan saya sekarang.",
 	},
 	lightbox: {
 		viewer: "Penampil gambar",

@@ -4,6 +4,7 @@ import {
 	NotebookIcon,
 	PulseIcon,
 	SignatureIcon,
+	UserIcon,
 } from "@phosphor-icons/react";
 import type { Dictionary, Locale } from "@rimzzlabs/i18n";
 import { cn } from "cn";
@@ -20,6 +21,7 @@ import { Separator } from "../ui/separator";
 
 const LINK_ICONS: Record<NavigationLinkId, Icon> = {
 	home: HouseIcon,
+	about: UserIcon,
 	notes: NotebookIcon,
 	now: PulseIcon,
 	guestbook: SignatureIcon,
