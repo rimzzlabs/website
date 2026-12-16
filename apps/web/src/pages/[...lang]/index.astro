@@ -20,7 +20,6 @@ import Root from "@/components/layouts/root.astro";
 import Seo from "@/components/layouts/seo.astro";
 import RichText from "@/components/rich-text.astro";
 import { buttonVariants } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
 import { getImageGallery } from "@/data/gallery";
 import { HERO_LINKS } from "@/data/home";
 
@@ -95,6 +94,10 @@ const images = await pipe(
 
     <HomeNotes {locale} />
 
+    <div class="wrapper pt-20">
+      <ContactCard {locale} />
+    </div>
+
     <section class="wrapper pt-20">
       <HomeSectionHeading description={t.home.galleryDescription}>
         {t.home.galleryTitle}
@@ -106,12 +109,6 @@ const images = await pipe(
         copy={{ ...t.lightbox, viewFullSize: t.common.viewFullSize }}
       />
     </section>
-
-    <Separator className="mt-10 wrapper" />
-
-    <div class="wrapper pt-10">
-      <ContactCard {locale} />
-    </div>
   </main>
 
   <Footer {locale} />
