@@ -64,7 +64,7 @@ export const en = {
 		heroPast:
 			"Much of my past work is in fintech. At {bitwyre}, I helped build a crypto perpetual futures trading platform and a crypto card mobile app. At {skyshi}, I worked with many clients on fintech products and internal tools, and I learned a lot along the way.",
 		heroBuilding:
-			"On the side, I co-founded {mayarin} with a friend. Merchants price in their own currency, customers pay the way they already pay, and the money settles in stablecoins. It started as a hackathon entry in Singapore, and now it runs on mainnet.",
+			"I also co-founded {mayarin} with my friend {rizky}. Mayarin lets businesses accept crypto payments from anywhere and settle in stablecoins. We built the first version for {innovatex} in Singapore and won the Builder Recognition Award there. Mayarin is live now.",
 		resume: "My résumé",
 		projectMenu: {
 			label: "{name} links",
@@ -352,7 +352,7 @@ export const en = {
 		intro:
 			"I'm Rizki Citra, a full-stack engineer based in Indonesia. At {kolosal}, I build the product end to end, from the database to the screens people use to work with AI. I work fully remote.",
 		building:
-			"I also co-founded {mayarin} with my friend {rizky}. Mayarin lets a merchant set prices in their own currency and get paid in USDC or USDT, straight to a wallet they control. Their customers pay with whatever they already use. Rizky leads the product. I design the UX and build the app merchants use. We started it as our entry for NTU InnovateX 2026 in Singapore, where we won the Builder Recognition Award, and it now runs on mainnet.",
+			"I also co-founded {mayarin} with my friend {rizky}. Mayarin lets businesses accept crypto payments from anywhere and settle in stablecoins. Rizky leads the product. I design the UX and build the app merchants use. We started it as our entry for {innovatex} in Singapore, where we won the Builder Recognition Award, and Mayarin is live now.",
 		past: "Before that, I spent almost four years building frontends, mostly for fintech. At {bitwyre}, I built the frontend of a crypto exchange and features for a crypto card app. At {skyshi}, I went from intern to frontend developer and shipped products for many clients.",
 		experience: "Experience",
 		education: "Education",

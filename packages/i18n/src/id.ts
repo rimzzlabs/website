@@ -66,7 +66,7 @@ export const id = {
 		heroPast:
 			'Sebelumnya, saya lebih banyak berkecimpung di dunia <em lang="en">fintech</em>. Di {bitwyre}, saya ikut membangun platform <em lang="en">trading</em> kripto <em lang="en">perpetual futures</em> dan aplikasi <em lang="en">mobile</em> kartu kripto. Di {skyshi}, saya menggarap produk <em lang="en">fintech</em> dan <em lang="en">internal tools</em> untuk banyak klien, dan belajar banyak dari sana.',
 		heroBuilding:
-			'Di luar kerjaan, saya ikut mendirikan {mayarin} bareng teman. <em lang="en">Merchant</em> pasang harga dalam mata uangnya sendiri, pembeli bayar dengan cara yang biasa dia pakai, dan dananya cair dalam bentuk <em lang="en">stablecoin</em>. Awalnya cuma proyek <em lang="en">hackathon</em> di Singapura, sekarang sudah jalan di <em lang="en">mainnet</em>.',
+			'Saya juga ikut mendirikan {mayarin} bareng teman saya, {rizky}. Lewat Mayarin, bisnis bisa menerima pembayaran kripto dari mana saja, dan dananya cair dalam bentuk <em lang="en">stablecoin</em>. Versi pertamanya kami bangun untuk {innovatex} di Singapura, dan di sana kami memenangkan Builder Recognition Award. Sekarang Mayarin sudah jalan.',
 		resume: "CV saya",
 		projectMenu: {
 			label: "Tautan {name}",
@@ -359,7 +359,7 @@ export const id = {
 		intro:
 			'Saya Rizki Citra, <em lang="en">full-stack engineer</em> yang tinggal di Indonesia. Di {kolosal}, saya membangun produknya dari hulu ke hilir, dari <em lang="en">database</em> sampai layar yang dipakai orang untuk bekerja dengan AI. Saya kerja sepenuhnya <em lang="en">remote</em>.',
 		building:
-			'Saya juga ikut mendirikan {mayarin} bareng teman saya, {rizky}. Dengan Mayarin, <em lang="en">merchant</em> bisa pasang harga dalam mata uangnya sendiri dan dibayar dalam USDC atau USDT, langsung ke <em lang="en">wallet</em> miliknya. Pembelinya cukup bayar dengan cara yang biasa dia pakai. Rizky memimpin produknya. Saya merancang UX-nya dan membangun aplikasi yang dipakai <em lang="en">merchant</em>. Awalnya ini proyek kami untuk NTU InnovateX 2026 di Singapura, dan di sana kami memenangkan Builder Recognition Award. Sekarang Mayarin sudah jalan di <em lang="en">mainnet</em>.',
+			'Saya juga ikut mendirikan {mayarin} bareng teman saya, {rizky}. Lewat Mayarin, bisnis bisa menerima pembayaran kripto dari mana saja, dan dananya cair dalam bentuk <em lang="en">stablecoin</em>. Rizky memimpin produknya. Saya merancang UX-nya dan membangun aplikasi yang dipakai <em lang="en">merchant</em>. Awalnya ini proyek kami untuk {innovatex} di Singapura, dan di sana kami memenangkan Builder Recognition Award. Sekarang Mayarin sudah jalan.',
 		past: 'Sebelumnya, hampir empat tahun saya membangun <em lang="en">frontend</em>, kebanyakan untuk <em lang="en">fintech</em>. Di {bitwyre}, saya membangun <em lang="en">frontend</em> bursa kripto dan fitur aplikasi kartu kripto. Di {skyshi}, saya mulai dari magang sampai jadi <em lang="en">frontend developer</em>, dan menggarap produk untuk banyak klien.',
 		experience: "Pengalaman",
 		education: "Pendidikan",

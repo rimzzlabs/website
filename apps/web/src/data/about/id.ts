@@ -17,7 +17,7 @@ export const ABOUT_ID: About = {
 			org: "Mayarin",
 			href: "https://mayarin.xyz",
 			summary:
-				'Saya pegang UX dan aplikasi yang dipakai <em lang="en">merchant</em>. Mayarin adalah infrastruktur pembayaran yang dananya cair dalam USDC atau USDT, dan sudah jalan di <em lang="en">mainnet</em>. Mayarin memenangkan Builder Recognition Award di NTU InnovateX 2026.',
+				'Saya pegang UX dan aplikasi yang dipakai <em lang="en">merchant</em>. Lewat Mayarin, bisnis bisa menerima pembayaran kripto dari mana saja, dan dananya cair dalam bentuk <em lang="en">stablecoin</em>. Mayarin memenangkan Builder Recognition Award di NTU InnovateX 2026.',
 		},
 		{
 			start: "2024-02",

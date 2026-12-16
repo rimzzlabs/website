@@ -17,7 +17,7 @@ export const ABOUT_EN: About = {
 			org: "Mayarin",
 			href: "https://mayarin.xyz",
 			summary:
-				"I own the UX and the app merchants use. Mayarin is payment infrastructure that settles in USDC or USDT, live on mainnet. It won the Builder Recognition Award at NTU InnovateX 2026.",
+				"I own the UX and the app merchants use. Mayarin lets businesses accept crypto payments from anywhere and settle in stablecoins. It won the Builder Recognition Award at NTU InnovateX 2026.",
 		},
 		{
 			start: "2024-02",
