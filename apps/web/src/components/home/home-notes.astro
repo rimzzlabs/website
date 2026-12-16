@@ -24,7 +24,7 @@ const rest = pipe(notes, A.slice(1, 5));
 const linkClass =
   "after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-ring";
 const rowClass =
-  "relative flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 border-b py-3 transition hover:bg-muted-foreground/2 active:bg-muted-foreground/5";
+  "relative grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 border-b py-3 transition hover:bg-muted-foreground/2 active:bg-muted-foreground/5";
 ---
 
 <section class="wrapper pt-20">
@@ -51,7 +51,7 @@ const rowClass =
 
     {rest.map((note) => (
       <li class={rowClass}>
-        <h3 class="min-w-0 font-serif text-[1.05em] font-medium text-pretty">
+        <h3 class="font-serif text-[1.05em] font-medium text-pretty">
           <a href={note.url} class={linkClass}>
             {note.data.title}
           </a>
