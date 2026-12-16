@@ -30,16 +30,6 @@ const GROUPS = [
     title: t.footer.others,
     links: [
       {
-        label: t.footer.inspiration,
-        href: localizePath("/inspiration", props.locale),
-        external: false,
-      },
-      {
-        label: t.footer.feedback,
-        href: localizePath("/feedback", props.locale),
-        external: false,
-      },
-      {
         label: "a11y",
         srLabel: t.footer.accessibility,
         href: localizePath("/accessibility", props.locale),
@@ -48,6 +38,16 @@ const GROUPS = [
       {
         label: t.footer.privacy,
         href: localizePath("/privacy", props.locale),
+        external: false,
+      },
+      {
+        label: t.footer.inspiration,
+        href: localizePath("/inspiration", props.locale),
+        external: false,
+      },
+      {
+        label: t.footer.feedback,
+        href: localizePath("/feedback", props.locale),
         external: false,
       },
     ],
