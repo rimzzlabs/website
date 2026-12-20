@@ -1,0 +1,319 @@
+---
+title: "SEO and GEO: How People and AI Find What You Build"
+description: "SEO gets your page found in search, and GEO gets your product mentioned in AI answers. A practical guide for developers and founders, from my free CV builder."
+publishedAt: "12/21/2026"
+status: "draft"
+featured: false
+author: rimzzlabs
+keywords:
+  - SEO and GEO
+  - what is GEO
+  - generative engine optimization
+  - SEO vs GEO
+  - AI search optimization
+  - get recommended by AI assistants
+  - SEO for side projects
+  - SEO for developers
+  - SEO for founders
+  - AI crawlers robots.txt
+  - structured data JSON-LD
+  - IndexNow
+  - Lanjut
+  - Rizki Citra
+relatedPosts:
+  - introducing-lanjut
+  - introducing-mayarin
+---
+
+import NoteImage from "@/components/notes/note-image.astro";
+
+import SeoPipeline from "@/assets/notes/seo-and-geo/seo-pipeline-en.png";
+import AiTwoPaths from "@/assets/notes/seo-and-geo/ai-two-paths-en.png";
+import SearchVsTrainingBots from "@/assets/notes/seo-and-geo/search-vs-training-bots-en.png";
+import OneSentenceEverywhere from "@/assets/notes/seo-and-geo/one-sentence-everywhere-en.png";
+
+Not long ago, I asked an AI assistant a simple question: which app can I use to make a CV for free, without an account, and without giving up my privacy?
+
+It answered with lanjut.org. My app!
+
+Then I typed "Lanjut CV builder" into a search engine, and there it was again. It made me really happy.
+
+Getting there took real work, though. [Lanjut](https://lanjut.org) is a free, open-source, privacy-first CV builder, and I put a lot of effort into getting people to notice it _(posts on social media, a Product Hunt launch, a listing on AlternativeTo)_.
+
+Along the way, I kept bumping into two acronyms: SEO and GEO. If you build things and want people to find them, you'll bump into them too. So this note covers what they mean, what bots actually see, and a playbook you can run on your own product.
+
+<Callout type="note">
+  **In short:**
+
+  - SEO helps a search engine find your page, understand it, and show it to the right person.
+  - GEO helps an AI assistant mention your product when it writes an answer.
+  - Google says GEO is still SEO, so the basics carry over.
+  - Check your pages the way a bot does: raw HTML, no JavaScript.
+  - For Lanjut, getting listed on other sites took the most effort, and I think it paid off.
+  - Skip the shortcuts: `llms.txt` won't help on Google, and fake mentions work against you.
+</Callout>
+
+## What SEO Is
+
+SEO stands for search engine optimization. It's the work of making a page easy for a search engine to find, understand, and show to the right person.
+
+Let's say I publish a new page. Before anyone can find it, the search engine has to do a few things:
+
+- **Crawling.** A bot follows links and fetches the page.
+- **Indexing.** The engine reads the page and stores what it's about.
+- **Ranking.** When someone searches, the engine picks the pages that answer best.
+
+Then, if all of that goes well, my link shows up for the right person.
+
+<NoteImage
+  src={SeoPipeline}
+  alt="A diagram of the four steps a search engine takes with a page: crawl, index, rank, and show. Under each step, what breaks it. Crawl breaks when robots.txt blocks the bot, no link or sitemap points to the page, or the server errors. Index breaks with a noindex tag, text that only appears after JavaScript, or duplicate pages. Rank suffers from an unclear title, a page that misses the question, or thin content. Show suffers when the description is vague and people skip the link."
+  caption="Each step depends on the one before it"
+/>
+
+If the bot never reaches my page, the other steps never happen. That's why so much of SEO is plain plumbing: a sitemap, links that work, content that loads without JavaScript, and a title that says what the page is. Not glamorous, but everything else stands on it.
+
+## What GEO Is
+
+GEO stands for generative engine optimization. You'll also see AEO _(answer engine optimization)_. Same idea, different acronym: an AI assistant writes an answer, and you want your product in it.
+
+So what's different from a search engine? A search engine shows you a list of links, and you pick one. An assistant does the picking for you: it reads a few sources, writes a paragraph, and names one or two products. If your product isn't in that paragraph, the person asking may never hear about it.
+
+Does that mean you need a whole new strategy? Google says no. Its [AI optimization guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) puts it this way: "optimizing for generative AI search is optimizing for the search experience, and thus still SEO." AI Overviews and AI Mode pull from the same index as normal Google Search.
+
+So the work from the SEO section still counts. GEO adds one more reader: a model that has to describe your product in a sentence, and get it right.
+
+## How an AI Knows You
+
+There are two ways an assistant can know about your product.
+
+The first is training. Before a model is released, it reads a huge part of the web, and some of it sticks. You can't control much here, and what the model learned is usually months old by the time you use it.
+
+The second is live search. Many assistants search the web while they answer, read the pages they find, and cite them. This is the part you can work on, and it's basically SEO again: your page has to be reachable, readable, and clear about what it is.
+
+<NoteImage
+  src={AiTwoPaths}
+  alt="A diagram of two ways an AI assistant knows a product. On the left, training: a snapshot of the web from months ago goes into model training, and some of it sticks. On the right, live search: the assistant's search bot fetches your page today, and the assistant reads and cites it while it answers. Both arrows lead to the assistant's answer, which names one or two products."
+  caption="Training is a snapshot. Live search reads your page today."
+/>
+
+OpenAI, Anthropic, and Perplexity each send their own search bot _(Google's AI features use the regular Googlebot)_. If your `robots.txt` blocks one of them, that assistant can't read your page while it answers. Here's how to let them in:
+
+```txt
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://your-app.com/sitemap-index.xml
+```
+
+Careful with the names, though. Each company runs a different bot for training, and blocking that one doesn't hide you from AI answers.
+
+<NoteImage
+  src={SearchVsTrainingBots}
+  alt="A table of search bots and training bots. OpenAI uses OAI-SearchBot for ChatGPT search and GPTBot for model training. Anthropic uses Claude-SearchBot for Claude search and ClaudeBot for model training. Perplexity uses PerplexityBot for answers and has no separate training bot. Google uses Googlebot for Search, AI Overviews, and AI Mode, and Google-Extended is the opt-out for Gemini training."
+  caption="The search column decides whether you show up in answers"
+/>
+
+So you can block the training bots and still show up in AI answers. Pretty neat, right? That's what this site does: its `robots.txt` says yes to search and no to training.
+
+## What Bots Actually See
+
+Here's the part that trips up a lot of us developers. Google runs your JavaScript before it indexes the page. Many AI bots don't. They download the raw HTML and read whatever is in it.
+
+So if your landing page is a React app that renders everything in the browser, a bot that skips JavaScript sees an empty `<div id="root"></div>`. Your beautiful hero section? Not there.
+
+You can check this in ten seconds. Fetch the page the way a bot does, then look for your main heading:
+
+```bash
+curl -s -A "OAI-SearchBot" https://your-app.com/ | grep -o "<h1[^>]*>.*</h1>"
+```
+
+If that prints your heading, you're fine. If it prints nothing, your content only exists after JavaScript runs. The fix is to render the important pages on the server or at build time. Astro, Next.js, Nuxt, and SvelteKit can all do that. This site is built with Astro, so every note is plain HTML before it reaches you.
+
+While you're at it, check the `<head>` too:
+
+```bash
+curl -s https://your-app.com/ | grep -oE "<title>[^<]*</title>|<meta name=\"description\"[^>]*>|<link rel=\"canonical\"[^>]*>"
+```
+
+You want one title, one description, and one canonical URL. Watch out for a leftover title like "React App" from a starter template.
+
+One more thing this site does for agents: every page links to a markdown version of itself.
+
+```html
+<link rel="alternate" type="text/markdown" href="/md/notes/seo-and-geo.md" />
+```
+
+An agent that prefers plain text can grab that file instead of parsing the whole page. Google doesn't need it, so treat it as a nice extra, not a ranking trick.
+
+## What Worked for Lanjut
+
+Here's where Lanjut shows up outside its own site:
+
+- I posted about it on my social media accounts.
+- I launched it on Product Hunt.
+- It's [listed on AlternativeTo](https://alternativeto.net/software/lanjut/about/) next to other résumé builders.
+- It has project pages on [Peerlist](https://peerlist.io/rimzzlabs/project/lanjut) and [Devpost](https://devpost.com/software/lanjut).
+- And on this site, [Introducing Lanjut](/notes/introducing-lanjut/) explains why I built it.
+
+Look at how those pages describe it. AlternativeTo calls Lanjut a free, open-source ATS résumé builder that works without an account. My own note says free, open source, no account, and your resume stays in your browser.
+
+Now compare that with my question: free, no account, private. Pretty close, isn't it?
+
+<NoteImage
+  src={OneSentenceEverywhere}
+  alt="A diagram of one product description used in many places. On the left, your one sentence, which for Lanjut is free, open-source CV builder, no account. Arrows lead to your site's title and meta description, the first line of your README on GitHub, directories like Product Hunt and AlternativeTo, your posts, and your social bios. From there, arrows lead to an assistant that finds the same words in several places, and then to your product in the answer."
+  caption="The same sentence in many places"
+/>
+
+Can I prove that's why the assistant picked Lanjut? No. Nobody outside those AI companies can see exactly how an answer gets put together. But if I had to bet, I'd bet on those listings.
+
+## A Playbook for Your Product
+
+Okay, so what can you do with your own product? Whether you're a developer with a side project or a founder with a startup, the steps are the same. Some steps are code, and some are writing.
+
+### Pick One Sentence
+
+Before you touch any code, write one sentence that says what your product is and who it's for. Use the words your users would type, not your internal pitch.
+
+For Lanjut, it's roughly "a free, open-source CV builder, no account needed." Then use that same sentence everywhere: the page title, the meta description, the README, every listing, every bio. It feels repetitive, but that repetition lets any reader, human or bot, describe your product the same way you do.
+
+### Fix Your Own Pages
+
+Start with the `<head>`. Here's what a landing page needs, at minimum:
+
+```html
+<title>Your App: What It Does, for Whom</title>
+<meta name="description" content="Your one sentence, in plain words." />
+<link rel="canonical" href="https://your-app.com/" />
+
+<!-- only if you have more than one language -->
+<link rel="alternate" hreflang="en" href="https://your-app.com/" />
+<link rel="alternate" hreflang="id" href="https://your-app.com/id/" />
+<link rel="alternate" hreflang="x-default" href="https://your-app.com/" />
+
+<meta property="og:title" content="Your App: What It Does, for Whom" />
+<meta property="og:description" content="Your one sentence, in plain words." />
+<meta property="og:image" content="https://your-app.com/og.png" />
+```
+
+Then add a sitemap, so crawlers don't have to discover every page by following links. In Astro, it's one integration:
+
+```js
+import { defineConfig } from "astro/config";
+import sitemap from "@astrojs/sitemap";
+
+export default defineConfig({
+  site: "https://your-app.com",
+  integrations: [sitemap()],
+});
+```
+
+Next.js has a `sitemap.ts` file convention that does the same job.
+
+Last, add structured data. This is a JSON-LD block that tells machines, in their own format, what your page is about. The trick is to connect the pieces: your organization, your app, and the other places where your product lives.
+
+```html
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://your-app.com/#organization",
+        "name": "Your App",
+        "url": "https://your-app.com",
+        "sameAs": [
+          "https://github.com/you/your-app",
+          "https://www.linkedin.com/company/your-app",
+          "https://x.com/your_app"
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Your App",
+        "url": "https://your-app.com",
+        "description": "Your one sentence, in plain words.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "publisher": { "@id": "https://your-app.com/#organization" }
+      }
+    ]
+  }
+</script>
+```
+
+The `sameAs` list is the interesting part. It says "this GitHub repo, this LinkedIn page, and this X account are all the same thing." That helps a search engine connect your product to everything written about it elsewhere.
+
+### Get Listed Elsewhere
+
+This is the part I spent the most time on with Lanjut, and it's the part no code can do for you. Find the places where your users already look:
+
+- Launch sites like Product Hunt.
+- Directories like AlternativeTo, where people search for "an alternative to X."
+- Developer profiles like GitHub, Peerlist, and Devpost. Fill in the description and the topics.
+- Your own posts: why you built it, how it works, what you learned.
+
+Every listing is another page that describes your product, ideally in your one sentence. Just keep it real. A listing you made for a product that exists is fine. A hundred fake reviews is spam.
+
+### Tell Search Engines
+
+Don't wait for crawlers to find you. Add your site to [Google Search Console](https://search.google.com/search-console) and [Bing Webmaster Tools](https://www.bing.com/webmasters), and submit your sitemap in both. Bing can import your setup straight from Search Console, so the second one takes a minute.
+
+Bing, Yandex, and a few other engines also support [IndexNow](https://www.indexnow.org/), a small protocol for telling them a page changed. You host a key file at your domain root, then ping them when you publish:
+
+```bash
+curl "https://api.indexnow.org/indexnow?url=https://your-app.com/new-page&key=YOUR_KEY"
+```
+
+Google doesn't use IndexNow, so for Google, the sitemap in Search Console is still the way.
+
+### Measure It
+
+How do you know any of this works? Search Console shows which searches your pages appear for, how often, and how often people click. That's your SEO scoreboard.
+
+AI answers are harder to measure. Some assistants send visitors with a referrer you can spot in your analytics, like `chatgpt.com` or `perplexity.ai`, and ChatGPT adds `utm_source=chatgpt.com` to its links. Beyond that, the simplest check is the one that started this note: ask the assistants yourself. Use the words your users would use, not your product name, and write down what they answer every few weeks.
+
+## Useful Tools
+
+You don't have to check everything by hand. These tools are free, and each one answers a different question.
+
+### Can an Agent Read It?
+
+[Is It Agent Ready](https://isitagentready.com/) is a scanner from Cloudflare. Paste your URL, and it checks for agent-friendly standards like `llms.txt`, MCP, agent skills, and markdown versions of your pages. For each failed check, it gives you a prompt you can hand to your coding agent.
+
+Take the score with a grain of salt, though. Some of those checks, like `llms.txt`, don't matter to Google at all. Treat it as a list of ideas, not a grade.
+
+### How Does My Link Look?
+
+[OpenGraph.to](https://www.opengraph.to/) shows how your link looks when someone shares it on WhatsApp, X, LinkedIn, and more. It checks your Open Graph tags and image size, then gives you the fixes to copy. It's free, and you don't need an account.
+
+Run it after you change the `og:` tags from the playbook, and again before you post a launch.
+
+### How Do Search Engines See Me?
+
+[Google Search Console](https://search.google.com/search-console) tells you which pages Google indexed, which ones it skipped and why, and which searches you show up for. It's also where you submit your sitemap.
+
+[Bing Webmaster Tools](https://www.bing.com/webmasters) is Microsoft's version of the same thing, for Bing. It can import your sites from Search Console, and it accepts IndexNow pings.
+
+Set both up once, then check back every week or two.
+
+## What to Skip
+
+Google's guide also lists things you don't need to do for AI search:
+
+- An `llms.txt` file, which maps your site for language models. Google says it's not needed and doesn't change your visibility. _(This site still serves one, for tools outside Google that may read it.)_
+- Chopping your content into small chunks so AI can quote it.
+- Rewriting for AI with special phrasing or long lists of keyword variations.
+- Fake mentions, like planting your name across blogs, forums, and videos.
+- Extra structured data added only for AI.
+
+What Google does ask for is first-hand content: something only you could write, because you did it. Like, say, a note about how your own side project got found.
