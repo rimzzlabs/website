@@ -16,6 +16,7 @@ const noteSchema = z.object({
 	featured: z.boolean(),
 	author: reference("authors"),
 	relatedPosts: z.array(z.string()).optional(),
+	about: z.array(z.enum(["mayarin"])).optional(),
 });
 
 const notes = defineCollection({

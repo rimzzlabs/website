@@ -1,12 +1,16 @@
 ---
-title: "Memperkenalkan Mayarin, Infrastruktur Pembayaran untuk Bisnis dan AI Agent"
-description: "Mayarin adalah infrastruktur pembayaran: pasang harga dalam rupiah, pelanggan bayar dengan caranya sendiri, dan dana cair sebagai USDC atau USDT ke wallet kamu. Sudah live di mainnet."
+title: "Memperkenalkan Mayarin, Infrastruktur Pembayaran Stablecoin untuk Bisnis dan AI Agent"
+description: "Mayarin (mayarin.xyz) adalah infrastruktur pembayaran stablecoin. Pasang harga dalam rupiah, pelanggan bayar dengan caranya sendiri, dan dana cair sebagai USDC atau USDT ke wallet kamu."
 publishedAt: "10/31/2026"
+updatedAt: "12/21/2026"
 status: "published"
 featured: true
 author: rimzzlabs
 keywords:
   - Mayarin
+  - mayarin.xyz
+  - Mayarin stablecoin
+  - Mayarin bukan Mayar
   - infrastruktur pembayaran
   - payment infrastructure
   - payment gateway crypto Indonesia
@@ -22,6 +26,8 @@ keywords:
 relatedPosts:
   - my-first-trip-abroad-was-a-hackathon-at-ntu
   - introducing-lanjut
+about:
+  - mayarin
 ---
 
 import NoteImage from "@/components/notes/note-image.astro";
@@ -47,6 +53,7 @@ Sekarang Mayarin sudah jalan di _mainnet_ (jaringan blockchain yang live, tempat
 <Callout type="note">
   **Singkatnya:**
 
+  - Mayarin ([mayarin.xyz](https://mayarin.xyz)) adalah infrastruktur pembayaran _stablecoin_ untuk merchant, aplikasi, dan AI agent.
   - Pasang harga dalam mata uang kamu sendiri (ada 22 pilihan), dan kursnya dikunci saat _checkout_. Kamu tidak rugi selisih kurs.
   - Pelanggan bayar pakai yang mereka punya: _wallet_ crypto atau transfer biasa. Metode lokal seperti transfer bank dan QR menyusul.
   - Dana masuk sebagai USDC atau USDT ke _wallet_ milikmu sendiri, bukan ditahan pihak lain.
@@ -58,11 +65,13 @@ Sekarang Mayarin sudah jalan di _mainnet_ (jaringan blockchain yang live, tempat
 
 Kalau harus dirangkum dalam satu kalimat: kamu pasang harga, pelanggan bayar dengan caranya sendiri, dan kamu terima _stablecoin_.
 
-Mayarin (dibaca "Mai-yar-in") adalah infrastruktur pembayaran untuk bisnis yang jualan tanpa batas negara. Di situsnya, kami menyebut Mayarin sebagai _clearing layer_: satu integrasi yang mengurus penetapan harga, penagihan, konversi, sampai _settlement_, yaitu pencairan dana ke merchant.
+Mayarin (dibaca "Mai-yar-in") adalah infrastruktur pembayaran _stablecoin_ untuk bisnis yang jualan tanpa batas negara. Di situsnya, kami menyebut Mayarin sebagai _clearing layer_: satu integrasi yang mengurus penetapan harga, penagihan, konversi, sampai _settlement_, yaitu pencairan dana ke merchant.
 
 Buat bisnis, artinya sederhana. Harga tetap kamu pasang dalam mata uang yang biasa kamu pakai. Pelanggan bayar pakai apa pun yang mereka punya. Dananya masuk ke _wallet_ yang kamu kendalikan, dalam bentuk USDC atau USDT.
 
 Perlu juga dijelaskan Mayarin itu bukan apa. Mayarin bukan _exchange_, bukan bank, dan bukan _custodial wallet_ (dompet yang uangnya dipegang pihak lain). Dana _settlement_ langsung masuk ke _wallet_ milik merchant, dan Mayarin tidak pernah memegang uang fiat. Posisinya ada di tengah: menghitung harga, memilih jalur, menukar aset, mencairkan dana, dan mencatat setiap pembayaran. Kamu tidak perlu mengurus infrastruktur blockchain sendiri.
+
+Satu lagi soal nama, karena sering tertukar di mesin pencari. Mayarin beralamat di [mayarin.xyz](https://mayarin.xyz). Mayarin bukan Mayar (mayar.id), platform pembayaran asal Indonesia, dan tidak ada hubungannya dengan label fashion Mayarin maupun mayarin.com.
 
 <NoteImage
   lang="id"
@@ -345,6 +354,12 @@ Beberapa hal yang perlu kamu tahu:
 - **Harga** bisa dipasang dalam 22 mata uang lokal, termasuk IDR, SGD, MYR, THB, PHP, VND, USD, EUR, JPY, dan AUD.
 
 ## Pertanyaan yang Sering Muncul
+
+**Apakah Mayarin sama dengan Mayar?**
+Bukan. Mayar (mayar.id) adalah platform pembayaran asal Indonesia yang terpisah, dengan timnya sendiri. Mayarin adalah infrastruktur pembayaran _stablecoin_ di [mayarin.xyz](https://mayarin.xyz), dan dananya cair sebagai USDC atau USDT langsung ke _wallet_ milik merchant. Mayarin juga tidak ada hubungannya dengan label fashion Mayarin maupun mayarin.com.
+
+**Siapa yang membangun Mayarin?**
+[Muhamad Rizky](https://rizzky.xyz/) dan saya, Rizki Citra. Rizky memimpin produk, sedangkan saya mengurus UX dan membangun aplikasi yang dipakai merchant. Mayarin lahir di NTU CCTF × SNZ InnovateX 2026 di Singapura, dan pulang membawa Builder Recognition Award.
 
 **Apakah Mayarin itu exchange crypto?**
 Bukan. Mayarin adalah infrastruktur pembayaran. Aset pembayar memang ditukar sebagai bagian dari pembayaran, tapi Mayarin tidak menjalankan _exchange_, dan _settlement_ langsung masuk ke _wallet_ milikmu.

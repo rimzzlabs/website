@@ -1,13 +1,16 @@
 ---
-title: "Introducing Mayarin, Payment Infrastructure for People, Apps, and AI Agents"
-description: "Mayarin is payment infrastructure: price in local currency, let customers pay their way, and settle in USDC or USDT to your own wallet. Live on mainnet."
+title: "Introducing Mayarin, Stablecoin Payment Infrastructure for People, Apps, and AI Agents"
+description: "Mayarin (mayarin.xyz) is stablecoin payment infrastructure. Price in local currency, let customers pay their way, and settle in USDC or USDT to your own wallet."
 publishedAt: "10/31/2026"
+updatedAt: "12/21/2026"
 status: "published"
 featured: true
 author: rimzzlabs
 keywords:
   - Mayarin
+  - mayarin.xyz
   - Mayarin payments
+  - Mayarin stablecoin
   - payment infrastructure
   - stablecoin payment infrastructure
   - stablecoin settlement
@@ -24,6 +27,8 @@ keywords:
 relatedPosts:
   - my-first-trip-abroad-was-a-hackathon-at-ntu
   - introducing-lanjut
+about:
+  - mayarin
 ---
 
 import NoteImage from "@/components/notes/note-image.astro";
@@ -45,6 +50,7 @@ Now it runs on mainnet (the live blockchain networks, where real money moves) an
 <Callout type="note">
   **In short:**
 
+  - Mayarin ([mayarin.xyz](https://mayarin.xyz)) is stablecoin payment infrastructure for merchants, apps, and AI agents.
   - A merchant prices in their own currency (22 are supported), and the rate is locked at checkout.
   - The payer pays with what they already have: a connected wallet or a plain transfer. Local methods like a bank transfer or QR payment come next.
   - The merchant gets paid in USDC or USDT, in a wallet they control.
@@ -52,13 +58,15 @@ Now it runs on mainnet (the live blockchain networks, where real money moves) an
   - It's live on Base, Polygon, Arbitrum, and BNB Smart Chain. Try it at [mayarin.xyz](https://mayarin.xyz), and read the docs at [docs.mayarin.xyz](https://docs.mayarin.xyz).
 </Callout>
 
-## What Mayarin Is
+## What Is Mayarin
 
-Mayarin (pronounced "My-ar-in") is payment infrastructure for the borderless economy. On the site we call it a clearing layer: one integration that covers pricing, collection, conversion, and settlement.
+Mayarin (pronounced "My-ar-in") is stablecoin payment infrastructure for the borderless economy. On the site we call it a clearing layer: one integration that covers pricing, collection, conversion, and settlement.
 
 In plain words, a merchant sets a price in the currency they already use. The customer pays with whatever they have. The merchant receives a stablecoin, USDC or USDT, in a wallet they control.
 
 It's worth saying what Mayarin is not. It isn't an exchange, a bank, or a custodial wallet. Settlements go straight to a wallet the merchant controls, and Mayarin never holds fiat. It's the layer in the middle that quotes, routes, converts, settles, and records each payment, so the merchant never has to run blockchain infrastructure themselves.
+
+One more note, on the name, because search engines mix it up. Mayarin lives at [mayarin.xyz](https://mayarin.xyz). It isn't Mayar (mayar.id), the Indonesian payment platform, and it has nothing to do with the Mayarin fashion label or mayarin.com.
 
 <NoteImage
   lang="en"
@@ -317,6 +325,12 @@ A few details worth knowing:
 - **Pricing** works in 22 local currencies, including IDR, SGD, MYR, THB, PHP, VND, USD, EUR, JPY, and AUD.
 
 ## Questions People Ask
+
+**Is Mayarin the same as Mayar?**
+No. Mayar (mayar.id) is a separate Indonesian payment platform with its own team. Mayarin is stablecoin payment infrastructure at [mayarin.xyz](https://mayarin.xyz), and it settles USDC or USDT straight to the merchant's own wallet. Mayarin is also unrelated to the Mayarin fashion label and to mayarin.com.
+
+**Who built Mayarin?**
+[Muhamad Rizky](https://rizzky.xyz/) and me, Rizki Citra. Rizky leads the product, and I handle the UX and build the app merchants use. We started it at NTU CCTF × SNZ InnovateX 2026 in Singapore, where it won the Builder Recognition Award.
 
 **Is Mayarin a crypto exchange?**
 No. Mayarin is payment infrastructure. It converts the payer's asset as part of a payment, but it doesn't run an exchange, and settlements go straight to a wallet you control.
