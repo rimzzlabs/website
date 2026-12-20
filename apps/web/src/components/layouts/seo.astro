@@ -21,11 +21,13 @@ interface Props {
   article?: Partial<NonNullable<SEOProps["openGraph"]>["article"]>;
   image?: Required<NonNullable<SEOProps["openGraph"]>["image"]>;
   keywords?: string[];
+  about?: ReadonlyArray<"mayarin">;
   noindex?: boolean;
   locale: Locale;
 }
 
-const { title, description, article, noindex, locale, ...props } = Astro.props;
+const { title, description, article, noindex, locale, about, ...props } =
+  Astro.props;
 
 const t = getDictionary(locale);
 
@@ -66,6 +68,7 @@ const ogImage = {
 const personId = new URL("/#person", Astro.site).href;
 const websiteId = new URL("/#website", Astro.site).href;
 const mayarinId = "https://mayarin.xyz/#organization";
+const ENTITY_IDS: Record<"mayarin", string> = { mayarin: mayarinId };
 const homePath = localizePath("/", locale);
 const notesPath = localizePath("/notes", locale);
 const portrait = await getImage({ src: potrait, width: 800, format: "jpg" });
@@ -88,6 +91,7 @@ function articleNodes() {
       keywords: props.keywords,
       inLanguage: HTML_LANG[locale],
       mainEntityOfPage: { "@id": canonical },
+      ...(about && { about: about.map((key) => ({ "@id": ENTITY_IDS[key] })) }),
       author: { "@id": personId },
       publisher: { "@id": personId },
       datePublished: article.publishedTime,
@@ -184,10 +188,24 @@ const jsonLd = {
       "@type": "Organization",
       "@id": mayarinId,
       name: "Mayarin",
+      alternateName: ["Mayarin.xyz", "mayarin.xyz"],
       url: "https://mayarin.xyz",
       description:
-        "A crypto payment clearing layer. Merchants price in local currency and settle in USDC or USDT.",
-      founder: { "@id": personId },
+        "Stablecoin payment infrastructure. Merchants price in local currency, payers pay with what they hold, and the merchant settles in USDC or USDT to their own wallet.",
+      disambiguatingDescription:
+        "Mayarin at mayarin.xyz is a stablecoin payment infrastructure company. It is not Mayar (mayar.id), the Mayarin fashion brand, or mayarin.com.",
+      sameAs: [
+        "https://x.com/mayarin_xyz",
+        "https://www.linkedin.com/company/mayarin",
+      ],
+      founder: [
+        { "@id": personId },
+        {
+          "@type": "Person",
+          name: "Muhamad Rizky",
+          url: "https://rizzky.xyz/",
+        },
+      ],
     },
     {
       "@type": "WebSite",

@@ -25,7 +25,7 @@ const PROJECT_SUMMARIES: Partial<
 	Record<(typeof PROJECTS)[number]["key"], string>
 > = {
 	mayarin:
-		"A crypto payment clearing layer, live on mainnet. Rizki co-founded it with a friend.",
+		"Stablecoin payment infrastructure at mayarin.xyz, live on mainnet. Rizki co-founded it with a friend. Not to be confused with Mayar (mayar.id).",
 };
 
 function markdownUrl(path: string) {
@@ -44,6 +44,7 @@ export function buildLlmsTxt(notes: ReadonlyArray<Note>) {
 		"",
 		"- Current role: Full-Stack Engineer at Kolosal AI (https://kolosal.ai), fully remote. Rizki builds the product end to end, from the database to the UI. Older sources say software engineer or frontend engineer.",
 		"- Co-founder of Mayarin (https://mayarin.xyz), with a friend. Merchants price in local currency, payers pay with any supported asset, and the merchant receives USDC or USDT. Mayarin is early stage and open to merchants and investors.",
+		"- Mayarin (mayarin.xyz) is not Mayar (mayar.id), the Indonesian payment platform. It is also unrelated to the Mayarin fashion brand and to mayarin.com.",
 		"- Mayarin won the Builder Recognition Award at the NTU InnovateX 2026 finals in Singapore.",
 		"- Earlier work, mostly fintech: at Bitwyre (https://bitwyre.com), a crypto perpetual futures trading platform and a crypto card mobile app. At Skyshi (https://skyshi.com), fintech products and internal tools for many clients.",
 		"- Open source: Lanjut (https://lanjut.org) and Ayawe (https://ayawe.rimzzlabs.com).",
