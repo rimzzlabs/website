@@ -30,8 +30,6 @@ import PaymentFlow from "@/assets/notes/introducing-mayarin/mayarin-payment-flow
 import PaymentPaths from "@/assets/notes/introducing-mayarin/mayarin-payment-paths.png";
 import X402Flow from "@/assets/notes/introducing-mayarin/mayarin-x402-flow.png";
 import AgentPayables from "@/assets/notes/introducing-mayarin/mayarin-agent-payables.png";
-import CheckoutPreview from "@/assets/notes/introducing-mayarin/checkout-preview.webp";
-import ModalCheckout from "@/assets/notes/introducing-mayarin/modal-checkout.webp";
 import DashboardOverview from "@/assets/notes/introducing-mayarin/dashboard-overview.webp";
 import AnalyticsOverview from "@/assets/notes/introducing-mayarin/analytics-overview.webp";
 import GrindingInB2 from "@/assets/notes/my-first-trip-abroad-was-a-hackathon-at-ntu/grinding-in-b2.jpg";
@@ -44,13 +42,13 @@ Bayangkan kamu jual jasa ke klien di Singapura. Kamu maunya pasang harga dalam r
 
 Awalnya Mayarin bukan rencana bisnis. Dia lahir dari hackathon, nyaris tanpa rencana. Idenya datang dari teman saya, [Muhamad Rizky](https://rizzky.xyz/), kami bangun berdua untuk kompetisi di Singapura, dan pelan-pelan proyek lomba itu berubah jadi produk sungguhan.
 
-Sekarang Mayarin sudah jalan di _mainnet_ dan memproses pembayaran sungguhan yang langsung masuk ke _wallet_ milik merchant. Di catatan ini saya ceritakan apa itu Mayarin, kenapa kami lanjut membangunnya setelah hackathon, cara kerjanya, dan siapa di baliknya.
+Sekarang Mayarin sudah jalan di _mainnet_ (jaringan blockchain yang live, tempat uang sungguhan bergerak) dan memproses pembayaran sungguhan yang langsung masuk ke _wallet_ milik merchant. Di catatan ini saya ceritakan apa itu Mayarin, kenapa kami lanjut membangunnya setelah hackathon, cara kerjanya, dan siapa di baliknya.
 
 <Callout type="note">
   **Singkatnya:**
 
   - Pasang harga dalam mata uang kamu sendiri (ada 22 pilihan), dan kursnya dikunci saat _checkout_. Kamu tidak rugi selisih kurs.
-  - Pelanggan bayar pakai yang mereka punya: _wallet_ crypto, transfer biasa, atau metode lokal seperti transfer bank dan QR.
+  - Pelanggan bayar pakai yang mereka punya: _wallet_ crypto atau transfer biasa. Metode lokal seperti transfer bank dan QR menyusul.
   - Dana masuk sebagai USDC atau USDT ke _wallet_ milikmu sendiri, bukan ditahan pihak lain.
   - Software juga bisa bayar. AI agent membayar lewat alur yang sama dengan manusia.
   - Sudah live di Base, Polygon, Arbitrum, dan BNB Smart Chain. Coba di [mayarin.xyz](https://mayarin.xyz), dokumentasinya ada di [docs.mayarin.xyz](https://docs.mayarin.xyz).
@@ -98,7 +96,7 @@ Biasanya proyek hackathon selesai begitu acara penghargaan bubar. Mayarin tidak,
 
 Kamu mungkin mengira yang melirik adalah para akademisi NTU. Ternyata bukan. Yang tertarik justru orang-orang SNZ Holding, pihak industri di acara itu.
 
-Dari situ pertanyaan saya dan Rizky berubah. Bukan lagi soal menang lomba, tapi soal bisa tidaknya prototipe hackathon ini tumbuh jadi produk yang benar-benar dipakai orang. Waktu final, Mayarin masih jalan di _testnet_. Sekarang sudah di _mainnet_.
+Dari situ pertanyaan saya dan Rizky berubah. Bukan lagi soal menang lomba, tapi soal bisa tidaknya prototipe hackathon ini tumbuh jadi produk yang benar-benar dipakai orang. Kami pun memutuskan untuk mencobanya.
 
 ## Kenapa Mayarin Ada
 
@@ -143,30 +141,19 @@ Biasanya kamu tidak perlu memilih jalurnya. _Hosted checkout_ akan menawarkan ja
   caption="Tiga pintu masuk, satu pembukuan di belakangnya"
 />
 
-Ada juga opsi keempat untuk pelanggan yang tidak punya crypto. Di _checkout_, mereka bisa memilih metode lokal seperti transfer bank, _e-wallet_, QR, atau _online banking_, lalu bayar dalam mata uang mereka sendiri. Pembayaran itu diterima mitra berlisensi, dan merchant tetap menerima _stablecoin_.
+Ada juga opsi keempat untuk pelanggan yang tidak punya crypto. Di _checkout_, mereka bisa memilih metode lokal seperti transfer bank, _e-wallet_, QR, atau _online banking_, lalu bayar dalam mata uang mereka sendiri. Pembayaran itu diterima mitra berlisensi, dan merchant tetap menerima _stablecoin_. Jalur ini belum live, dan baru dibuka setelah mitra mengaktifkannya untuk pembayaran sungguhan.
 
 ## Tampilan Checkout
 
 Pelanggan tidak perlu paham blockchain. Mereka cukup lihat angkanya, scan, lalu bayar.
 
-Ini yang dilihat pelanggan. Pesanannya dihargai dalam rupiah, dan _checkout_ memberi tahu persis berapa USDC yang harus dikirim, lewat jaringan apa, ke alamat mana. Ada hitung mundur karena kurs cuma dikunci untuk waktu tertentu. Buat kamu, artinya harga yang kamu pasang adalah harga yang kamu terima.
+Begini alurnya buat pelanggan. Pesanannya dihargai dalam rupiah, dan _checkout_ memberi tahu persis berapa USDC yang harus dikirim, lewat jaringan apa, ke alamat mana.
 
-<NoteImage
-  lang="id"
-  src={CheckoutPreview}
-  alt="Hosted checkout Mayarin. Di kiri, pesanan dari Parahyangan Supply di Bandung berisi dua topi dengan total Rp 115.000,00, dan pelacak status: menunggu pembayaran, memproses pembayaran, berhasil. Di kanan, kode QR, jumlah USDC yang harus dikirim, jaringannya, alamat deposit, dan penghitung waktu."
-  caption="Hosted checkout dengan harga rupiah, dibayar pakai USDC (tangkapan layar testnet)"
-/>
+_Hosted checkout_-nya cuma satu halaman. Di kiri ada rincian pesanan: daftar barang, total dalam rupiah, dan pelacak status dari menunggu pembayaran, diproses, sampai berhasil. Di kanan ada kode QR, jumlah yang harus dikirim, jaringannya, dan alamat deposit, plus pengingat bahwa hanya token di jaringan itu yang dihitung.
 
-Kalau kamu tidak mau pelanggan keluar dari aplikasimu, _checkout_-nya bisa dipasang sebagai _modal_ di dalam aplikasi. Pelanggan memilih aset dan jaringannya, lalu melihat totalnya sebelum bayar.
+Ada hitung mundur karena kurs cuma dikunci untuk waktu tertentu. Halamannya juga ter-_update_ sendiri begitu dana masuk, jadi pelanggan tidak perlu _refresh_. Buat kamu, artinya harga yang kamu pasang adalah harga yang kamu terima.
 
-<NoteImage
-  lang="id"
-  src={ModalCheckout}
-  alt="Modal checkout Mayarin untuk Parahyangan Supply. Harganya Rp 65.000,00. Pembayar memilih USDC di Ethereum Sepolia, melihat total 3,583567 USDC, lalu menekan Continue with USDC."
-  caption="Modal checkout di dalam aplikasi (tangkapan layar testnet)"
-  class="mx-auto max-w-sm"
-/>
+Kalau kamu tidak mau pelanggan keluar dari aplikasimu, _checkout_-nya bisa dipasang sebagai _modal_ di dalam aplikasi. Pelanggan memilih aset dan jaringannya, boleh mengisi alamat pengembalian dana kalau mau, lalu melihat totalnya sebelum bayar.
 
 ## Integrasi Lewat SDK
 
@@ -219,7 +206,7 @@ Semua urusan pembayaran ada di satu tempat: pembayaran, pesanan, _invoice_, lang
 
 <NoteImage
   lang="id"
-  caption="Dashboard merchant: ringkasan saldo, pendapatan, dan pembayaran terbaru, serta halaman analitik (tangkapan layar testnet)"
+  caption="Dashboard merchant: ringkasan saldo, pendapatan, dan pembayaran terbaru, serta halaman analitik (data contoh)"
   images={[
     {
       src: DashboardOverview,
@@ -354,7 +341,7 @@ Beberapa hal yang perlu kamu tahu:
 
 - **Biaya** sebesar 0,5% ditambah biaya _gas_ jaringan yang kecil, totalnya sekitar 0,6% untuk pembayaran bernilai besar.
 - **_Settlement_** masuk ke _wallet_ yang kamu kendalikan. Kalau pelanggan bayar dengan mata uang lokal, pembayaran itu diterima mitra berlisensi, jadi Mayarin tidak pernah memegang uang fiat atau dokumen identitas.
-- **Metode pembayaran lokal** masih berjalan di _sandbox_ milik mitra, sampai mitra tersebut membukanya untuk penggunaan live.
+- **Metode pembayaran lokal** belum live. Metode ini baru dibuka setelah mitra berlisensi kami mengaktifkannya untuk pembayaran sungguhan.
 - **Harga** bisa dipasang dalam 22 mata uang lokal, termasuk IDR, SGD, MYR, THB, PHP, VND, USD, EUR, JPY, dan AUD.
 
 ## Pertanyaan yang Sering Muncul
@@ -363,7 +350,7 @@ Beberapa hal yang perlu kamu tahu:
 Bukan. Mayarin adalah infrastruktur pembayaran. Aset pembayar memang ditukar sebagai bagian dari pembayaran, tapi Mayarin tidak menjalankan _exchange_, dan _settlement_ langsung masuk ke _wallet_ milikmu.
 
 **Apakah pelanggan saya harus punya crypto?**
-Tidak. Mereka bisa bayar pakai aset crypto yang didukung, atau memilih metode lokal seperti transfer bank, _e-wallet_, atau QR, lalu bayar dalam mata uang mereka sendiri.
+Untuk saat ini, ya. Mereka bayar pakai aset crypto yang didukung. Begitu metode lokal live, mereka juga bisa memilih transfer bank, _e-wallet_, atau QR, lalu bayar dalam mata uang mereka sendiri.
 
 **Apakah saya harus paham blockchain?**
 Tidak. Kamu cukup pasang harga dalam mata uangmu sendiri, lalu bagikan _payment link_, _invoice_, atau kode QR. Pemilihan jaringan dan penukaran aset terjadi di balik layar _checkout_.
@@ -383,6 +370,6 @@ Saat ini, fokus kami adalah B2B.
 
 Artinya bisnis yang menagih bisnis lain, platform yang membayar penjual dan mitranya, serta tim yang ingin _settlement_ dalam _stablecoin_ tanpa harus menjalankan infrastruktur blockchain sendiri.
 
-Kalau itu menggambarkan bisnismu, mulai dari [mayarin.xyz](https://mayarin.xyz). Tim _engineering_ kamu bisa membaca [dokumentasinya](https://docs.mayarin.xyz) dan menguji seluruh alur di _sandbox_ sebelum ada uang sungguhan yang bergerak.
+Kalau itu menggambarkan bisnismu, mulai dari [mayarin.xyz](https://mayarin.xyz). Tim _engineering_ kamu bisa membaca [dokumentasinya](https://docs.mayarin.xyz) dan membuat _payment link_ pertama cukup dengan beberapa baris kode.
 
 Untuk kabar terbaru, ikuti Mayarin di [X](https://x.com/mayarin_xyz) dan [LinkedIn](https://linkedin.com/company/mayarin).

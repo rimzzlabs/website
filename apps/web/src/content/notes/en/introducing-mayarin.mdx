@@ -32,8 +32,6 @@ import PaymentFlow from "@/assets/notes/introducing-mayarin/mayarin-payment-flow
 import PaymentPaths from "@/assets/notes/introducing-mayarin/mayarin-payment-paths-en.png";
 import X402Flow from "@/assets/notes/introducing-mayarin/mayarin-x402-flow-en.png";
 import AgentPayables from "@/assets/notes/introducing-mayarin/mayarin-agent-payables-en.png";
-import CheckoutPreview from "@/assets/notes/introducing-mayarin/checkout-preview.webp";
-import ModalCheckout from "@/assets/notes/introducing-mayarin/modal-checkout.webp";
 import DashboardOverview from "@/assets/notes/introducing-mayarin/dashboard-overview.webp";
 import AnalyticsOverview from "@/assets/notes/introducing-mayarin/analytics-overview.webp";
 import GrindingInB2 from "@/assets/notes/my-first-trip-abroad-was-a-hackathon-at-ntu/grinding-in-b2.jpg";
@@ -42,13 +40,13 @@ import ProfWen from "@/assets/notes/my-first-trip-abroad-was-a-hackathon-at-ntu/
 
 Some products start with a business plan. [Mayarin](https://mayarin.xyz) started with a hackathon entry, almost out of nowhere. My friend [Muhamad Rizky](https://rizzky.xyz/) had the idea, we built it for a competition in Singapore, and somewhere along the way it stopped being just a competition project.
 
-Now it's on mainnet, settling real payments into merchants' own wallets. Here's what Mayarin is, why we kept building it after the hackathon, how it works, and who's behind it.
+Now it runs on mainnet (the live blockchain networks, where real money moves) and settles real payments into merchants' own wallets. Here's what Mayarin is, why we kept building it after the hackathon, how it works, and who's behind it.
 
 <Callout type="note">
   **In short:**
 
   - A merchant prices in their own currency (22 are supported), and the rate is locked at checkout.
-  - The payer pays with what they already have: a connected wallet, a plain transfer, or a local method like a bank transfer or QR payment.
+  - The payer pays with what they already have: a connected wallet or a plain transfer. Local methods like a bank transfer or QR payment come next.
   - The merchant gets paid in USDC or USDT, in a wallet they control.
   - Software can pay too. An AI agent pays through the same flow as a person.
   - It's live on Base, Polygon, Arbitrum, and BNB Smart Chain. Try it at [mayarin.xyz](https://mayarin.xyz), and read the docs at [docs.mayarin.xyz](https://docs.mayarin.xyz).
@@ -92,7 +90,7 @@ Most hackathon projects end at the award ceremony. Ours didn't, because of who s
 
 You'd expect the academics at NTU to be the ones paying attention. They weren't. The interest came from the SNZ Holding people, the industry side of the event.
 
-That changed the question Rizky and I were asking. It was no longer about winning a competition. It was about whether we could grow a hackathon prototype into a product people can actually use. At the finals, Mayarin ran on testnet. Today it runs on mainnet.
+That changed the question Rizky and I were asking. It was no longer about winning a competition. It was about whether we could grow a hackathon prototype into a product people can actually use. We decided to find out.
 
 ## Why It Exists
 
@@ -133,28 +131,17 @@ You don't usually pick the path yourself. The hosted checkout offers what fits t
   caption="Three ways in, one ledger behind them"
 />
 
-There's also a fourth option for customers without crypto. At checkout, they can pick a local method like a bank transfer, an e-wallet, a QR payment, or online banking, and pay in their own currency. A licensed partner takes that payment, and the merchant still settles in a stablecoin.
+There's also a fourth option for customers without crypto. At checkout, they can pick a local method like a bank transfer, an e-wallet, a QR payment, or online banking, and pay in their own currency. A licensed partner takes that payment, and the merchant still settles in a stablecoin. This path is not live yet: it opens once the partner turns it on for real payments.
 
 ## The Checkout
 
-This is what a customer sees. The order is priced in rupiah, and the checkout tells the payer exactly how much USDC to send, on which network, to which address. There's a countdown, because the rate is locked only for a limited time.
+Here's what a customer goes through. The order is priced in rupiah, and the checkout tells the payer exactly how much USDC to send, on which network, to which address.
 
-<NoteImage
-  lang="en"
-  src={CheckoutPreview}
-  alt="The Mayarin hosted checkout. On the left, an order from Parahyangan Supply in Bandung for two caps, totalling Rp 115.000,00, with a status tracker: waiting for payment, processing payment, success. On the right, a QR code and the exact USDC amount to send, the network, the deposit address, and a timer."
-  caption="The hosted checkout, priced in rupiah and paid in USDC (testnet screenshot)"
-/>
+The hosted checkout is a single page. On the left sits the order: each item, the total in rupiah, and a status tracker that moves from waiting for payment to processing to success. On the right, the payer gets a QR code, the exact amount, the network, and the deposit address, with a reminder that only that token on that network counts.
 
-Merchants who don't want to send customers away can use the checkout as a modal inside their own app instead. The customer picks the asset and network, and sees the total before they pay.
+There's a countdown, because the rate is locked only for a limited time. The page also updates on its own when the money lands, so nobody has to hit refresh.
 
-<NoteImage
-  lang="en"
-  src={ModalCheckout}
-  alt="The Mayarin checkout modal for Parahyangan Supply. The price is Rp 65.000,00. The payer chooses USDC on Ethereum Sepolia, sees the total of 3.583567 USDC, and presses Continue with USDC."
-  caption="The in-app checkout modal (testnet screenshot)"
-  class="mx-auto max-w-sm"
-/>
+Merchants who don't want to send customers away can use the checkout as a modal inside their own app instead. The customer picks the asset and network, can add an optional return address, and sees the total before they pay.
 
 ## Building With the SDK
 
@@ -203,7 +190,7 @@ Not every merchant writes code. The dashboard covers the rest: payments, orders,
 
 <NoteImage
   lang="en"
-  caption="The merchant dashboard: an overview of balance, revenue, and recent payments, and the analytics page (testnet screenshots)"
+  caption="The merchant dashboard: an overview of balance, revenue, and recent payments, and the analytics page (sample data)"
   images={[
     {
       src: DashboardOverview,
@@ -326,7 +313,7 @@ A few details worth knowing:
 
 - **The fee** is 0.5% plus a small network-gas fee, which comes to about 0.6% all in on larger payments.
 - **Settlements** land in a wallet the merchant controls. When a customer pays in local currency, a licensed partner takes that payment, so Mayarin never holds fiat or identity documents.
-- **Local payment methods** still run on the partner's sandbox until the partner enables them for live use.
+- **Local payment methods** are not live yet. They open once our licensed partner turns them on for real payments.
 - **Pricing** works in 22 local currencies, including IDR, SGD, MYR, THB, PHP, VND, USD, EUR, JPY, and AUD.
 
 ## Questions People Ask
@@ -335,7 +322,7 @@ A few details worth knowing:
 No. Mayarin is payment infrastructure. It converts the payer's asset as part of a payment, but it doesn't run an exchange, and settlements go straight to a wallet you control.
 
 **Do my customers need crypto?**
-No. They can pay with a supported crypto asset, or choose a local method like a bank transfer, an e-wallet, or a QR payment and pay in their own currency.
+Today, yes. They pay with a supported crypto asset. Once local methods go live, they can also choose a bank transfer, an e-wallet, or a QR payment and pay in their own currency.
 
 **Do I need to understand blockchain?**
 No. You set the price in your own currency and share a payment link, an invoice, or a QR code. Picking the network and converting the asset happen behind the checkout.
@@ -353,6 +340,6 @@ A 0.5% protocol fee plus a small network-gas fee, about 0.6% all in on larger pa
 
 Right now, our focus is B2B. That means businesses that invoice other businesses, platforms that pay out to sellers and partners, and teams that want stablecoin settlement without running blockchain infrastructure themselves.
 
-If that sounds like your business, start at [mayarin.xyz](https://mayarin.xyz). Your engineers can read the [docs](https://docs.mayarin.xyz) and test the whole flow in the sandbox before any real money moves.
+If that sounds like your business, start at [mayarin.xyz](https://mayarin.xyz). Your engineers can read the [docs](https://docs.mayarin.xyz) and have a first payment link running in a few lines of code.
 
 For updates, follow Mayarin on [X](https://x.com/mayarin_xyz) and [LinkedIn](https://linkedin.com/company/mayarin).
