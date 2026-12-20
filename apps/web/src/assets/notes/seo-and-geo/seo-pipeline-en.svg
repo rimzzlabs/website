@@ -1,0 +1,114 @@
+<svg
+	viewBox="0 0 800 400"
+	xmlns="http://www.w3.org/2000/svg"
+	role="img"
+	aria-label="A search engine handles a page in four steps: crawl, index, rank, and show the result. Each step can break: robots.txt or missing links stop the crawl, a noindex tag or JavaScript-only text stops indexing, an unclear page ranks badly, and a vague description gets skipped."
+>
+	<defs>
+		<marker
+			id="arrow-blue"
+			viewBox="0 0 10 10"
+			refX="9"
+			refY="5"
+			markerWidth="7"
+			markerHeight="7"
+			orient="auto"
+		>
+			<path d="M0 0 L10 5 L0 10 z" fill="#38BDF8" />
+		</marker>
+	</defs>
+
+	<rect width="800" height="400" rx="16" fill="#1C1917" />
+
+	<g
+		font-family="system-ui, sans-serif"
+		font-size="11"
+		fill="#78716C"
+		letter-spacing="1"
+	>
+		<text x="40" y="42">WHAT A SEARCH ENGINE DOES WITH YOUR PAGE</text>
+		<text x="40" y="206">WHAT BREAKS EACH STEP</text>
+	</g>
+
+	<!-- steps -->
+	<g fill="#292524" stroke="#44403C" stroke-width="1.5">
+		<rect x="40" y="60" width="156" height="100" rx="10" />
+		<rect x="228" y="60" width="156" height="100" rx="10" />
+		<rect x="416" y="60" width="156" height="100" rx="10" />
+	</g>
+	<rect
+		x="604"
+		y="60"
+		width="156"
+		height="100"
+		rx="10"
+		fill="#292524"
+		stroke="#FFDD00"
+		stroke-width="2"
+	/>
+	<g font-family="system-ui, sans-serif">
+		<g font-size="11" fill="#78716C">
+			<text x="56" y="84">STEP 1</text>
+			<text x="244" y="84">STEP 2</text>
+			<text x="432" y="84">STEP 3</text>
+			<text x="620" y="84">STEP 4</text>
+		</g>
+		<g font-size="16" font-weight="700" fill="#E7E5E4">
+			<text x="56" y="108">Crawl</text>
+			<text x="244" y="108">Index</text>
+			<text x="432" y="108">Rank</text>
+		</g>
+		<text x="620" y="108" font-size="16" font-weight="700" fill="#FFDD00">
+			Show
+		</text>
+		<g font-size="12" fill="#A8A29E">
+			<text x="56" y="130">a bot follows links</text>
+			<text x="56" y="146">to your page</text>
+			<text x="244" y="130">reads the page and</text>
+			<text x="244" y="146">stores what it is</text>
+			<text x="432" y="130">picks the best</text>
+			<text x="432" y="146">pages for a search</text>
+			<text x="620" y="130">your link shows up</text>
+			<text x="620" y="146">for the right person</text>
+		</g>
+	</g>
+
+	<!-- arrows between steps -->
+	<g stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow-blue)">
+		<line x1="198" y1="110" x2="224" y2="110" />
+		<line x1="386" y1="110" x2="412" y2="110" />
+		<line x1="574" y1="110" x2="600" y2="110" />
+	</g>
+
+	<!-- failures -->
+	<g fill="#1C1917" stroke="#44403C" stroke-width="1.5">
+		<rect x="40" y="220" width="156" height="110" rx="10" />
+		<rect x="228" y="220" width="156" height="110" rx="10" />
+		<rect x="416" y="220" width="156" height="110" rx="10" />
+		<rect x="604" y="220" width="156" height="110" rx="10" />
+	</g>
+	<g font-family="system-ui, sans-serif" font-size="12" fill="#A8A29E">
+		<text x="56" y="252">robots.txt blocks it</text>
+		<text x="56" y="276">no link or sitemap</text>
+		<text x="56" y="300">server errors</text>
+		<text x="244" y="252">a noindex tag</text>
+		<text x="244" y="276">text only after JS</text>
+		<text x="244" y="300">duplicate pages</text>
+		<text x="432" y="252">an unclear title</text>
+		<text x="432" y="276">misses the question</text>
+		<text x="432" y="300">thin content</text>
+		<text x="620" y="252">a vague description</text>
+		<text x="620" y="276">people skip the link</text>
+	</g>
+
+	<text
+		x="400"
+		y="372"
+		text-anchor="middle"
+		font-family="system-ui, sans-serif"
+		font-size="12"
+		fill="#78716C"
+	>
+		If step 1 fails, steps 2 to 4 never happen.
+	</text>
+</svg>
