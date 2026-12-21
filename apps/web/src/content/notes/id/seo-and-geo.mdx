@@ -1,0 +1,341 @@
+---
+title: "SEO dan GEO: Biar Produkmu Ketemu di Google dan di Jawaban AI"
+description: "SEO bikin halamanmu ketemu di mesin pencari, GEO bikin produkmu disebut di jawaban AI. Panduan praktis untuk developer dan founder, dari CV builder gratis saya."
+publishedAt: "12/21/2026"
+status: "draft"
+featured: false
+author: rimzzlabs
+keywords:
+  - SEO dan GEO
+  - apa itu GEO
+  - generative engine optimization
+  - SEO vs GEO
+  - optimasi pencarian AI
+  - cara produk direkomendasikan AI
+  - SEO untuk side project
+  - SEO untuk developer
+  - SEO untuk founder
+  - robots.txt bot AI
+  - structured data JSON-LD
+  - IndexNow
+  - Lanjut
+  - Rizki Citra
+relatedPosts:
+  - introducing-lanjut
+  - introducing-mayarin
+---
+
+import NoteImage from "@/components/notes/note-image.astro";
+
+import SeoPipeline from "@/assets/notes/seo-and-geo/seo-pipeline.png";
+import AiTwoPaths from "@/assets/notes/seo-and-geo/ai-two-paths.png";
+import SearchVsTrainingBots from "@/assets/notes/seo-and-geo/search-vs-training-bots.png";
+import OneSentenceEverywhere from "@/assets/notes/seo-and-geo/one-sentence-everywhere.png";
+
+Belum lama ini, saya iseng tanya ke asisten AI: aplikasi apa yang bisa dipakai untuk bikin CV gratis, tanpa daftar akun, dan tanpa mengorbankan privasi?
+
+Jawabannya lanjut.org. Itu aplikasi saya!
+
+Lalu saya ketik "Lanjut CV builder" di mesin pencari, dan muncul lagi. Senangnya bukan main.
+
+Tapi sampai ke titik itu tidak gratis. [Lanjut](https://lanjut.org) adalah CV builder yang gratis, _open source_, dan mengutamakan privasi, dan saya kerja keras supaya orang tahu soal itu _(posting di media sosial, rilis di Product Hunt, sampai daftar di AlternativeTo)_.
+
+Selama prosesnya, saya terus ketemu dua singkatan: SEO dan GEO. Kalau kamu bikin produk dan ingin orang menemukannya, cepat atau lambat kamu juga bakal ketemu keduanya. Jadi catatan ini membahas artinya, apa yang sebenarnya dilihat bot, dan panduan yang bisa langsung kamu jalankan untuk produkmu sendiri.
+
+<Callout type="note">
+  **Singkatnya:**
+
+  - SEO membantu mesin pencari menemukan halamanmu, memahaminya, lalu menampilkannya ke orang yang tepat.
+  - GEO membantu asisten AI menyebut produkmu saat menulis jawaban.
+  - Kata Google, GEO tetap SEO. Jadi dasar-dasarnya tetap berlaku.
+  - Cek halamanmu dengan cara bot melihatnya: HTML mentah, tanpa JavaScript.
+  - Untuk Lanjut, usaha paling besar ada di urusan tampil di situs lain, dan menurut saya itu terbayar.
+  - Lewati jalan pintas: `llms.txt` tidak membantu di Google, dan _mention_ palsu justru merugikan.
+</Callout>
+
+## Apa Itu SEO
+
+Halaman bagus pun percuma kalau tidak ada yang menemukannya.
+
+SEO adalah singkatan dari _search engine optimization_. Intinya, kerja supaya halamanmu gampang ditemukan, dipahami, dan ditampilkan mesin pencari ke orang yang tepat.
+
+Misalnya saya baru terbitkan halaman baru. Sebelum ada yang bisa menemukannya, mesin pencari harus melakukan beberapa hal:
+
+- **_Crawling_.** Bot mengikuti link dan mengambil halaman itu.
+- **_Indexing_.** Mesin pencari membaca halamannya dan mencatat isinya.
+- **_Ranking_.** Saat ada yang mencari, mesin pencari memilih halaman yang paling cocok.
+
+Kalau semuanya lancar, barulah link saya muncul di depan orang yang tepat.
+
+<NoteImage
+  src={SeoPipeline}
+  alt="Diagram empat langkah mesin pencari memproses halaman: crawl, index, ranking, dan tampil. Di bawah tiap langkah, hal yang bikin gagal. Crawl gagal kalau diblokir robots.txt, tidak ada link atau sitemap, atau server error. Index gagal karena tag noindex, teks yang butuh JavaScript dulu, atau halaman duplikat. Ranking kalah karena judul tidak jelas, isi melenceng dari topik, atau konten tipis. Tampil gagal kalau deskripsinya kabur dan link dilewati orang."
+  caption="Tiap langkah bergantung pada langkah sebelumnya"
+/>
+
+Kalau bot tidak pernah sampai ke halaman saya, langkah berikutnya tidak akan terjadi. Makanya sebagian besar SEO itu urusan "pipa" yang membosankan: _sitemap_, link yang tidak rusak, konten yang tampil tanpa JavaScript, dan judul yang jelas menyebut isi halamannya. Tidak keren, tapi semua hal lain berdiri di atasnya.
+
+## Apa Itu GEO
+
+Sekarang orang tidak cuma _googling_. Mereka juga tanya ke AI.
+
+GEO adalah singkatan dari _generative engine optimization_. Kamu mungkin juga pernah lihat istilah AEO _(answer engine optimization)_. Idenya sama, cuma beda singkatan: asisten AI menulis jawaban, dan kamu ingin produkmu ada di dalamnya.
+
+Lalu bedanya dengan mesin pencari apa? Mesin pencari menampilkan daftar link, lalu kamu yang memilih. Asisten AI memilihkan untukmu: dia membaca beberapa sumber, menulis satu paragraf, lalu menyebut satu atau dua produk. Kalau produkmu tidak ada di paragraf itu, orang yang bertanya bisa jadi tidak pernah tahu produkmu ada.
+
+Apakah itu berarti kamu butuh strategi yang benar-benar baru? Kata Google, tidak. Di [panduan optimasi AI](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) miliknya, Google menulis bahwa _"optimizing for generative AI search is optimizing for the search experience, and thus still SEO."_ AI Overviews dan AI Mode mengambil dari indeks yang sama dengan Google Search biasa.
+
+Jadi semua kerja di bagian SEO tadi tetap terpakai. GEO cuma menambah satu pembaca lagi: model AI yang harus bisa menjelaskan produkmu dalam satu kalimat, dan menjelaskannya dengan benar.
+
+## Cara AI Mengenal Produkmu
+
+AI tidak tahu produkmu secara ajaib. Ada dua jalurnya.
+
+Jalur pertama adalah _training_. Sebelum dirilis, model AI membaca sebagian besar isi web, dan sebagian nyangkut di ingatannya. Di sini kamu tidak bisa berbuat banyak, dan yang dipelajari model biasanya sudah berumur beberapa bulan saat kamu memakainya.
+
+Jalur kedua adalah _live search_. Banyak asisten AI mencari di web sambil menjawab, membaca halaman yang ditemukan, lalu mengutipnya. Bagian inilah yang bisa kamu usahakan, dan caranya mirip SEO lagi: halamanmu harus bisa dijangkau, bisa dibaca, dan jelas menyebut apa isinya.
+
+<NoteImage
+  src={AiTwoPaths}
+  alt="Diagram dua cara asisten AI mengenal produk. Di kiri, training: potret web dari beberapa bulan lalu masuk ke training model, dan sebagian nyangkut. Di kanan, live search: search bot milik asisten mengambil halamanmu hari ini, lalu asisten membaca dan mengutipnya sambil menjawab. Kedua panah menuju jawaban asisten, yang menyebut satu atau dua produk."
+  caption="Training itu potret lama. Live search membaca halamanmu hari ini."
+/>
+
+OpenAI, Anthropic, dan Perplexity masing-masing punya _search bot_ sendiri _(fitur AI Google memakai Googlebot biasa)_. Kalau `robots.txt` kamu memblokir salah satunya, asisten itu tidak bisa membaca halamanmu saat menjawab. Begini cara membukakan pintunya:
+
+```txt
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://your-app.com/sitemap-index.xml
+```
+
+Tapi hati-hati dengan namanya. Tiap perusahaan punya bot lain khusus untuk _training_, dan memblokir bot itu tidak membuatmu hilang dari jawaban AI.
+
+<NoteImage
+  src={SearchVsTrainingBots}
+  alt="Tabel search bot dan bot training. OpenAI memakai OAI-SearchBot untuk pencarian ChatGPT dan GPTBot untuk training model. Anthropic memakai Claude-SearchBot untuk pencarian Claude dan ClaudeBot untuk training model. Perplexity memakai PerplexityBot untuk jawaban, tanpa bot training terpisah. Google memakai Googlebot untuk Search, AI Overviews, dan AI Mode, sementara Google-Extended dipakai untuk opt-out dari training Gemini."
+  caption="Kolom pencarian yang menentukan kamu muncul di jawaban AI atau tidak"
+/>
+
+Artinya, kamu bisa memblokir bot _training_ dan tetap muncul di jawaban AI. Lumayan, kan? Itu juga yang dilakukan situs ini: `robots.txt`-nya bilang boleh untuk pencarian, tidak boleh untuk _training_.
+
+## Apa yang Dilihat Bot
+
+Halaman yang kelihatan cantik di browser belum tentu kelihatan sama di mata bot.
+
+Ini bagian yang sering bikin kita para developer kecolongan. Google menjalankan JavaScript halamanmu sebelum mengindeksnya. Banyak bot AI tidak. Mereka cuma mengunduh HTML mentahnya, lalu membaca apa pun yang ada di situ.
+
+Jadi kalau _landing page_ kamu adalah aplikasi React yang merender semuanya di browser, bot yang tidak menjalankan JavaScript cuma melihat `<div id="root"></div>` yang kosong. _Hero section_ yang sudah kamu poles berjam-jam? Tidak ada.
+
+Kamu bisa mengeceknya dalam sepuluh detik. Ambil halamannya seperti bot, lalu cari heading utamanya:
+
+```bash
+curl -s -A "OAI-SearchBot" https://your-app.com/ | grep -o "<h1[^>]*>.*</h1>"
+```
+
+Kalau perintah itu menampilkan heading kamu, aman. Kalau tidak menampilkan apa-apa, kontenmu baru ada setelah JavaScript jalan. Solusinya, render halaman-halaman penting di server atau saat _build_. Astro, Next.js, Nuxt, dan SvelteKit semuanya bisa. Situs ini dibangun dengan Astro, jadi setiap catatan sudah berupa HTML biasa sebelum sampai ke kamu.
+
+Sekalian, cek juga bagian `<head>`:
+
+```bash
+curl -s https://your-app.com/ | grep -oE "<title>[^<]*</title>|<meta name=\"description\"[^>]*>|<link rel=\"canonical\"[^>]*>"
+```
+
+Yang kamu mau: satu _title_, satu _description_, dan satu URL _canonical_. Waspadai juga _title_ sisa template seperti "React App" yang lupa diganti.
+
+Satu lagi yang dilakukan situs ini untuk _agent_: setiap halaman punya link ke versi markdown-nya sendiri.
+
+```html
+<link rel="alternate" type="text/markdown" href="/md/id/notes/seo-and-geo.md" />
+```
+
+_Agent_ yang lebih suka teks polos bisa langsung mengambil file itu, tanpa harus mengurai seluruh halaman. Google tidak butuh ini, jadi anggap saja bonus, bukan trik untuk naik _ranking_.
+
+## Yang Berhasil untuk Lanjut
+
+Website sendiri saja ternyata tidak cukup.
+
+Ini tempat-tempat Lanjut muncul di luar situsnya sendiri:
+
+- Saya posting soal Lanjut di akun media sosial saya.
+- Saya rilis Lanjut di Product Hunt.
+- Lanjut [terdaftar di AlternativeTo](https://alternativeto.net/software/lanjut/about/), berdampingan dengan resume builder lain.
+- Lanjut punya halaman proyek di [Peerlist](https://peerlist.io/rimzzlabs/project/lanjut) dan [Devpost](https://devpost.com/software/lanjut).
+- Dan di situs ini, [Memperkenalkan Lanjut](/id/notes/introducing-lanjut/) menjelaskan kenapa saya membuatnya.
+
+Coba lihat cara halaman-halaman itu menggambarkan Lanjut. AlternativeTo menyebutnya ATS resume builder yang gratis, _open source_, dan bisa dipakai tanpa akun. Catatan saya sendiri bilang gratis, _open source_, tanpa akun, dan resume kamu tetap di browser.
+
+Sekarang bandingkan dengan pertanyaan saya tadi: gratis, tanpa akun, privasi terjaga. Mirip banget, kan?
+
+<NoteImage
+  src={OneSentenceEverywhere}
+  alt="Diagram satu deskripsi produk yang dipakai di banyak tempat. Di kiri, satu kalimatmu, yang untuk Lanjut berbunyi CV builder gratis, open source, tanpa akun. Panah menuju title dan meta description situsmu, baris pertama README di GitHub, direktori seperti Product Hunt dan AlternativeTo, tulisanmu, dan bio media sosial. Dari sana, panah menuju asisten AI yang menemukan kata yang sama di banyak tempat, lalu ke produkmu di jawabannya."
+  caption="Kalimat yang sama, di banyak tempat"
+/>
+
+Bisakah saya membuktikan itu alasan asisten AI memilih Lanjut? Tidak. Dari luar perusahaan AI, tidak ada yang bisa melihat persis bagaimana sebuah jawaban disusun. Tapi kalau harus menebak, saya pilih daftar-daftar itu.
+
+## Panduan untuk Produkmu
+
+Oke, lalu apa yang bisa kamu lakukan untuk produkmu sendiri? Mau kamu developer dengan _side project_ atau founder dengan _startup_, langkahnya sama. Sebagian berupa kode, sebagian berupa tulisan.
+
+### Tentukan Satu Kalimat
+
+Orang tidak akan merekomendasikan produk yang tidak bisa mereka jelaskan.
+
+Sebelum menyentuh kode, tulis satu kalimat yang menjelaskan apa produkmu dan untuk siapa. Pakai kata-kata yang akan diketik pengguna, bukan bahasa _pitch deck_ kamu.
+
+Untuk Lanjut, kurang lebih bunyinya "CV builder gratis dan _open source_, tanpa perlu akun." Lalu pakai kalimat yang sama di mana-mana: _title_ halaman, _meta description_, README, setiap listing, setiap bio. Memang terasa diulang-ulang, tapi justru pengulangan itu yang bikin semua pembaca, manusia maupun bot, menjelaskan produkmu dengan cara yang sama seperti kamu.
+
+### Rapikan Halamanmu Sendiri
+
+Mulai dari halaman yang sepenuhnya ada di tanganmu.
+
+Mulai dari `<head>`. Ini isi minimal untuk sebuah _landing page_:
+
+```html
+<title>Aplikasimu: Apa Fungsinya, untuk Siapa</title>
+<meta name="description" content="Satu kalimatmu, dengan bahasa yang sederhana." />
+<link rel="canonical" href="https://your-app.com/" />
+
+<!-- hanya kalau situsmu punya lebih dari satu bahasa -->
+<link rel="alternate" hreflang="en" href="https://your-app.com/" />
+<link rel="alternate" hreflang="id" href="https://your-app.com/id/" />
+<link rel="alternate" hreflang="x-default" href="https://your-app.com/" />
+
+<meta property="og:title" content="Aplikasimu: Apa Fungsinya, untuk Siapa" />
+<meta property="og:description" content="Satu kalimatmu, dengan bahasa yang sederhana." />
+<meta property="og:image" content="https://your-app.com/og.png" />
+```
+
+Lalu tambahkan _sitemap_, supaya _crawler_ tidak perlu menemukan setiap halaman dengan menyusuri link satu per satu. Di Astro, cukup satu integrasi:
+
+```js
+import { defineConfig } from "astro/config";
+import sitemap from "@astrojs/sitemap";
+
+export default defineConfig({
+  site: "https://your-app.com",
+  integrations: [sitemap()],
+});
+```
+
+Next.js punya konvensi file `sitemap.ts` untuk pekerjaan yang sama.
+
+Terakhir, tambahkan _structured data_. Ini blok JSON-LD yang memberi tahu mesin, dalam format yang mereka pahami, tentang apa halamanmu. Kuncinya ada di menyambungkan potongan-potongannya: organisasimu, aplikasimu, dan tempat-tempat lain tempat produkmu berada.
+
+```html
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://your-app.com/#organization",
+        "name": "Aplikasimu",
+        "url": "https://your-app.com",
+        "sameAs": [
+          "https://github.com/you/your-app",
+          "https://www.linkedin.com/company/your-app",
+          "https://x.com/your_app"
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Aplikasimu",
+        "url": "https://your-app.com",
+        "description": "Satu kalimatmu, dengan bahasa yang sederhana.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "publisher": { "@id": "https://your-app.com/#organization" }
+      }
+    ]
+  }
+</script>
+```
+
+Bagian paling menarik ada di daftar `sameAs`. Daftar itu bilang "repo GitHub ini, halaman LinkedIn ini, dan akun X ini semuanya adalah hal yang sama." Dengan begitu, mesin pencari lebih gampang menyambungkan produkmu dengan semua yang ditulis orang tentangnya di tempat lain.
+
+### Tampil di Tempat Lain
+
+Bagian ini tidak bisa dikerjakan oleh kode.
+
+Untuk Lanjut, di sinilah waktu saya paling banyak habis. Cari tempat-tempat yang memang sudah didatangi calon penggunamu:
+
+- Situs peluncuran seperti Product Hunt.
+- Direktori seperti AlternativeTo, tempat orang mencari "alternatif untuk X".
+- Profil developer seperti GitHub, Peerlist, dan Devpost. Isi deskripsi dan _topics_-nya.
+- Tulisanmu sendiri: kenapa kamu membuatnya, cara kerjanya, apa yang kamu pelajari.
+
+Setiap listing adalah satu halaman lagi yang menjelaskan produkmu, idealnya dengan satu kalimatmu tadi. Tapi tetap jujur. Listing untuk produk yang memang ada itu wajar. Seratus ulasan palsu itu _spam_.
+
+### Kabari Mesin Pencari
+
+Jangan cuma menunggu _crawler_ datang sendiri.
+
+Daftarkan situsmu ke [Google Search Console](https://search.google.com/search-console) dan [Bing Webmaster Tools](https://www.bing.com/webmasters), lalu kirim _sitemap_ di keduanya. Bing bisa mengimpor pengaturanmu langsung dari Search Console, jadi yang kedua cuma butuh semenit.
+
+Bing, Yandex, dan beberapa mesin pencari lain juga mendukung [IndexNow](https://www.indexnow.org/), protokol kecil untuk memberi tahu mereka bahwa sebuah halaman berubah. Kamu taruh file _key_ di _root_ domainmu, lalu kirim _ping_ setiap kali menerbitkan sesuatu:
+
+```bash
+curl "https://api.indexnow.org/indexnow?url=https://your-app.com/new-page&key=YOUR_KEY"
+```
+
+Google tidak memakai IndexNow, jadi untuk Google, _sitemap_ di Search Console tetap jalurnya.
+
+### Ukur Hasilnya
+
+Tanpa angka, kamu cuma menebak-nebak.
+
+Search Console menampilkan pencarian apa saja yang memunculkan halamanmu, seberapa sering, dan seberapa sering orang mengekliknya. Itu papan skor SEO kamu.
+
+Jawaban AI lebih susah diukur. Sebagian asisten mengirim pengunjung dengan _referrer_ yang bisa kamu lihat di analitik, misalnya `chatgpt.com` atau `perplexity.ai`, dan ChatGPT menambahkan `utm_source=chatgpt.com` ke link-linknya. Selebihnya, cara paling sederhana adalah cara yang memulai catatan ini: tanya sendiri ke asisten AI. Pakai kata-kata yang akan dipakai penggunamu, bukan nama produkmu, lalu catat jawabannya setiap beberapa minggu.
+
+## Tools yang Membantu
+
+Tidak semua harus kamu cek manual.
+
+Tools di bawah ini gratis, dan masing-masing menjawab pertanyaan yang berbeda.
+
+### Bisakah _Agent_ Membacanya?
+
+[Is It Agent Ready](https://isitagentready.com/) adalah pemindai buatan Cloudflare. Tempel URL-mu, lalu dia mengecek standar yang ramah _agent_ seperti `llms.txt`, MCP, _agent skills_, dan versi markdown dari halamanmu. Untuk setiap pengecekan yang gagal, dia memberi _prompt_ yang bisa langsung kamu serahkan ke _coding agent_.
+
+Tapi jangan telan skornya mentah-mentah. Sebagian pengecekan itu, seperti `llms.txt`, sama sekali tidak berpengaruh di Google. Anggap saja daftar ide, bukan rapor.
+
+### Seperti Apa Link-mu Saat Dibagikan?
+
+[OpenGraph.to](https://www.opengraph.to/) menampilkan seperti apa link-mu saat dibagikan di WhatsApp, X, LinkedIn, dan lainnya. Dia mengecek tag Open Graph dan ukuran gambarmu, lalu memberi perbaikan yang tinggal disalin. Gratis, dan tidak perlu akun.
+
+Jalankan setelah kamu mengubah tag `og:` dari panduan di atas, dan sekali lagi sebelum kamu posting soal peluncuran.
+
+### Bagaimana Mesin Pencari Melihatmu?
+
+[Google Search Console](https://search.google.com/search-console) memberi tahu halaman mana yang sudah diindeks Google, mana yang dilewati beserta alasannya, dan pencarian apa saja yang memunculkanmu. Di sini juga kamu mengirim _sitemap_.
+
+[Bing Webmaster Tools](https://www.bing.com/webmasters) adalah versi Microsoft untuk hal yang sama, khusus Bing. Dia bisa mengimpor situsmu dari Search Console, dan menerima _ping_ IndexNow.
+
+Pasang keduanya sekali, lalu cek lagi setiap satu atau dua minggu.
+
+## Yang Tidak Perlu Kamu Lakukan
+
+Banyak saran GEO di internet yang ternyata tidak perlu.
+
+Panduan Google juga menyebut hal-hal yang tidak perlu kamu lakukan untuk pencarian AI:
+
+- Bikin file `llms.txt`, yang memetakan situsmu untuk model bahasa. Kata Google, file ini tidak diperlukan dan tidak mengubah visibilitasmu. _(Situs ini tetap menyediakannya, untuk tools di luar Google yang mungkin membacanya.)_
+- Memotong-motong kontenmu jadi bagian kecil supaya gampang dikutip AI.
+- Menulis ulang khusus untuk AI, dengan gaya bahasa tertentu atau daftar panjang variasi kata kunci.
+- _Mention_ palsu, misalnya menyebar nama produkmu di blog, forum, dan video.
+- Menambah _structured data_ yang khusus untuk AI.
+
+Yang Google minta justru konten dari pengalaman langsung: sesuatu yang cuma bisa kamu tulis, karena kamu yang mengalaminya. Misalnya, catatan tentang bagaimana _side project_ kamu sendiri akhirnya ditemukan orang.
