@@ -1,0 +1,86 @@
+<svg
+	viewBox="0 0 800 392"
+	xmlns="http://www.w3.org/2000/svg"
+	role="img"
+	aria-label="Tabel search bot dan bot training. OpenAI: OAI-SearchBot untuk pencarian ChatGPT, GPTBot untuk training. Anthropic: Claude-SearchBot untuk pencarian Claude, ClaudeBot untuk training. Perplexity: PerplexityBot untuk jawaban, tanpa bot training terpisah. Google: Googlebot untuk Search, AI Overviews, dan AI Mode, dan Google-Extended untuk opt-out dari training Gemini."
+>
+	<rect width="800" height="392" rx="16" fill="#1C1917" />
+
+	<g
+		font-family="system-ui, sans-serif"
+		font-size="11"
+		fill="#78716C"
+		letter-spacing="1"
+	>
+		<text x="40" y="36">SATU PERUSAHAAN, DUA JENIS BOT</text>
+	</g>
+
+	<!-- header -->
+	<g font-family="system-ui, sans-serif" font-size="13" font-weight="700">
+		<text x="40" y="76" fill="#A8A29E">Perusahaan</text>
+		<text x="240" y="76" fill="#FFDD00">Pencarian dan jawaban AI</text>
+		<text x="510" y="76" fill="#A8A29E">Training</text>
+	</g>
+
+	<!-- company cells -->
+	<g fill="#292524" stroke="#44403C" stroke-width="1.5">
+		<rect x="40" y="92" width="180" height="56" rx="8" />
+		<rect x="40" y="156" width="180" height="56" rx="8" />
+		<rect x="40" y="220" width="180" height="56" rx="8" />
+		<rect x="40" y="284" width="180" height="56" rx="8" />
+		<rect x="510" y="92" width="250" height="56" rx="8" />
+		<rect x="510" y="156" width="250" height="56" rx="8" />
+		<rect x="510" y="220" width="250" height="56" rx="8" />
+		<rect x="510" y="284" width="250" height="56" rx="8" />
+	</g>
+	<g fill="#292524" stroke="#FFDD00" stroke-width="1.5">
+		<rect x="240" y="92" width="250" height="56" rx="8" />
+		<rect x="240" y="156" width="250" height="56" rx="8" />
+		<rect x="240" y="220" width="250" height="56" rx="8" />
+		<rect x="240" y="284" width="250" height="56" rx="8" />
+	</g>
+
+	<g font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#E7E5E4">
+		<text x="58" y="125">OpenAI</text>
+		<text x="58" y="189">Anthropic</text>
+		<text x="58" y="253">Perplexity</text>
+		<text x="58" y="317">Google</text>
+	</g>
+
+	<!-- bot names -->
+	<g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">
+		<g fill="#FFDD00">
+			<text x="256" y="116">OAI-SearchBot</text>
+			<text x="256" y="180">Claude-SearchBot</text>
+			<text x="256" y="244">PerplexityBot</text>
+			<text x="256" y="308">Googlebot</text>
+		</g>
+		<g fill="#E7E5E4">
+			<text x="526" y="116">GPTBot</text>
+			<text x="526" y="180">ClaudeBot</text>
+			<text x="526" y="308">Google-Extended</text>
+		</g>
+	</g>
+	<g font-family="system-ui, sans-serif" font-size="11" fill="#A8A29E">
+		<text x="256" y="136">pencarian ChatGPT</text>
+		<text x="256" y="200">pencarian Claude</text>
+		<text x="256" y="264">jawaban Perplexity</text>
+		<text x="256" y="328">Search, AI Overviews, AI Mode</text>
+		<text x="526" y="136">training model</text>
+		<text x="526" y="200">training model</text>
+		<text x="526" y="244" font-size="13" fill="#E7E5E4">tidak ada bot terpisah</text>
+		<text x="526" y="264">PerplexityBot bukan untuk training</text>
+		<text x="526" y="328">opt-out dari training Gemini</text>
+	</g>
+
+	<text
+		x="400"
+		y="370"
+		text-anchor="middle"
+		font-family="system-ui, sans-serif"
+		font-size="12"
+		fill="#78716C"
+	>
+		Blokir kolom training kalau mau. Biarkan kolom pencarian tetap terbuka.
+	</text>
+</svg>
