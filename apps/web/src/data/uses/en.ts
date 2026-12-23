@@ -31,6 +31,7 @@ export const USES_EN: UsesText = {
 		kind: "Laptop",
 		specs: [
 			{ label: "Chip", value: "Apple M1, 8-core CPU, 7-core GPU" },
+			{ label: "Memory", value: "8GB" },
 			{ label: "Storage", value: "256GB SSD" },
 			{ label: "Display", value: "13.3-inch IPS, 2560 x 1600, 400 nits" },
 			{ label: "Battery", value: "49.9 Wh, up to 18 hours of video" },

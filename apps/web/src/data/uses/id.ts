@@ -31,6 +31,7 @@ export const USES_ID: UsesText = {
 		kind: "Laptop",
 		specs: [
 			{ label: "Chip", value: "Apple M1, CPU 8-core, GPU 7-core" },
+			{ label: "Memori", value: "8GB" },
 			{ label: "Penyimpanan", value: "SSD 256GB" },
 			{ label: "Layar", value: "IPS 13.3 inci, 2560 x 1600, 400 nit" },
 			{ label: "Baterai", value: "49.9 Wh, hingga 18 jam video" },
