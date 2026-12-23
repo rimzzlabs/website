@@ -1,5 +1,6 @@
 import { ArrowLeftIcon } from "@phosphor-icons/react";
 import type { Dictionary } from "@rimzzlabs/i18n/en";
+import { cn } from "cn";
 import type { RefObject } from "react";
 import { Button } from "@/components/ui/button";
 import type { DeskViewer } from "./use-desk-viewer";
@@ -13,8 +14,13 @@ interface Props {
 	onBack: () => void;
 }
 
-const QUIET =
-	"bg-foreground/8 hover:bg-foreground/15 dark:hover:bg-foreground/15";
+/** On a phone, each button fills its grid cell and is tall enough for a thumb. */
+const CELL =
+	"h-11 w-full px-1.5 max-[359px]:text-xs sm:h-9 sm:w-auto sm:px-2.5";
+const QUIET = cn(
+	CELL,
+	"bg-foreground/8 hover:bg-foreground/15 dark:hover:bg-foreground/15",
+);
 
 /** The buttons and the hint under the 3D view. */
 export function UsesControls(props: Props) {
@@ -26,8 +32,12 @@ export function UsesControls(props: Props) {
 	return (
 		<div className="flex mx-auto min-h-20 w-11/12 flex-col items-center gap-3 pt-3">
 			{view.name !== "desk" && (
-				<div className="flex flex-wrap items-center justify-center gap-2">
-					<Button variant="ghost" className={QUIET} onClick={props.onBack}>
+				<div className="grid w-full max-w-sm grid-cols-2 gap-2 sm:flex sm:w-auto sm:max-w-none sm:justify-center">
+					<Button
+						variant="ghost"
+						className={cn(QUIET, !isWholePc && "col-span-2")}
+						onClick={props.onBack}
+					>
 						<ArrowLeftIcon aria-hidden="true" />
 						{isPart ? copy.backToPc : copy.backToDesk}
 					</Button>
@@ -71,7 +81,7 @@ function PcControls(props: Props) {
 
 	return (
 		<>
-			<Button onClick={() => viewer.setApart(!pc.apart)}>
+			<Button className={CELL} onClick={() => viewer.setApart(!pc.apart)}>
 				{pc.apart ? copy.putBack : copy.takeApart}
 			</Button>
 			{pc.apart ? (
@@ -87,7 +97,7 @@ function PcControls(props: Props) {
 						amountRef.current = event.currentTarget.valueAsNumber;
 						viewer.setTeardown(amountRef.current);
 					}}
-					className="h-9 w-44 accent-primary"
+					className="col-span-2 h-11 w-full accent-primary sm:h-9 sm:w-44"
 				/>
 			) : (
 				<>
