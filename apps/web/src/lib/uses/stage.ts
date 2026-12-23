@@ -1,8 +1,10 @@
 import {
+	CustomBlending,
 	DirectionalLight,
 	HemisphereLight,
 	Mesh,
 	MeshBasicMaterial,
+	OneMinusSrcAlphaFactor,
 	OrthographicCamera,
 	type PerspectiveCamera,
 	PlaneGeometry,
@@ -10,9 +12,9 @@ import {
 	Scene,
 	ShadowMaterial,
 	type Sphere,
-	SRGBColorSpace,
 	Vector3,
 	type WebGLRenderer,
+	ZeroFactor,
 } from "three";
 import { HELD_LAYER, PART_LAYER } from "./grip";
 
@@ -22,7 +24,7 @@ const RIM_DIRECTION = new Vector3(1.4, 1.5, -1.8).normalize();
 const HAND_KEY = new Vector3(-0.5, 0.72, 0.62).normalize();
 const HAND_RIM = new Vector3(0.55, 0.5, -0.8).normalize();
 const WIDE_SHADOW = 1.25;
-/** How much the page colour covers what is behind each level. The PC stays readable behind a part. */
+/** How far the things behind each level fade out. The PC stays readable behind a part. */
 const DIM: Record<number, number> = { [HELD_LAYER]: 0.86, [PART_LAYER]: 0.72 };
 
 export interface Level {
@@ -55,10 +57,14 @@ export function createStage(scene: Scene, renderer: WebGLRenderer) {
 	floor.receiveShadow = true;
 	scene.add(key, key.target, rim, fill, floor);
 
+	// The veil only scales down what is on the canvas, alpha included, so the page shows through.
 	const veil = new Mesh(
 		new PlaneGeometry(2, 2),
 		new MeshBasicMaterial({
 			transparent: true,
+			blending: CustomBlending,
+			blendSrc: ZeroFactor,
+			blendDst: OneMinusSrcAlphaFactor,
 			depthTest: false,
 			depthWrite: false,
 			toneMapped: false,
@@ -67,19 +73,6 @@ export function createStage(scene: Scene, renderer: WebGLRenderer) {
 	const veilScene = new Scene();
 	veilScene.add(veil);
 	const veilCamera = new OrthographicCamera(-1, 1, 1, -1, -1, 1);
-	const swatch = document
-		.createElement("canvas")
-		.getContext("2d", { willReadFrequently: true });
-
-	/** The theme uses oklch(), which three.js cannot parse. A canvas turns any CSS color into RGB. */
-	function readPageColor() {
-		if (!swatch) return;
-		swatch.fillStyle = getComputedStyle(document.body).backgroundColor;
-		swatch.fillRect(0, 0, 1, 1);
-		const [r = 0, g = 0, b = 0] = swatch.getImageData(0, 0, 1, 1).data;
-		veil.material.color.setRGB(r / 255, g / 255, b / 255, SRGBColorSpace);
-	}
-	readPageColor();
 	renderer.autoClear = false;
 
 	/** A small shadow frustum gives a small object a sharp shadow. */
@@ -133,5 +126,5 @@ export function createStage(scene: Scene, renderer: WebGLRenderer) {
 		key.shadow.dispose();
 	}
 
-	return { render, readPageColor, dispose };
+	return { render, dispose };
 }

@@ -1,6 +1,6 @@
 import { type RefObject, useEffect, useRef, useState } from "react";
 import modelUrl from "@/assets/uses/uses-desk.glb?url";
-import type { PcState, View, Viewer } from "@/lib/uses/viewer";
+import type { Hover, PcState, View, Viewer } from "@/lib/uses/viewer";
 
 type Load =
 	/** The browser saves data, so the visitor starts the download. */
@@ -13,6 +13,7 @@ interface Options {
 	stageRef: RefObject<HTMLElement | null>;
 	onFrame: (viewer: Viewer, view: View) => void;
 	onTeardown: (amount: number) => void;
+	onHover: (hover: Hover | null) => void;
 }
 
 const CLOSED_PC: PcState = { doorOpen: false, backOpen: false, apart: false };
@@ -24,7 +25,7 @@ function isDataSaverOn() {
 	return "saveData" in connection && connection.saveData === true;
 }
 
-/** Loads the 3D viewer and keeps React in step with it. The panel also works without the viewer. */
+/** Loads the 3D viewer and keeps React in step with it. */
 export function useDeskViewer(options: Options) {
 	const { stageRef } = options;
 	const [load, setLoad] = useState<Load>({
@@ -55,13 +56,11 @@ export function useDeskViewer(options: Options) {
 		async function start(target: HTMLElement) {
 			setLoad({ status: "loading", percent: null });
 			const { createViewer } = await import("@/lib/uses/viewer");
-			// The viewer reports its own first view. Keep what the visitor picked during the load.
-			let synced = false;
 			const result = await createViewer({
 				container: target,
 				modelUrl,
 				onChange: (next, state) => {
-					if (cancelled || !synced) return;
+					if (cancelled) return;
 					viewRef.current = next;
 					setView(next);
 					setPc(state);
@@ -74,6 +73,7 @@ export function useDeskViewer(options: Options) {
 					if (viewer) optionsRef.current.onFrame(viewer, viewRef.current);
 				},
 				onTeardown: (amount) => optionsRef.current.onTeardown(amount),
+				onHover: (hover) => optionsRef.current.onHover(hover),
 			});
 			if (cancelled) {
 				if (result.ok) result.value.dispose();
@@ -83,9 +83,7 @@ export function useDeskViewer(options: Options) {
 				setLoad({ status: "error" });
 				return;
 			}
-			synced = true;
 			viewerRef.current = result.value;
-			result.value.setView(viewRef.current);
 			setLoad({ status: "ready" });
 		}
 
@@ -100,28 +98,12 @@ export function useDeskViewer(options: Options) {
 		};
 	}, [started, stageRef]);
 
-	function go(next: View) {
-		if (viewerRef.current) {
-			viewerRef.current.setView(next);
-			return;
-		}
-		viewRef.current = next;
-		setView(next);
-	}
-
-	function goBack() {
-		const current = viewRef.current;
-		if (current.name === "desk") return;
-		const inPart = current.name === "pc" && current.part !== null;
-		go(inPart ? { name: "pc", part: null } : { name: "desk" });
-	}
-
 	return {
 		load,
 		view,
 		pc,
-		go,
-		goBack,
+		go: (next: View) => viewerRef.current?.setView(next),
+		goBack: () => viewerRef.current?.goBack(),
 		start: () => setStarted(true),
 		setDoor: (open: boolean) => viewerRef.current?.setDoor(open),
 		setBack: (open: boolean) => viewerRef.current?.setBack(open),

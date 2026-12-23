@@ -1,12 +1,19 @@
 import type { Dictionary } from "@rimzzlabs/i18n/en";
 import { fill } from "@rimzzlabs/i18n/fill";
 import { cn } from "cn";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import type { Uses } from "@/data/uses";
-import { hideLabels, placeLabels } from "./place-labels";
+import type { View } from "@/lib/uses/viewer";
+import { moveLabel, placeFocusedLabel, placeLabels } from "./place-labels";
 import { useDeskViewer } from "./use-desk-viewer";
-import { UsesPanel } from "./uses-panel";
+import { UsesControls } from "./uses-controls";
+import {
+	getHoverContent,
+	HoverTooltip,
+	ObjectLabels,
+	SpecsTooltip,
+} from "./uses-tooltips";
 
 interface Props {
 	copy: Dictionary["uses"]["viewer"];
@@ -18,37 +25,71 @@ interface Props {
 
 /** From this point of the teardown the parts are far enough apart for labels. */
 const LABELS_FROM = 0.85;
-/** The `lg` breakpoint, where the panel moves next to the model. */
-const SIDE_BY_SIDE = "(width >= 64rem)";
+/** Distance between the mouse and its tooltip. */
+const TOOLTIP_GAP = 14;
+
+function heldId(view: View) {
+	if (view.name === "item") return view.id;
+	if (view.name === "pc") return view.part ?? "pc";
+	return null;
+}
+
+function toView(id: string): View {
+	if (id === "pc") return { name: "pc", part: null };
+	if (id.startsWith("pc_")) return { name: "pc", part: id };
+	return { name: "item", id };
+}
 
 export function UsesDesk(props: Props) {
 	const { copy, uses, poster } = props;
 	const rootRef = useRef<HTMLElement>(null);
 	const stageRef = useRef<HTMLDivElement>(null);
+	const headingRef = useRef<HTMLHeadingElement>(null);
+	const tooltipRef = useRef<HTMLDivElement>(null);
 	const sliderRef = useRef<HTMLInputElement>(null);
 	const amountRef = useRef(0);
 	const labelsRef = useRef(new Map<string, HTMLElement>());
+	const [hovered, setHovered] = useState<string | null>(null);
 
 	const viewer = useDeskViewer({
 		stageRef,
 		onFrame: (instance, view) => {
 			const isWholePc = view.name === "pc" && view.part === null;
-			if (isWholePc && amountRef.current > LABELS_FROM) {
-				placeLabels(instance, labelsRef.current);
-				return;
-			}
-			hideLabels(labelsRef.current);
+			const isLoose = isWholePc && amountRef.current > LABELS_FROM;
+			const place = isLoose ? placeLabels : placeFocusedLabel;
+			place(instance, labelsRef.current);
 		},
 		onTeardown: (amount) => {
 			amountRef.current = amount;
 			if (sliderRef.current) sliderRef.current.value = String(amount);
 		},
+		onHover: (hover) => {
+			setHovered(hover?.target ?? null);
+			if (hover && tooltipRef.current)
+				moveLabel(tooltipRef.current, { x: hover.x, y: hover.y - TOOLTIP_GAP });
+		},
 	});
-	const { load, goBack } = viewer;
-	const goBackRef = useRef(goBack);
+	const { load, view, pc } = viewer;
+	const isReady = load.status === "ready";
+	const entries = [...uses.desk, ...uses.pcParts];
+	const id = heldId(view);
+	const entry = entries.find((item) => item.id === id);
 
+	/** Set when the visitor used a button that goes away, so the focus must move. */
+	const lostFocusRef = useRef(false);
+	const lastIdRef = useRef<string | null>(null);
 	useEffect(() => {
-		goBackRef.current = goBack;
+		const from = lastIdRef.current;
+		lastIdRef.current = id;
+		if (!lostFocusRef.current) return;
+		lostFocusRef.current = false;
+		const label = from ? labelsRef.current.get(from) : undefined;
+		(label ?? headingRef.current)?.focus({ preventScroll: true });
+	}, [id]);
+
+	const goBackRef = useRef(viewer.goBack);
+	useEffect(() => {
+		goBackRef.current = viewer.goBack;
 	});
 
 	useEffect(() => {
@@ -56,31 +97,35 @@ export function UsesDesk(props: Props) {
 			if (event.key !== "Escape" || event.defaultPrevented) return;
 			// Menus and dialogs outside the viewer also close with Esc.
 			const target = event.target;
-			const isOurs =
-				target === document.body ||
-				(target instanceof Node && rootRef.current?.contains(target));
-			if (isOurs) goBackRef.current();
+			const isInside =
+				target instanceof Node && Boolean(rootRef.current?.contains(target));
+			if (target !== document.body && !isInside) return;
+			lostFocusRef.current = isInside;
+			goBackRef.current();
 		}
 		window.addEventListener("keydown", onKeyDown);
 		return () => window.removeEventListener("keydown", onKeyDown);
 	}, []);
 
-	/** On a phone the panel is below the model, so start at the top of the new entry. */
-	function showEntry() {
-		if (window.matchMedia(SIDE_BY_SIDE).matches) return;
-		const top = rootRef.current?.getBoundingClientRect().top ?? 0;
-		if (top < 0) rootRef.current?.scrollIntoView({ block: "start" });
+	function pick(next: string) {
+		lostFocusRef.current = true;
+		viewer.go(toView(next));
+	}
+
+	function goBack() {
+		lostFocusRef.current = true;
+		viewer.goBack();
 	}
 
 	return (
 		<section
 			ref={rootRef}
 			aria-label={copy.label}
-			className="grid overflow-clip rounded-xl border lg:h-[min(76dvh,44rem)] lg:grid-cols-[minmax(0,1fr)_19rem]"
+			className="relative [--stage:min(72dvh,46rem)]"
 		>
 			<div
 				ref={stageRef}
-				className="sticky top-0 z-1 h-[46dvh] min-h-56 overflow-hidden bg-background max-lg:border-b lg:relative lg:h-full [&>canvas]:absolute [&>canvas]:inset-0 [&>canvas]:outline-none"
+				className="relative h-[46dvh] min-h-64 overflow-hidden lg:h-(--stage) [&>canvas]:absolute [&>canvas]:inset-0 [&>canvas]:outline-none"
 			>
 				<img
 					src={poster.src}
@@ -89,46 +134,46 @@ export function UsesDesk(props: Props) {
 					alt=""
 					className={cn(
 						"absolute inset-0 size-full object-contain",
-						load.status === "ready" && "hidden",
+						isReady && "hidden",
 					)}
 				/>
-				<LoadStatus
-					copy={copy}
-					load={load}
-					modelSize={props.modelSize}
-					onStart={viewer.start}
+				{!isReady && (
+					<LoadStatus
+						copy={copy}
+						load={load}
+						modelSize={props.modelSize}
+						onStart={viewer.start}
+					/>
+				)}
+				{isReady && view.name !== "item" && (
+					<ObjectLabels
+						entries={view.name === "desk" ? uses.desk : uses.pcParts}
+						labelsRef={labelsRef}
+						onPick={pick}
+					/>
+				)}
+				<HoverTooltip
+					nodeRef={tooltipRef}
+					content={getHoverContent({ target: hovered, entries, pc, copy })}
 				/>
-				<div className="pointer-events-none absolute inset-0 z-1 max-lg:hidden">
-					{uses.pcParts
-						.filter((part) => part.id !== "pc_cables")
-						.map((part) => (
-							<button
-								key={part.id}
-								ref={(node) => {
-									if (node) labelsRef.current.set(part.id, node);
-									return () => {
-										labelsRef.current.delete(part.id);
-									};
-								}}
-								type="button"
-								hidden
-								onClick={() => viewer.go({ name: "pc", part: part.id })}
-								className="pointer-events-auto absolute top-0 left-0 rounded-sm border bg-background px-2 py-1 text-xs whitespace-nowrap hover:border-primary focus-visible:outline-2"
-							>
-								{part.kind}
-							</button>
-						))}
-				</div>
 			</div>
-
-			<UsesPanel
-				copy={copy}
-				uses={uses}
-				viewer={viewer}
-				amountRef={amountRef}
-				sliderRef={sliderRef}
-				onPick={showEntry}
-			/>
+			{isReady && (
+				<UsesControls
+					copy={copy}
+					viewer={viewer}
+					amountRef={amountRef}
+					sliderRef={sliderRef}
+					onBack={goBack}
+				/>
+			)}
+			{/* The labels name the loose parts, so the specs of the PC step aside. */}
+			{entry && !(pc.apart && id === "pc") && (
+				<SpecsTooltip
+					entry={entry}
+					headingRef={headingRef}
+					side={pc.backOpen ? "left" : "right"}
+				/>
+			)}
 		</section>
 	);
 }
@@ -142,18 +187,16 @@ interface LoadStatusProps {
 
 function LoadStatus(props: LoadStatusProps) {
 	const { copy, load } = props;
-	if (load.status === "ready") return null;
 	if (load.status === "waiting") {
 		return (
 			<div className="absolute inset-x-4 bottom-4 flex flex-col items-center gap-2 text-center text-sm text-muted-foreground">
 				<p>{copy.dataSaver}</p>
-				<Button variant="outline" onClick={props.onStart}>
+				<Button onClick={props.onStart}>
 					{fill(copy.load, { size: props.modelSize })}
 				</Button>
 			</div>
 		);
 	}
-	const isError = load.status === "error";
 	const percent =
 		load.status === "loading" && load.percent !== null
 			? `, ${load.percent}%`
@@ -163,7 +206,7 @@ function LoadStatus(props: LoadStatusProps) {
 			role="status"
 			className="absolute inset-x-4 bottom-4 text-center text-sm text-muted-foreground"
 		>
-			{isError ? copy.error : copy.loading}
+			{load.status === "error" ? copy.error : copy.loading}
 			<span aria-hidden="true" className="tabular-nums">
 				{percent}
 			</span>

@@ -62,7 +62,20 @@ export interface ViewerOptions {
 	/** Runs after each frame. Use project() here to place labels. */
 	onFrame?: () => void;
 	onTeardown?: (amount: number) => void;
+	/** What a click would act on. Only the mouse hovers. */
+	onHover?: (hover: Hover | null) => void;
 }
+
+export interface Hover {
+	/** The id of an entry, or a panel of the PC that opens. */
+	target: string;
+	/** Pointer place in container pixels. */
+	x: number;
+	y: number;
+}
+
+export const DOOR_TARGET = "door";
+export const BACK_TARGET = "back";
 
 /** Screen bounds of a part, in container pixels. */
 export interface ScreenBounds {
@@ -95,6 +108,8 @@ const DESK_EYE = new Vector3(-1.05, 0.86, 2.45);
 const DESK_TARGET = new Vector3(0, -0.12, 0);
 /** Below this container aspect ratio the camera moves back. */
 const DESK_MIN_ASPECT = 1.38;
+/** Free space around the desk. */
+const DESK_ROOM = 1.146;
 const TEARDOWN_SECONDS = 2.4;
 const DOOR_SECONDS = 0.9;
 const BACK_SECONDS = 1.3;
@@ -283,6 +298,12 @@ export async function createViewer(
 		grip.turnTo(pc, BACK_ANGLE);
 	}
 
+	function announce() {
+		options.onChange(view, { ...pcState });
+		// The object under the mouse moves away, so its name must not stay.
+		options.onHover?.(null);
+	}
+
 	function setView(next: View) {
 		view = next;
 		if (next.name !== "pc")
@@ -295,10 +316,8 @@ export async function createViewer(
 		controls.enabled = next.name === "desk";
 		// On the desk, vertical swipes belong to the page.
 		canvas.style.touchAction = next.name === "desk" ? "pan-y" : "none";
-		// The wheel zooms a held object, so the smooth scroll of the page must ignore it.
-		container.toggleAttribute("data-lenis-prevent", next.name !== "desk");
 		needsFrame = true;
-		options.onChange(view, { ...pcState });
+		announce();
 	}
 
 	function goBack() {
@@ -314,14 +333,14 @@ export async function createViewer(
 		pcState.doorOpen = open;
 		if (open) grip.turnTo(pc, OPEN_DOOR_ANGLE);
 		needsFrame = true;
-		options.onChange(view, { ...pcState });
+		announce();
 	}
 
 	function setBack(open: boolean) {
 		if (open) openBackPanel();
 		else pcState.backOpen = false;
 		needsFrame = true;
-		options.onChange(view, { ...pcState });
+		announce();
 	}
 
 	function setApart(apart: boolean) {
@@ -330,7 +349,7 @@ export async function createViewer(
 		scrubbing = false;
 		grip.turnTo(pc, apart ? APART_ANGLE : OPEN_DOOR_ANGLE);
 		needsFrame = true;
-		options.onChange(view, { ...pcState });
+		announce();
 	}
 
 	function setTeardown(value: number) {
@@ -349,7 +368,7 @@ export async function createViewer(
 		camera.position
 			.copy(DESK_EYE)
 			.sub(DESK_TARGET)
-			.multiplyScalar(Math.max(1, DESK_MIN_ASPECT / camera.aspect))
+			.multiplyScalar(Math.max(DESK_ROOM, DESK_MIN_ASPECT / camera.aspect))
 			.add(DESK_TARGET);
 		controls.target.copy(DESK_TARGET);
 		controls.update();
@@ -499,9 +518,27 @@ export async function createViewer(
 		if (hit?.kind === "entry") setView(hit.view);
 	}
 
-	function onHover(event: PointerEvent) {
-		const hit = pick(event);
-		canvas.style.cursor = hit && hit.kind !== "held" ? "pointer" : "grab";
+	function targetOf(hit: Hit | null) {
+		if (hit?.kind === "door") return DOOR_TARGET;
+		if (hit?.kind === "back") return BACK_TARGET;
+		if (hit?.kind !== "entry") return null;
+		if (hit.view.name === "item") return hit.view.id;
+		return hit.view.name === "pc" ? (hit.view.part ?? "pc") : null;
+	}
+
+	function onHover(event: PointerEvent | null) {
+		const target = event && targetOf(pick(event));
+		canvas.style.cursor = target ? "pointer" : "grab";
+		if (!event || !target) {
+			options.onHover?.(null);
+			return;
+		}
+		const rect = canvas.getBoundingClientRect();
+		options.onHover?.({
+			target,
+			x: event.clientX - rect.left,
+			y: event.clientY - rect.top,
+		});
 	}
 
 	const box = new Box3();
@@ -554,7 +591,6 @@ export async function createViewer(
 	visibility.observe(container);
 	// The theme and motion settings of the site are attributes on <html>.
 	const settings = new MutationObserver(() => {
-		stage.readPageColor();
 		needsFrame = true;
 	});
 	settings.observe(document.documentElement, {

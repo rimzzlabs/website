@@ -323,20 +323,25 @@ export const id = {
 			"Ini meja kerja saya, dibuat ulang dalam 3D. Ambil salah satu barang lalu putar, atau buka PC-nya dan bongkar isinya.",
 		viewer: {
 			label: "Model 3D meja kerja saya",
-			deskTitle: "Di atas meja",
-			deskHint: "Pilih salah satu di sini atau langsung di meja.",
-			hintMouse:
-				"Geser untuk memutar. Scroll untuk zoom. Klik kanan atau tekan Esc untuk kembali.",
-			hintTouch: "Usap untuk memutar. Cubit untuk zoom.",
+			hints: {
+				desk: "Arahkan kursor untuk melihat namanya. Klik untuk mengambilnya.",
+				deskTouch: "Ketuk salah satu barang untuk mengambilnya.",
+				pc: "Klik komponen, kaca, atau panel belakang. Geser untuk memutar, scroll untuk zoom.",
+				pcTouch:
+					"Ketuk komponen, kaca, atau panel belakang. Usap untuk memutar.",
+				apart:
+					"Klik komponen untuk mengambilnya. Geser untuk memutar, scroll untuk zoom.",
+				apartTouch: "Ketuk komponen untuk mengambilnya. Usap untuk memutar.",
+				held: "Geser untuk memutar, scroll untuk zoom. Klik kanan atau Esc untuk kembali.",
+				heldTouch: "Usap untuk memutar, cubit untuk zoom.",
+			},
 			loading: "Memuat meja 3D",
 			load: "Muat meja 3D ({size} MB)",
 			dataSaver:
 				"Browser kamu sedang menghemat data, jadi meja 3D belum dimuat.",
-			error: "Meja 3D gagal dimuat. Spesifikasinya tetap bisa kamu baca.",
+			error: "Meja 3D gagal dimuat. Daftar lengkapnya ada di bawah.",
 			backToDesk: "Kembali ke meja",
 			backToPc: "Kembali ke PC",
-			pcHint:
-				"Klik kaca atau panel belakang untuk membukanya, lalu pilih komponen di dalamnya.",
 			openDoor: "Buka pintu kaca",
 			closeDoor: "Tutup pintu kaca",
 			openBack: "Buka panel belakang",
@@ -344,7 +349,6 @@ export const id = {
 			takeApart: "Bongkar",
 			putBack: "Rakit kembali",
 			pullApart: "Tarik terpisah",
-			partsTitle: "Di dalam PC",
 		},
 		listTitle: "Daftar lengkap",
 		listDesk: "Di atas meja",

@@ -8,7 +8,8 @@ export interface GestureHandlers {
 	onFling: (vx: number, vy: number) => void;
 	onZoom: (step: ZoomStep) => void;
 	onTap: (event: PointerEvent) => void;
-	onHover: (event: PointerEvent) => void;
+	/** Null when the mouse leaves the canvas or starts to drag. */
+	onHover: (event: PointerEvent | null) => void;
 	onBack: () => void;
 }
 
@@ -41,6 +42,7 @@ export function attachGestures(
 
 	function onPointerDown(event: PointerEvent) {
 		lastType = event.pointerType;
+		handlers.onHover(null);
 		if (event.button !== 0) return;
 		if (pointers.size === 0) {
 			travel = 0;
@@ -116,9 +118,18 @@ export function attachGestures(
 		pointers.delete(event.pointerId);
 	}
 
+	/** The canvas is as wide as the page. At its sides, the wheel still scrolls the page. */
+	function isNearMiddle(event: WheelEvent) {
+		const rect = canvas.getBoundingClientRect();
+		const offset = Math.abs(event.clientX - rect.left - rect.width / 2);
+		return offset < rect.height * 0.6;
+	}
+
 	function onWheel(event: WheelEvent) {
-		if (!handlers.isHolding()) return;
+		if (!handlers.isHolding() || !isNearMiddle(event)) return;
 		event.preventDefault();
+		// Lenis scrolls the page from the wheel events that reach the window.
+		event.stopPropagation();
 		const pixels =
 			event.deltaMode === WheelEvent.DOM_DELTA_LINE
 				? event.deltaY * 33
@@ -140,6 +151,7 @@ export function attachGestures(
 	canvas.addEventListener("pointermove", onPointerMove);
 	canvas.addEventListener("pointerup", onPointerUp);
 	canvas.addEventListener("pointercancel", onPointerCancel);
+	canvas.addEventListener("pointerleave", () => handlers.onHover(null));
 	canvas.addEventListener("wheel", onWheel, { passive: false });
 	canvas.addEventListener("contextmenu", onContextMenu);
 }

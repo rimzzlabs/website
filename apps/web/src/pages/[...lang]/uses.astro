@@ -52,7 +52,7 @@ const groups = [
       </p>
     </header>
 
-    <div class="mx-auto w-11/12 max-w-6xl pt-10">
+    <div class="pt-4">
       <UsesDesk
         client:visible
         copy={t.uses.viewer}
@@ -77,16 +77,14 @@ const groups = [
           >
             {group.title}
           </h3>
-          <ul>
+          <ul class="grid gap-x-10 gap-y-6 sm:grid-cols-2">
             {group.entries.map((entry) => (
-              <li class="border-b py-4 first-of-type:border-t">
-                <p class="flex items-baseline justify-between gap-4">
-                  <span class="font-serif text-[1.05em] font-medium text-pretty">
-                    {entry.name}
-                  </span>
-                  <span class="shrink-0 font-mono text-xs text-muted-foreground">
-                    {entry.kind}
-                  </span>
+              <li>
+                <p class="font-serif text-[1.05em] font-medium text-pretty">
+                  {entry.name}
+                </p>
+                <p class="font-mono text-xs text-muted-foreground">
+                  {entry.kind}
                 </p>
                 <p class="pt-1 text-sm text-pretty text-muted-foreground">
                   {entry.specs
