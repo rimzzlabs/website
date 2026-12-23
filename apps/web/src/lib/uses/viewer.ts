@@ -130,8 +130,8 @@ const ALIASES: Record<string, string> = {
 	pc_top_fans: "pc_front_fans",
 };
 const BEHIND_MESH = new Set(["pc_front_fans", "pc_top_fans", "pc_rear_fan"]);
-/** These entries show the whole PC. */
-const SHOWN_IN_PLACE = new Set(["pc_chassis", "pc_cables"]);
+/** This entry shows the whole PC, so no part comes to the front. */
+const SHOWN_IN_PLACE = "pc_chassis";
 const NEEDS_NO_CABLES = new Set(["pc_gpu", "pc_psu", "pc_motherboard"]);
 
 function materialName(object: Object3D) {
@@ -289,9 +289,8 @@ export async function createViewer(
 	function targetsFor(next: View) {
 		if (next.name === "desk") return [];
 		if (next.name === "item") return [targetFor(next.id)];
-		// The case and the cables stay in place, so no part comes to the front.
 		const part =
-			next.part && !SHOWN_IN_PLACE.has(next.part) ? targetFor(next.part) : null;
+			next.part && next.part !== SHOWN_IN_PLACE ? targetFor(next.part) : null;
 		return [targetFor("pc"), part];
 	}
 
@@ -310,12 +309,6 @@ export async function createViewer(
 		grip.pose();
 	}
 
-	function openBackPanel() {
-		pcState.backOpen = true;
-		pcState.doorOpen = false;
-		grip.turnTo(pc, BACK_ANGLE);
-	}
-
 	function announce() {
 		options.onChange(view, { ...pcState });
 		// The object under the mouse moves away, so its name must not stay.
@@ -326,11 +319,10 @@ export async function createViewer(
 		view = next;
 		if (next.name !== "pc")
 			pcState.doorOpen = pcState.backOpen = pcState.apart = false;
-		if (next.name === "pc" && next.part && SHOWN_IN_PLACE.has(next.part))
+		if (next.name === "pc" && next.part === SHOWN_IN_PLACE)
 			pcState.apart = false;
 		if (!pcState.apart) scrubbing = false;
 		grip.hold(targetsFor(next).filter((target) => target !== null));
-		if (next.name === "pc" && next.part === "pc_cables") openBackPanel();
 		controls.enabled = next.name === "desk";
 		// On the desk, vertical swipes belong to the page.
 		canvas.style.touchAction = next.name === "desk" ? "pan-y" : "none";
@@ -358,8 +350,11 @@ export async function createViewer(
 	}
 
 	function setBack(open: boolean) {
-		if (open) openBackPanel();
-		else pcState.backOpen = false;
+		pcState.backOpen = open;
+		if (open) {
+			pcState.doorOpen = false;
+			grip.turnTo(pc, BACK_ANGLE);
+		}
 		needsFrame = true;
 		announce();
 	}
@@ -445,9 +440,7 @@ export async function createViewer(
 		// Loose fans stand still with their logos upright.
 		if (
 			amount > 0.05 ||
-			(view.name === "pc" &&
-				view.part !== null &&
-				!SHOWN_IN_PLACE.has(view.part))
+			(view.name === "pc" && view.part !== null && view.part !== SHOWN_IN_PLACE)
 		) {
 			for (const rotor of rotors) rotor.object.quaternion.copy(rotor.rest);
 			return false;
@@ -509,11 +502,15 @@ export async function createViewer(
 		const inReach =
 			!pcState.apart &&
 			view.name === "pc" &&
-			(view.part === null || SHOWN_IN_PLACE.has(view.part));
+			(view.part === null || view.part === SHOWN_IN_PLACE);
 		if (inReach && first.names.includes("pc_glass")) return { kind: "door" };
 		if (inReach && first.names.includes("pc_side_panel"))
 			return { kind: "back" };
-		const solid = hits.filter((hit) => !hit.names.includes("pc_glass"));
+		// The cables have no entry, so a click goes to the part behind them.
+		const solid = hits.filter(
+			(hit) =>
+				!hit.names.includes("pc_glass") && !hit.names.includes("pc_cables"),
+		);
 		const front = solid.find((hit) => hit.material !== "CaseMesh");
 		// The fans show through the perforated steel, so a click there means the fan.
 		const seenThrough =

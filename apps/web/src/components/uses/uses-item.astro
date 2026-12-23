@@ -9,7 +9,7 @@ interface Props {
   /**
    * feature: a wide picture with the text beside it.
    * tile: a picture above the text.
-   * On phones, a tile has a small picture beside the text.
+   * On phones, a tile has a small picture beside the name, and the specs below.
    */
   layout: "feature" | "tile";
   /** False if the heading of the group already names the item. */
@@ -25,10 +25,10 @@ const sizes = {
 
 <li
   class={cn(
-    "flex gap-4",
     layout === "feature" &&
-      "flex-col sm:col-span-full sm:flex-row sm:items-center sm:gap-8",
-    layout === "tile" && "sm:flex-col sm:gap-3",
+      "flex flex-col gap-4 sm:col-span-full sm:flex-row sm:items-center sm:gap-8",
+    layout === "tile" &&
+      "grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-2 sm:flex sm:flex-col sm:items-stretch sm:gap-3",
   )}
 >
   <div
@@ -48,9 +48,9 @@ const sizes = {
     />
   </div>
 
-  <div class="min-w-0 flex-1">
+  <div class={cn("min-w-0 flex-1", layout === "tile" && "contents sm:block")}>
     {hasName && (
-      <>
+      <div>
         <p class="text-xs text-muted-foreground">{entry.kind}</p>
         <h4
           class={cn(
@@ -62,9 +62,9 @@ const sizes = {
         >
           {entry.name}
         </h4>
-      </>
+      </div>
     )}
-    <dl class="grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 pt-1.5 text-sm text-pretty">
+    <dl class="col-span-full grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 pt-1.5 text-sm text-pretty">
       {entry.specs.map((spec) => (
         <>
           <dt class="text-muted-foreground">{spec.label}</dt>

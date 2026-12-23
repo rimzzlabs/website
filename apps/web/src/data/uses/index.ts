@@ -33,7 +33,6 @@ const PART_ORDER: ReadonlyArray<UsesEntry["id"]> = [
 	"pc_chassis",
 	"pc_front_fans",
 	"pc_dongles",
-	"pc_cables",
 ];
 
 /** The items by what they belong to. The PC is apart, because it opens its own group. */

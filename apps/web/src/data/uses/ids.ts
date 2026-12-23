@@ -24,7 +24,6 @@ export const PC_PART_IDS = [
 	"pc_ssd",
 	"pc_motherboard",
 	"pc_psu",
-	"pc_cables",
 ] as const;
 
 export type UsesId = (typeof DESK_IDS)[number] | (typeof PC_PART_IDS)[number];
