@@ -1,0 +1,76 @@
+---
+import { Image } from "astro:assets";
+import { cn } from "cn";
+import type { UsesEntry } from "@/data/uses";
+import { getUsesPicture } from "@/data/uses/pictures";
+
+interface Props {
+  entry: UsesEntry;
+  /**
+   * feature: a wide picture with the text beside it.
+   * tile: a picture above the text.
+   * On phones, a tile has a small picture beside the text.
+   */
+  layout: "feature" | "tile";
+  /** False if the heading of the group already names the item. */
+  hasName?: boolean;
+}
+
+const { entry, layout, hasName = true } = Astro.props;
+const sizes = {
+  feature: "(min-width: 40rem) 26rem, 100vw",
+  tile: "(min-width: 40rem) 22rem, 7rem",
+}[layout];
+---
+
+<li
+  class={cn(
+    "flex gap-4",
+    layout === "feature" &&
+      "flex-col sm:col-span-full sm:flex-row sm:items-center sm:gap-8",
+    layout === "tile" && "sm:flex-col sm:gap-3",
+  )}
+>
+  <div
+    class={cn(
+      "shrink-0 self-start overflow-hidden rounded-xl bg-muted dark:bg-popover",
+      layout === "feature" && "w-full sm:w-3/5",
+      layout === "tile" && "w-28 sm:w-full",
+    )}
+  >
+    <Image
+      src={getUsesPicture(entry.id)}
+      alt=""
+      widths={[280, 560, 800, 1000, 1200]}
+      quality={90}
+      {sizes}
+      class="aspect-4/3 w-full object-contain"
+    />
+  </div>
+
+  <div class="min-w-0 flex-1">
+    {hasName && (
+      <>
+        <p class="text-xs text-muted-foreground">{entry.kind}</p>
+        <h4
+          class={cn(
+            "font-serif font-medium text-pretty",
+            layout === "feature"
+              ? "text-[1.3em] leading-snug"
+              : "text-[1.05em]",
+          )}
+        >
+          {entry.name}
+        </h4>
+      </>
+    )}
+    <dl class="grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 pt-1.5 text-sm text-pretty">
+      {entry.specs.map((spec) => (
+        <>
+          <dt class="text-muted-foreground">{spec.label}</dt>
+          <dd>{spec.value}</dd>
+        </>
+      ))}
+    </dl>
+  </div>
+</li>

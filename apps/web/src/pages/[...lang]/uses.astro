@@ -7,7 +7,8 @@ import NavigationBar from "@/components/layouts/navigation-bar.astro";
 import Root from "@/components/layouts/root.astro";
 import Seo from "@/components/layouts/seo.astro";
 import { UsesDesk } from "@/components/uses/uses-desk";
-import { getUses } from "@/data/uses";
+import UsesItem from "@/components/uses/uses-item.astro";
+import { getUses, groupUses } from "@/data/uses";
 
 /** Size of uses-desk.glb in MB. Update it together with the model. */
 const MODEL_SIZE = "5.8";
@@ -25,10 +26,26 @@ const t = getDictionary(locale);
 const uses = getUses(locale);
 const still = await getImage({ src: poster, width: 1240, format: "webp" });
 
+const items = groupUses(uses);
 const groups = [
-  { id: "uses-desk", title: t.uses.listDesk, entries: uses.desk },
-  { id: "uses-pc", title: t.uses.listPc, entries: uses.pcParts },
+  {
+    id: "uses-pc",
+    title: t.uses.listPc,
+    entries: [...items.pc, ...items.pcParts],
+  },
+  {
+    id: "uses-desk",
+    title: t.uses.listDesk,
+    entries: items.desk,
+  },
+  {
+    id: "uses-portable",
+    title: t.uses.listPortable,
+    entries: items.portable,
+  },
 ];
+/** These get the full width. */
+const FEATURED = ["pc", "pc_cables", "macbook"];
 ---
 
 <Root {locale}>
@@ -77,28 +94,20 @@ const groups = [
         {t.uses.listTitle}
       </h2>
       {groups.map((group) => (
-        <section class="pt-8" aria-labelledby={group.id}>
-          <h3
-            id={group.id}
-            class="pb-3 font-mono text-xs text-muted-foreground"
-          >
+        <section
+          class="pt-10 not-first-of-type:pt-20"
+          aria-labelledby={group.id}
+        >
+          <h3 id={group.id} class="pb-4 font-serif text-[1.25em] font-medium">
             {group.title}
           </h3>
-          <ul class="grid gap-x-10 gap-y-6 sm:grid-cols-2">
+          <ul class="grid gap-x-8 gap-y-8 sm:grid-cols-2 sm:gap-y-12">
             {group.entries.map((entry) => (
-              <li>
-                <p class="font-serif text-[1.05em] font-medium text-pretty">
-                  {entry.name}
-                </p>
-                <p class="font-mono text-xs text-muted-foreground">
-                  {entry.kind}
-                </p>
-                <p class="pt-1 text-sm text-pretty text-muted-foreground">
-                  {entry.specs
-                    .map((spec) => `${spec.label}: ${spec.value}`)
-                    .join(". ")}
-                </p>
-              </li>
+              <UsesItem
+                {entry}
+                hasName={entry.id !== "pc"}
+                layout={FEATURED.includes(entry.id) ? "feature" : "tile"}
+              />
             ))}
           </ul>
         </section>

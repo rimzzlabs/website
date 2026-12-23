@@ -342,8 +342,9 @@ export const en = {
 			pullApart: "Pull apart",
 		},
 		listTitle: "The full list",
-		listDesk: "On the desk",
-		listPc: "Inside the PC",
+		listPc: "Custom PC",
+		listDesk: "Desk setup",
+		listPortable: "Laptop and phones",
 	},
 	now: {
 		seoTitle: "Now, Rizki Citra",

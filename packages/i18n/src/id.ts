@@ -351,8 +351,9 @@ export const id = {
 			pullApart: "Tarik terpisah",
 		},
 		listTitle: "Daftar lengkap",
-		listDesk: "Di atas meja",
-		listPc: "Di dalam PC",
+		listPc: "PC rakitan",
+		listDesk: "Perlengkapan meja",
+		listPortable: "Laptop dan ponsel",
 	},
 	now: {
 		seoTitle: "Sekarang, Rizki Citra",

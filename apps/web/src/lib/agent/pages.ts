@@ -13,7 +13,7 @@ import {
 	type NowLink,
 } from "@/data/now";
 import { MAYARIN_BOOKING, PROJECTS } from "@/data/projects";
-import { getUses, type UsesEntry } from "@/data/uses";
+import { getUses, groupUses, type UsesEntry } from "@/data/uses";
 import { htmlToMarkdown, richText } from "@/lib/agent/convert";
 import { imageMarkdown } from "@/lib/agent/images";
 import { noteBodyMarkdown } from "@/lib/agent/note-body";
@@ -308,7 +308,7 @@ function usesLine(entry: UsesEntry) {
 
 export function buildUsesMarkdown(locale: Locale) {
 	const t = getDictionary(locale);
-	const uses = getUses(locale);
+	const groups = groupUses(getUses(locale));
 	return [
 		...header(
 			t.uses.title,
@@ -316,13 +316,17 @@ export function buildUsesMarkdown(locale: Locale) {
 			siteUrl("/uses", locale),
 			locale,
 		),
-		`## ${t.uses.listDesk}`,
-		"",
-		...uses.desk.map(usesLine),
-		"",
 		`## ${t.uses.listPc}`,
 		"",
-		...uses.pcParts.map(usesLine),
+		...[...groups.pc, ...groups.pcParts].map(usesLine),
+		"",
+		`## ${t.uses.listDesk}`,
+		"",
+		...groups.desk.map(usesLine),
+		"",
+		`## ${t.uses.listPortable}`,
+		"",
+		...groups.portable.map(usesLine),
 		"",
 	].join("\n");
 }
