@@ -1,6 +1,8 @@
 import type { ZoomStep } from "./grip";
 
 export interface GestureHandlers {
+	/** The part of the canvas that the camera is made for. */
+	frame: HTMLElement;
 	/** True while an object is in the hand. Only then does a drag spin it. */
 	isHolding: () => boolean;
 	onSpin: (dx: number, dy: number) => void;
@@ -33,7 +35,7 @@ export function attachGestures(
 	let trail: readonly (Track & { time: number })[] = [];
 
 	function place(point: Track) {
-		const rect = canvas.getBoundingClientRect();
+		const rect = handlers.frame.getBoundingClientRect();
 		return {
 			x: ((point.x - rect.left) / rect.width) * 2 - 1,
 			y: 1 - ((point.y - rect.top) / rect.height) * 2,

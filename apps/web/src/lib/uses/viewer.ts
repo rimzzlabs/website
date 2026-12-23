@@ -59,6 +59,8 @@ export interface PcState {
 
 export interface ViewerOptions {
 	container: HTMLElement;
+	/** The part of the container that the title and the buttons leave free. The desk and held objects fit in it. */
+	frame: HTMLElement;
 	/** The 3D view with its buttons and specs. A trackpad pinch here zooms the 3D view, not the site. */
 	zoomArea: HTMLElement;
 	modelUrl: string;
@@ -149,7 +151,7 @@ function namesUpFrom(object: Object3D) {
 export async function createViewer(
 	options: ViewerOptions,
 ): Promise<Result<Viewer>> {
-	const { container, modelUrl } = options;
+	const { container, frame, modelUrl } = options;
 	const model = await loadModel(modelUrl, options.onProgress);
 	const created = createRenderer();
 	if (!created.ok) return created;
@@ -175,9 +177,8 @@ export async function createViewer(
 	const teardown = createTeardown(pc);
 	const camera = new PerspectiveCamera(32, 1, 0.01, 20);
 	function getFreeAspect() {
-		const { clientWidth, clientHeight } = container;
 		if (window.innerWidth < SPECS_BESIDE_FROM) return camera.aspect;
-		return (clientWidth - 2 * SPECS_WIDTH) / clientHeight;
+		return (frame.clientWidth - 2 * SPECS_WIDTH) / frame.clientHeight;
 	}
 	const grip = createGrip(camera, getFreeAspect);
 	const restore = createRestPose(
@@ -338,7 +339,10 @@ export async function createViewer(
 	}
 
 	function goBack() {
-		if (view.name === "desk") return;
+		if (view.name === "desk") {
+			deskZoom.reset();
+			return;
+		}
 		setView(
 			view.name === "pc" && view.part
 				? { name: "pc", part: null }
@@ -377,11 +381,19 @@ export async function createViewer(
 
 	function resize() {
 		const { clientWidth, clientHeight } = container;
-		if (clientWidth === 0 || clientHeight === 0) return;
+		if (clientWidth === 0 || frame.clientHeight === 0) return;
 		renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 		renderer.setSize(clientWidth, clientHeight);
-		camera.aspect = clientWidth / clientHeight;
-		camera.updateProjectionMatrix();
+		// The camera is made for the frame, and the canvas shows more above and below it.
+		camera.aspect = clientWidth / frame.clientHeight;
+		camera.setViewOffset(
+			clientWidth,
+			frame.clientHeight,
+			0,
+			-frame.offsetTop,
+			clientWidth,
+			clientHeight,
+		);
 		camera.position
 			.copy(DESK_EYE)
 			.sub(DESK_TARGET)
@@ -462,8 +474,12 @@ export async function createViewer(
 		const orbiting = controls.enabled && controls.update();
 		if (!moving && !zooming && !orbiting && !needsFrame) return;
 		needsFrame = false;
-		// The page hides the title, because the zoomed view is behind it.
 		options.zoomArea.toggleAttribute("data-zoomed", isZoomed());
+		// The page shows its title only on the full desk, because the view is behind it.
+		options.zoomArea.toggleAttribute(
+			"data-busy",
+			view.name !== "desk" || deskZoom.isZoomed(),
+		);
 		pose();
 		stage.render(camera, grip.levels());
 		options.onFrame?.();
@@ -596,6 +612,7 @@ export async function createViewer(
 	}
 
 	const gestures = attachGestures(canvas, {
+		frame,
 		isHolding: () => view.name !== "desk",
 		onSpin: (dx, dy) => {
 			grip.spin(dx, dy);
@@ -614,6 +631,7 @@ export async function createViewer(
 	const detachWheelZoom = attachWheelZoom({
 		area: options.zoomArea,
 		view: container,
+		frame,
 		isZoomed,
 		isTouching: gestures.isTouching,
 		onZoom: zoomAt,

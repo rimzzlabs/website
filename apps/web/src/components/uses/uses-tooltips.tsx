@@ -85,7 +85,7 @@ export function SpecsTooltip(props: SpecsTooltipProps) {
 		<div
 			className={cn(
 				SURFACE,
-				"mx-auto mt-4 w-11/12 max-w-sm p-4 text-sm lg:absolute lg:top-[calc(var(--stage)/2)] lg:z-1 lg:mt-0 lg:w-60 lg:-translate-y-1/2",
+				"mx-auto mt-4 w-11/12 max-w-sm p-4 text-sm lg:absolute lg:top-[calc(4.5rem+var(--stage)/2)] lg:z-1 lg:mt-0 lg:w-60 lg:-translate-y-1/2",
 				"lg:before:absolute lg:before:top-1/2 lg:before:size-3 lg:before:-translate-y-1/2 lg:before:rotate-45 lg:before:rounded-[2px] lg:before:bg-popover",
 				side === "right"
 					? "lg:left-[min(50%+var(--stage)*0.54,100%-16rem)] lg:before:-left-1.5"

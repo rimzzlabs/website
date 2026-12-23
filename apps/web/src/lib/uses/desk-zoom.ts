@@ -64,5 +64,10 @@ export function createDeskZoom(camera: PerspectiveCamera, target: Vector3) {
 		return true;
 	}
 
-	return { setHome, zoomAt, isZoomed, advance };
+	/** Back to the full desk. */
+	function reset() {
+		rest = Math.log(homeDistance / distance());
+	}
+
+	return { setHome, zoomAt, isZoomed, reset, advance };
 }

@@ -62,7 +62,7 @@ export interface ZoomStep {
 	factor: number;
 	/** Do not make the object smaller than its normal size. */
 	stopAtNormal?: boolean;
-	/** Pointer place in the canvas, from -1 to 1. */
+	/** Pointer place in the frame, from -1 to 1. Outside the frame it is larger. */
 	x: number;
 	y: number;
 }

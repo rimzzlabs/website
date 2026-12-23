@@ -44,6 +44,7 @@ export function UsesDesk(props: Props) {
 	const { copy, uses, poster } = props;
 	const rootRef = useRef<HTMLElement>(null);
 	const stageRef = useRef<HTMLDivElement>(null);
+	const frameRef = useRef<HTMLDivElement>(null);
 	const headingRef = useRef<HTMLHeadingElement>(null);
 	const tooltipRef = useRef<HTMLDivElement>(null);
 	const sliderRef = useRef<HTMLInputElement>(null);
@@ -53,6 +54,7 @@ export function UsesDesk(props: Props) {
 
 	const viewer = useDeskViewer({
 		stageRef,
+		frameRef,
 		onFrame: (instance, view) => {
 			const isWholePc = view.name === "pc" && view.part === null;
 			const isLoose = isWholePc && amountRef.current > LABELS_FROM;
@@ -121,23 +123,30 @@ export function UsesDesk(props: Props) {
 		<section
 			ref={rootRef}
 			aria-label={copy.label}
-			// The title, the view, and the buttons fill one screen. The limit keeps the full desk in a narrow window.
-			className="group/viewer relative [--stage:max(16rem,100svh-22rem)] lg:[--stage:max(24rem,min(72vw,100svh-15rem))]"
+			// From lg, the view fills the screen, and the title and the buttons float on it.
+			className="group/viewer relative [--stage:max(16rem,100svh-22rem)] lg:[--stage:calc(max(32rem,100svh)-8.5rem)]"
 		>
 			<div
 				ref={stageRef}
-				className="relative h-(--stage) overflow-hidden group-data-zoomed/viewer:mask-y-from-95% group-data-zoomed/viewer:mask-y-to-100% [&>canvas]:absolute [&>canvas]:inset-0 [&>canvas]:outline-none"
+				className={cn(
+					"relative h-(--stage) overflow-hidden lg:h-[calc(var(--stage)+8.5rem)] [&>canvas]:absolute [&>canvas]:inset-0 [&>canvas]:outline-none",
+					"max-lg:group-data-zoomed/viewer:mask-y-from-95% max-lg:group-data-zoomed/viewer:mask-y-to-100%",
+					// The navigation bar has no background at the top of the page, so the view fades out behind it.
+					"lg:[&>canvas]:[mask-image:linear-gradient(to_bottom,transparent_1rem,black_4.5rem,black_calc(100%-3rem),transparent)]",
+				)}
 			>
-				<img
-					src={poster.src}
-					width={poster.width}
-					height={poster.height}
-					alt=""
-					className={cn(
-						"absolute inset-0 size-full object-contain",
-						isReady && "hidden",
-					)}
-				/>
+				<div
+					ref={frameRef}
+					className="pointer-events-none absolute inset-0 lg:top-18 lg:bottom-16"
+				>
+					<img
+						src={poster.src}
+						width={poster.width}
+						height={poster.height}
+						alt=""
+						className={cn("size-full object-contain", isReady && "hidden")}
+					/>
+				</div>
 				{!isReady && (
 					<LoadStatus
 						copy={copy}
@@ -190,7 +199,7 @@ function LoadStatus(props: LoadStatusProps) {
 	const { copy, load } = props;
 	if (load.status === "waiting") {
 		return (
-			<div className="absolute inset-x-4 bottom-4 flex flex-col items-center gap-2 text-center text-sm text-muted-foreground">
+			<div className="absolute inset-x-4 bottom-4 lg:bottom-9 flex flex-col items-center gap-2 text-center text-sm text-muted-foreground">
 				<p>{copy.dataSaver}</p>
 				<Button onClick={props.onStart}>
 					{fill(copy.load, { size: props.modelSize })}
@@ -205,7 +214,7 @@ function LoadStatus(props: LoadStatusProps) {
 	return (
 		<p
 			role="status"
-			className="absolute inset-x-4 bottom-4 text-center text-sm text-muted-foreground"
+			className="absolute inset-x-4 bottom-4 lg:bottom-9 text-center text-sm text-muted-foreground"
 		>
 			{load.status === "error" ? copy.error : copy.loading}
 			<span aria-hidden="true" className="tabular-nums">

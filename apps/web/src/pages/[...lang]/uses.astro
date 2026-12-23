@@ -42,25 +42,31 @@ const groups = [
   <NavigationBar {locale} />
 
   <main id="main">
-    <header class="wrapper relative z-1 pt-10 transition-opacity duration-300 lg:pt-4 lg:in-[main:has([data-zoomed])]:opacity-0">
-      <h1 class="pt-6 pb-4 text-[2em] font-semibold text-balance leading-tight tracking-tight font-serif">
-        {t.uses.title}
-      </h1>
+    {/* From lg, the 3D view fills the screen behind the navigation bar and the title. */}
+    <div class="lg:-mt-12 lg:grid">
+      <header class="wrapper pt-10 transition-opacity duration-300 lg:pointer-events-none lg:z-1 lg:self-start lg:pt-14 lg:[grid-area:1/1] lg:in-[main:has([data-busy])]:opacity-0">
+        <h1 class="pt-6 pb-4 lg:pt-3 lg:pb-3 text-[2em] font-semibold text-balance leading-tight tracking-tight font-serif">
+          {t.uses.title}
+        </h1>
 
-      <p class="max-w-[65ch] text-pretty lg:max-w-none text-muted-foreground">
-        {t.uses.intro}
-      </p>
-    </header>
+        <p class="max-w-[65ch] text-pretty lg:max-w-none text-muted-foreground">
+          {t.uses.intro}
+        </p>
+      </header>
 
-    {/* The top of the 3D view is empty, so it can start behind the title. */}
-    <div class="pt-4 lg:-mt-16 lg:pt-0">
-      <UsesDesk
-        client:visible
-        copy={t.uses.viewer}
-        {uses}
-        poster={{ src: still.src, width: poster.width, height: poster.height }}
-        modelSize={MODEL_SIZE}
-      />
+      <div class="pt-4 lg:pt-0 lg:[grid-area:1/1]">
+        <UsesDesk
+          client:visible
+          copy={t.uses.viewer}
+          {uses}
+          poster={{
+            src: still.src,
+            width: poster.width,
+            height: poster.height,
+          }}
+          modelSize={MODEL_SIZE}
+        />
+      </div>
     </div>
 
     <section class="wrapper pt-16" aria-labelledby="uses-list">

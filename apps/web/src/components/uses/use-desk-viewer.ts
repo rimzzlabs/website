@@ -11,6 +11,8 @@ type Load =
 
 interface Options {
 	stageRef: RefObject<HTMLElement | null>;
+	/** The free part of the stage, inside it. */
+	frameRef: RefObject<HTMLElement | null>;
 	onFrame: (viewer: Viewer, view: View) => void;
 	onTeardown: (amount: number) => void;
 	onHover: (hover: Hover | null) => void;
@@ -27,7 +29,7 @@ function isDataSaverOn() {
 
 /** Loads the 3D viewer and keeps React in step with it. */
 export function useDeskViewer(options: Options) {
-	const { stageRef } = options;
+	const { stageRef, frameRef } = options;
 	const [load, setLoad] = useState<Load>({
 		status: "loading",
 		percent: null,
@@ -50,14 +52,16 @@ export function useDeskViewer(options: Options) {
 
 	useEffect(() => {
 		const container = stageRef.current;
-		if (!started || !container) return;
+		const frame = frameRef.current;
+		if (!started || !container || !frame) return;
 		let cancelled = false;
 
-		async function start(target: HTMLElement) {
+		async function start(target: HTMLElement, frame: HTMLElement) {
 			setLoad({ status: "loading", percent: null });
 			const { createViewer } = await import("@/lib/uses/viewer");
 			const result = await createViewer({
 				container: target,
+				frame,
 				zoomArea: target.parentElement ?? target,
 				modelUrl,
 				onChange: (next, state) => {
@@ -88,7 +92,7 @@ export function useDeskViewer(options: Options) {
 			setLoad({ status: "ready" });
 		}
 
-		start(container).catch(() => {
+		start(container, frame).catch(() => {
 			if (!cancelled) setLoad({ status: "error" });
 		});
 
@@ -97,7 +101,7 @@ export function useDeskViewer(options: Options) {
 			viewerRef.current?.dispose();
 			viewerRef.current = null;
 		};
-	}, [started, stageRef]);
+	}, [started, stageRef, frameRef]);
 
 	return {
 		load,

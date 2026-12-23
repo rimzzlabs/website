@@ -5,6 +5,8 @@ interface WheelZoomOptions {
 	area: HTMLElement;
 	/** The 3D view. Only here does a plain scroll zoom. */
 	view: HTMLElement;
+	/** The part of the 3D view that the camera is made for. */
+	frame: HTMLElement;
 	isZoomed: () => boolean;
 	/** A finger is on the canvas, so the pointer events already see the pinch. */
 	isTouching: () => boolean;
@@ -24,8 +26,11 @@ function pixelsOf(event: WheelEvent) {
 		: event.deltaY;
 }
 
-function clampUnit(value: number) {
-	return Math.max(-1, Math.min(1, value));
+/** The 3D view is larger than the frame, but not by this much. */
+const EDGE = 1.4;
+
+function clampToView(value: number) {
+	return Math.max(-EDGE, Math.min(EDGE, value));
 }
 
 /** Safari reports a trackpad pinch with its own events, which TypeScript does not know. */
@@ -49,10 +54,10 @@ export function attachWheelZoom(options: WheelZoomOptions) {
 	const pointer = { x: 0, y: 0 };
 
 	function place() {
-		const rect = view.getBoundingClientRect();
+		const rect = options.frame.getBoundingClientRect();
 		return {
-			x: clampUnit(((pointer.x - rect.left) / rect.width) * 2 - 1),
-			y: clampUnit(1 - ((pointer.y - rect.top) / rect.height) * 2),
+			x: clampToView(((pointer.x - rect.left) / rect.width) * 2 - 1),
+			y: clampToView(1 - ((pointer.y - rect.top) / rect.height) * 2),
 		};
 	}
 
@@ -67,7 +72,7 @@ export function attachWheelZoom(options: WheelZoomOptions) {
 			return false;
 		if (options.isZoomed()) return true;
 		// First the page scrolls up until the full view is on the screen.
-		return event.deltaY < 0 && view.getBoundingClientRect().top >= 0;
+		return event.deltaY < 0 && view.getBoundingClientRect().top > -8;
 	}
 
 	function onAnyWheel(event: WheelEvent) {
