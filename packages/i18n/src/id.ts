@@ -11,7 +11,7 @@ export const id = {
 	nav: {
 		main: "Utama",
 		home: "Beranda",
-		about: "Tentang",
+		about: "Tentang Saya",
 		notes: "Catatan",
 		guestbook: "Buku Tamu",
 		now: "Sekarang",
