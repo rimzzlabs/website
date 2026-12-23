@@ -4,6 +4,7 @@ import { PlusIcon } from "@phosphor-icons/react";
 import { cn } from "cn";
 import type { UsesEntry } from "@/data/uses";
 import { getUsesPicture } from "@/data/uses/pictures";
+import "@/styles/uses-tile.css";
 
 /**
  * The size of the tile in the bento grid, from lg up. A small tile has room
@@ -54,8 +55,9 @@ const IMAGE_SIZES = {
 ---
 
 <li
+  data-size={size}
   class={cn(
-    "group/tile relative grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-2 sm:flex sm:flex-col sm:items-stretch sm:gap-3",
+    "uses-tile group/tile relative grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-2 sm:flex sm:flex-col sm:items-stretch sm:gap-3",
     "lg:gap-3 lg:rounded-2xl lg:bg-muted lg:p-4 lg:dark:bg-popover",
     size === "large" && "flex flex-col items-stretch",
     TILE[size],
@@ -64,7 +66,7 @@ const IMAGE_SIZES = {
 >
   <div
     class={cn(
-      "shrink-0 overflow-hidden rounded-xl bg-muted lg:rounded-none lg:bg-transparent dark:bg-popover lg:dark:bg-transparent",
+      "uses-tile-picture shrink-0 overflow-hidden rounded-xl bg-muted lg:overflow-visible lg:rounded-none lg:bg-transparent dark:bg-popover lg:dark:bg-transparent",
       PICTURE[size],
     )}
   >
@@ -104,14 +106,16 @@ const IMAGE_SIZES = {
     <dl
       id={specsId}
       class={cn(
-        "col-span-full grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 pt-1.5 text-sm text-pretty",
+        "uses-tile-specs col-span-full grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 pt-1.5 text-sm text-pretty",
         SPECS[size],
       )}
     >
-      {entry.specs.map((spec) => (
+      {entry.specs.map((spec, row) => (
         <>
-          <dt class="text-muted-foreground">{spec.label}</dt>
-          <dd>{spec.value}</dd>
+          <dt class="text-muted-foreground" style={`--row:${row}`}>
+            {spec.label}
+          </dt>
+          <dd style={`--row:${row}`}>{spec.value}</dd>
         </>
       ))}
     </dl>
@@ -139,6 +143,34 @@ const IMAGE_SIZES = {
     button.addEventListener("click", () => {
       const isOpen = button.getAttribute("aria-expanded") === "true";
       button.setAttribute("aria-expanded", String(!isOpen));
+    });
+  }
+
+  const tiles = document.querySelectorAll<HTMLElement>(".uses-tile");
+
+  /** Tell each tile its column, so it slots in from its own side. Offsets ignore the running animations. */
+  function setSides() {
+    for (const tile of tiles) {
+      const width = tile.parentElement?.clientWidth ?? 0;
+      if (width === 0) continue;
+      const middle = tile.offsetLeft + tile.offsetWidth / 2;
+      const start = tile.parentElement?.offsetLeft ?? 0;
+      const side = ((middle - start) / width) * 2 - 1;
+      tile.style.setProperty("--side", side.toFixed(2));
+    }
+  }
+
+  setSides();
+  window.matchMedia("(min-width: 64rem)").addEventListener("change", setSides);
+
+  for (const tile of tiles) {
+    tile.addEventListener("pointermove", (event) => {
+      if (event.pointerType !== "mouse") return;
+      const box = tile.getBoundingClientRect();
+      const x = ((event.clientX - box.left) / box.width) * 2 - 1;
+      const y = ((event.clientY - box.top) / box.height) * 2 - 1;
+      tile.style.setProperty("--x", x.toFixed(2));
+      tile.style.setProperty("--y", y.toFixed(2));
     });
   }
 </script>
