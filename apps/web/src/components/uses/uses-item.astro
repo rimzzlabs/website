@@ -139,6 +139,8 @@ const IMAGE_SIZES = {
 </li>
 
 <script>
+  import { startTileMotion } from "@/lib/uses/tile-motion";
+
   for (const button of document.querySelectorAll("[data-uses-specs]")) {
     button.addEventListener("click", () => {
       const isOpen = button.getAttribute("aria-expanded") === "true";
@@ -146,31 +148,5 @@ const IMAGE_SIZES = {
     });
   }
 
-  const tiles = document.querySelectorAll<HTMLElement>(".uses-tile");
-
-  /** Tell each tile its column, so it slots in from its own side. Offsets ignore the running animations. */
-  function setSides() {
-    for (const tile of tiles) {
-      const width = tile.parentElement?.clientWidth ?? 0;
-      if (width === 0) continue;
-      const middle = tile.offsetLeft + tile.offsetWidth / 2;
-      const start = tile.parentElement?.offsetLeft ?? 0;
-      const side = ((middle - start) / width) * 2 - 1;
-      tile.style.setProperty("--side", side.toFixed(2));
-    }
-  }
-
-  setSides();
-  window.matchMedia("(min-width: 64rem)").addEventListener("change", setSides);
-
-  for (const tile of tiles) {
-    tile.addEventListener("pointermove", (event) => {
-      if (event.pointerType !== "mouse") return;
-      const box = tile.getBoundingClientRect();
-      const x = ((event.clientX - box.left) / box.width) * 2 - 1;
-      const y = ((event.clientY - box.top) / box.height) * 2 - 1;
-      tile.style.setProperty("--x", x.toFixed(2));
-      tile.style.setProperty("--y", y.toFixed(2));
-    });
-  }
+  startTileMotion();
 </script>
