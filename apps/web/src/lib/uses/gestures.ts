@@ -25,7 +25,7 @@ interface Track {
 const TAP_PIXELS = 5;
 const FLING_WINDOW_MS = 90;
 
-/** Pointer input for held objects: one finger or the left button spins, two fingers zoom, right click goes back. */
+/** Pointer input for held objects: one finger or the left button spins, two fingers zoom and move, right click goes back. */
 export function attachGestures(
 	canvas: HTMLCanvasElement,
 	handlers: GestureHandlers,
@@ -68,12 +68,19 @@ export function attachGestures(
 		const before = Math.hypot(from.x - other.x, from.y - other.y);
 		const after = Math.hypot(event.clientX - other.x, event.clientY - other.y);
 		if (after === 0) return;
+		const start = place({
+			x: (from.x + other.x) / 2,
+			y: (from.y + other.y) / 2,
+		});
+		const middle = place({
+			x: (event.clientX + other.x) / 2,
+			y: (event.clientY + other.y) / 2,
+		});
 		handlers.onZoom({
 			factor: before / after,
-			...place({
-				x: (event.clientX + other.x) / 2,
-				y: (event.clientY + other.y) / 2,
-			}),
+			...middle,
+			moveX: middle.x - start.x,
+			moveY: middle.y - start.y,
 		});
 	}
 

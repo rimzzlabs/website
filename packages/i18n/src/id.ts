@@ -327,6 +327,8 @@ export const id = {
 				desk: "Arahkan kursor untuk melihat namanya. Klik untuk mengambilnya.",
 				deskTouch:
 					"Ketuk salah satu barang untuk mengambilnya. Daftar lengkap ada di bawah.",
+				fullTouch:
+					"Satu jari memutar meja. Dua jari untuk zoom dan menggeser. Ketuk barang untuk mengambilnya.",
 				pc: "Klik komponen, kaca, atau panel belakang. Geser untuk memutar, scroll atau cubit untuk zoom.",
 				pcTouch:
 					"Ketuk komponen, kaca, atau panel belakang. Usap untuk memutar.",
@@ -341,6 +343,8 @@ export const id = {
 			dataSaver:
 				"Browser kamu sedang menghemat data, jadi meja 3D belum dimuat.",
 			error: "Meja 3D gagal dimuat. Daftar lengkapnya ada di bawah.",
+			openFullScreen: "Layar penuh",
+			closeFullScreen: "Tutup layar penuh",
 			backToDesk: "Kembali ke meja",
 			backToPc: "Kembali ke PC",
 			openDoor: "Buka pintu kaca",

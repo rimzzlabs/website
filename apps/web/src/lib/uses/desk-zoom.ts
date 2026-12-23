@@ -31,8 +31,56 @@ export function createDeskZoom(camera: PerspectiveCamera, target: Vector3) {
 			homeDistance * CLOSEST,
 			homeDistance,
 		);
-		rest = Math.log(goal / distance());
 		pointer.set(step.x, step.y);
+		if (step.moveX === undefined || step.moveY === undefined) {
+			rest = Math.log(goal / distance());
+			return;
+		}
+		// Fingers touch the desk, so it follows them at once. A wheel moves it smoothly.
+		rest = 0;
+		const reach = reachAtTarget();
+		const move = new Vector3(
+			-step.moveX * camera.aspect * reach,
+			-step.moveY * reach,
+			0,
+		).applyQuaternion(camera.quaternion);
+		camera.position.add(move);
+		target.add(move);
+		scaleAtPointer(Math.log(goal / distance()));
+	}
+
+	/** `amount` is the natural logarithm of the change in distance. */
+	function scaleAtPointer(amount: number) {
+		const reach = reachAtTarget();
+		const pivot = new Vector3(
+			pointer.x * camera.aspect * reach,
+			pointer.y * reach,
+			0,
+		)
+			.applyQuaternion(camera.quaternion)
+			.add(target);
+		for (const point of [camera.position, target])
+			point.sub(pivot).multiplyScalar(Math.exp(amount)).add(pivot);
+		keepInside();
+	}
+
+	/** Half the height of the view at the target, in metres. */
+	function reachAtTarget() {
+		return Math.tan(MathUtils.degToRad(camera.fov / 2)) * distance();
+	}
+
+	/** The way out ends at the full desk, wherever the pointer is. */
+	function keepInside() {
+		const offset = target.clone().sub(home);
+		const back = offset
+			.clone()
+			.clampLength(
+				0,
+				MathUtils.clamp((1 - distance() / homeDistance) * 2, 0, 1) * ROAM,
+			)
+			.sub(offset);
+		target.add(back);
+		camera.position.add(back);
 	}
 
 	function isZoomed() {
@@ -43,24 +91,7 @@ export function createDeskZoom(camera: PerspectiveCamera, target: Vector3) {
 		if (Math.abs(rest) < 0.0005) return false;
 		const part = rest * (1 - Math.exp(-dt * 14));
 		rest -= part;
-		const reach = Math.tan(MathUtils.degToRad(camera.fov / 2)) * distance();
-		const pivot = new Vector3(
-			pointer.x * camera.aspect * reach,
-			pointer.y * reach,
-			0,
-		)
-			.applyQuaternion(camera.quaternion)
-			.add(target);
-		for (const point of [camera.position, target])
-			point.sub(pivot).multiplyScalar(Math.exp(part)).add(pivot);
-		// The way out ends at the full desk, wherever the pointer is.
-		const offset = target.clone().sub(home);
-		const back = offset
-			.clone()
-			.clampLength(0, Math.max(0, 1 - distance() / homeDistance) * ROAM)
-			.sub(offset);
-		target.add(back);
-		camera.position.add(back);
+		scaleAtPointer(part);
 		return true;
 	}
 
