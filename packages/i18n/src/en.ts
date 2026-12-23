@@ -40,6 +40,7 @@ export const en = {
 		accessibility: "Accessibility",
 		feedback: "Feedback",
 		inspiration: "Inspiration",
+		uses: "Uses",
 		nowPlaying: "Now playing",
 		lastPlayed: "Last played",
 		notPlaying: "Not playing",
@@ -305,6 +306,41 @@ export const en = {
 		intro:
 			"A lot of people inspired me to make this site. These are some of them, and there are many more developers whose sites I can't recall.",
 		sectionLabel: "Sites that inspired me",
+	},
+	uses: {
+		seoTitle: "Uses, Rizki Citra",
+		seoDescription:
+			"The desk I work at, as a 3D model you can open: my PC and every part inside it, a MacBook Air M1, a 27-inch monitor, and two phones.",
+		title: "Uses",
+		intro:
+			"This is the desk I work at, rebuilt in 3D. Pick something up and turn it around, or open the PC and take it apart.",
+		viewer: {
+			label: "3D model of my desk",
+			deskTitle: "On the desk",
+			deskHint: "Pick something here or on the desk.",
+			hintMouse:
+				"Drag to spin it. Scroll to zoom. Right-click or press Esc to go back.",
+			hintTouch: "Swipe to spin it. Pinch to zoom.",
+			loading: "Loading the 3D desk",
+			load: "Load the 3D desk ({size} MB)",
+			dataSaver: "Your browser saves data, so the 3D desk waits for you.",
+			error: "The 3D desk did not load. You can still read the specs.",
+			backToDesk: "Back to the desk",
+			backToPc: "Back to the PC",
+			pcHint:
+				"Click the glass or the steel back panel to open it, then pick a part inside.",
+			openDoor: "Open the glass door",
+			closeDoor: "Close the glass door",
+			openBack: "Open the back panel",
+			closeBack: "Close the back panel",
+			takeApart: "Take it apart",
+			putBack: "Put it back together",
+			pullApart: "Pull apart",
+			partsTitle: "Inside the PC",
+		},
+		listTitle: "The full list",
+		listDesk: "On the desk",
+		listPc: "Inside the PC",
 	},
 	now: {
 		seoTitle: "Now, Rizki Citra",

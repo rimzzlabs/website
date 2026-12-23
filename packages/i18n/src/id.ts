@@ -42,6 +42,7 @@ export const id = {
 		accessibility: "Aksesibilitas",
 		feedback: "Masukan",
 		inspiration: "Inspirasi",
+		uses: "Perangkat",
 		nowPlaying: "Sedang diputar",
 		lastPlayed: "Terakhir diputar",
 		notPlaying: "Tidak sedang diputar",
@@ -312,6 +313,42 @@ export const id = {
 		intro:
 			"Banyak orang yang menginspirasi saya membuat situs ini. Ini sebagian di antaranya, dan masih banyak developer lain yang situsnya sudah tidak saya ingat.",
 		sectionLabel: "Situs yang menginspirasi saya",
+	},
+	uses: {
+		seoTitle: "Perangkat, Rizki Citra",
+		seoDescription:
+			"Meja kerja saya dalam model 3D yang bisa kamu buka: PC beserta semua isinya, MacBook Air M1, monitor 27 inci, dan dua ponsel.",
+		title: "Perangkat",
+		intro:
+			"Ini meja kerja saya, dibuat ulang dalam 3D. Ambil salah satu barang lalu putar, atau buka PC-nya dan bongkar isinya.",
+		viewer: {
+			label: "Model 3D meja kerja saya",
+			deskTitle: "Di atas meja",
+			deskHint: "Pilih salah satu di sini atau langsung di meja.",
+			hintMouse:
+				"Geser untuk memutar. Scroll untuk zoom. Klik kanan atau tekan Esc untuk kembali.",
+			hintTouch: "Usap untuk memutar. Cubit untuk zoom.",
+			loading: "Memuat meja 3D",
+			load: "Muat meja 3D ({size} MB)",
+			dataSaver:
+				"Browser kamu sedang menghemat data, jadi meja 3D belum dimuat.",
+			error: "Meja 3D gagal dimuat. Spesifikasinya tetap bisa kamu baca.",
+			backToDesk: "Kembali ke meja",
+			backToPc: "Kembali ke PC",
+			pcHint:
+				"Klik kaca atau panel belakang untuk membukanya, lalu pilih komponen di dalamnya.",
+			openDoor: "Buka pintu kaca",
+			closeDoor: "Tutup pintu kaca",
+			openBack: "Buka panel belakang",
+			closeBack: "Tutup panel belakang",
+			takeApart: "Bongkar",
+			putBack: "Rakit kembali",
+			pullApart: "Tarik terpisah",
+			partsTitle: "Di dalam PC",
+		},
+		listTitle: "Daftar lengkap",
+		listDesk: "Di atas meja",
+		listPc: "Di dalam PC",
 	},
 	now: {
 		seoTitle: "Sekarang, Rizki Citra",

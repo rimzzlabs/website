@@ -18,6 +18,11 @@ const PAGES = [
 	},
 	{ path: "/guestbook", title: "Guestbook", about: "messages from visitors" },
 	{ path: "/inspiration", title: "Inspiration", about: "sites Rizki admires" },
+	{
+		path: "/uses",
+		title: "Uses",
+		about: "the hardware on Rizki's desk, with specs",
+	},
 ];
 
 /** Third-person summaries where the site copy speaks as "I". */
