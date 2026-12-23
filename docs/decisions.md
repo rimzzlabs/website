@@ -2,6 +2,10 @@
 
 Each entry says what was decided, why, and what was rejected. The newest entry is first.
 
+## 2026-12-23: breadcrumb data for the main pages
+
+- **Breadcrumbs:** each page in the main navigation has a `BreadcrumbList` for search engines, with the label from the navigation. Before, only the notes had one. It helps Google show the place of a page in the site. Google chooses the sitelinks below the home result by itself, so this does not guarantee a place there. Rejected: a visible breadcrumb on these pages, because they are one level deep and the navigation already marks the current page.
+
 ## 2026-12-23: 3D desk on /uses
 
 - **Page:** `/uses` and `/id/uses` show the desk as a 3D model. The link is in the main navigation, and so also in the "This Site" group of the footer. On the smallest phones the icons of the mobile bar shrink, because six do not fit at full width. Rejected: a link only in the "Others" group, because few visitors find it there.
