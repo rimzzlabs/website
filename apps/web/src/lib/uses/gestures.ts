@@ -1,7 +1,7 @@
 import type { ZoomStep } from "./grip";
 
 export interface GestureHandlers {
-	/** True while an object is in the hand. Only then do drags and the wheel belong to the viewer. */
+	/** True while an object is in the hand. Only then does a drag spin it. */
 	isHolding: () => boolean;
 	onSpin: (dx: number, dy: number) => void;
 	/** Speed at release, in pixels per second. */
@@ -21,7 +21,7 @@ interface Track {
 const TAP_PIXELS = 5;
 const FLING_WINDOW_MS = 90;
 
-/** Pointer input for held objects: one finger or the left button spins, two fingers or the wheel zoom, right click goes back. */
+/** Pointer input for held objects: one finger or the left button spins, two fingers zoom, right click goes back. */
 export function attachGestures(
 	canvas: HTMLCanvasElement,
 	handlers: GestureHandlers,
@@ -80,10 +80,9 @@ export function attachGestures(
 		const dx = event.clientX - from.x;
 		const dy = event.clientY - from.y;
 		travel += Math.hypot(dx, dy);
-		if (handlers.isHolding()) {
-			if (pointers.size > 1) pinch(event, from);
-			else if (travel > TAP_PIXELS) handlers.onSpin(dx, dy);
-		}
+		if (pointers.size > 1) pinch(event, from);
+		else if (handlers.isHolding() && travel > TAP_PIXELS)
+			handlers.onSpin(dx, dy);
 		pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
 		trail = [
 			...trail,
@@ -118,28 +117,6 @@ export function attachGestures(
 		pointers.delete(event.pointerId);
 	}
 
-	/** The canvas is as wide as the page. At its sides, the wheel still scrolls the page. */
-	function isNearMiddle(event: WheelEvent) {
-		const rect = canvas.getBoundingClientRect();
-		const offset = Math.abs(event.clientX - rect.left - rect.width / 2);
-		return offset < rect.height * 0.6;
-	}
-
-	function onWheel(event: WheelEvent) {
-		if (!handlers.isHolding() || !isNearMiddle(event)) return;
-		event.preventDefault();
-		// Lenis scrolls the page from the wheel events that reach the window.
-		event.stopPropagation();
-		const pixels =
-			event.deltaMode === WheelEvent.DOM_DELTA_LINE
-				? event.deltaY * 33
-				: event.deltaY;
-		handlers.onZoom({
-			factor: Math.exp(pixels * 0.0013),
-			...place({ x: event.clientX, y: event.clientY }),
-		});
-	}
-
 	/** A long press on a touch screen also fires this event, so ignore touch. */
 	function onContextMenu(event: MouseEvent) {
 		if (!handlers.isHolding()) return;
@@ -152,6 +129,6 @@ export function attachGestures(
 	canvas.addEventListener("pointerup", onPointerUp);
 	canvas.addEventListener("pointercancel", onPointerCancel);
 	canvas.addEventListener("pointerleave", () => handlers.onHover(null));
-	canvas.addEventListener("wheel", onWheel, { passive: false });
 	canvas.addEventListener("contextmenu", onContextMenu);
+	return { isTouching: () => pointers.size > 0 };
 }

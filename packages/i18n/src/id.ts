@@ -326,13 +326,13 @@ export const id = {
 			hints: {
 				desk: "Arahkan kursor untuk melihat namanya. Klik untuk mengambilnya.",
 				deskTouch: "Ketuk salah satu barang untuk mengambilnya.",
-				pc: "Klik komponen, kaca, atau panel belakang. Geser untuk memutar, scroll untuk zoom.",
+				pc: "Klik komponen, kaca, atau panel belakang. Geser untuk memutar, scroll atau cubit untuk zoom.",
 				pcTouch:
 					"Ketuk komponen, kaca, atau panel belakang. Usap untuk memutar.",
 				apart:
-					"Klik komponen untuk mengambilnya. Geser untuk memutar, scroll untuk zoom.",
+					"Klik komponen untuk mengambilnya. Geser untuk memutar, scroll atau cubit untuk zoom.",
 				apartTouch: "Ketuk komponen untuk mengambilnya. Usap untuk memutar.",
-				held: "Geser untuk memutar, scroll untuk zoom. Klik kanan atau Esc untuk kembali.",
+				held: "Geser untuk memutar, scroll atau cubit untuk zoom. Klik kanan atau Esc untuk kembali.",
 				heldTouch: "Usap untuk memutar, cubit untuk zoom.",
 			},
 			loading: "Memuat meja 3D",

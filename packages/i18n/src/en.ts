@@ -319,11 +319,12 @@ export const en = {
 			hints: {
 				desk: "Point at something to see what it is. Click to pick it up.",
 				deskTouch: "Tap something to pick it up.",
-				pc: "Click a part, the glass, or the back panel. Drag to spin, scroll to zoom.",
+				pc: "Click a part, the glass, or the back panel. Drag to spin, scroll or pinch to zoom.",
 				pcTouch: "Tap a part, the glass, or the back panel. Swipe to spin.",
-				apart: "Click a part to pick it up. Drag to spin, scroll to zoom.",
+				apart:
+					"Click a part to pick it up. Drag to spin, scroll or pinch to zoom.",
 				apartTouch: "Tap a part to pick it up. Swipe to spin.",
-				held: "Drag to spin it, scroll to zoom. Right-click or Esc goes back.",
+				held: "Drag to spin it, scroll or pinch to zoom. Right-click or Esc goes back.",
 				heldTouch: "Swipe to spin it, pinch to zoom.",
 			},
 			loading: "Loading the 3D desk",

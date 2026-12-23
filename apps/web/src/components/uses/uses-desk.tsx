@@ -122,11 +122,11 @@ export function UsesDesk(props: Props) {
 			ref={rootRef}
 			aria-label={copy.label}
 			// The title, the view, and the buttons fill one screen. The limit keeps the full desk in a narrow window.
-			className="relative [--stage:max(16rem,100svh-22rem)] lg:[--stage:max(24rem,min(72vw,100svh-15rem))]"
+			className="group/viewer relative [--stage:max(16rem,100svh-22rem)] lg:[--stage:max(24rem,min(72vw,100svh-15rem))]"
 		>
 			<div
 				ref={stageRef}
-				className="relative h-(--stage) overflow-hidden [&>canvas]:absolute [&>canvas]:inset-0 [&>canvas]:outline-none"
+				className="relative h-(--stage) overflow-hidden group-data-zoomed/viewer:mask-y-from-95% group-data-zoomed/viewer:mask-y-to-100% [&>canvas]:absolute [&>canvas]:inset-0 [&>canvas]:outline-none"
 			>
 				<img
 					src={poster.src}

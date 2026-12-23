@@ -58,6 +58,7 @@ export function useDeskViewer(options: Options) {
 			const { createViewer } = await import("@/lib/uses/viewer");
 			const result = await createViewer({
 				container: target,
+				zoomArea: target.parentElement ?? target,
 				modelUrl,
 				onChange: (next, state) => {
 					if (cancelled) return;

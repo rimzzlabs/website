@@ -60,6 +60,8 @@ interface Grip extends Target {
 
 export interface ZoomStep {
 	factor: number;
+	/** Do not make the object smaller than its normal size. */
+	stopAtNormal?: boolean;
 	/** Pointer place in the canvas, from -1 to 1. */
 	x: number;
 	y: number;
@@ -183,7 +185,11 @@ export function createGrip(
 		const grip = active();
 		if (!grip) return;
 		const before = grip.zoomGoal;
-		grip.zoomGoal = MathUtils.clamp(before * step.factor, ZOOM_MIN, ZOOM_MAX);
+		grip.zoomGoal = MathUtils.clamp(
+			before * step.factor,
+			ZOOM_MIN,
+			step.stopAtNormal ? Math.max(1, before) : ZOOM_MAX,
+		);
 		const reach =
 			Math.tan(MathUtils.degToRad(camera.fov / 2)) *
 			distanceOf(grip) *
@@ -195,6 +201,10 @@ export function createGrip(
 			0,
 			grip.ball().radius * MathUtils.clamp((1 - grip.zoomGoal) * 2, 0, 1),
 		);
+	}
+
+	function isZoomed() {
+		return (active()?.zoomGoal ?? 1) < 0.995;
 	}
 
 	/** Turn smoothly to a direction, by the shortest way. */
@@ -339,7 +349,18 @@ export function createGrip(
 		return grips.find((grip) => grip.object === object)?.amount ?? 0;
 	}
 
-	return { hold, spin, fling, zoomAt, turnTo, advance, pose, levels, amountOf };
+	return {
+		hold,
+		spin,
+		fling,
+		zoomAt,
+		isZoomed,
+		turnTo,
+		advance,
+		pose,
+		levels,
+		amountOf,
+	};
 }
 
 /** Remember where each object stands, and put it back on request. */

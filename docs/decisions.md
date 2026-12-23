@@ -15,4 +15,4 @@ Each entry says what was decided, why, and what was rejected. The newest entry i
 - **Specs as text:** the page also has the full list as HTML and as markdown. Search engines, agents, and visitors without WebGL can read it.
 - **Theme:** the canvas is transparent. What is behind a held object fades out, so the page color shows through in both themes. Rejected: a veil in the page color, because a small color difference showed the edge of the canvas.
 - **Motion:** the viewer follows the animation setting of the site, not only the setting of the system.
-- **Scroll:** the wheel scrolls the page on the desk view, and zooms while an object is in the hand. At the sides of the view it always scrolls the page.
+- **Zoom:** a pinch on a trackpad zooms the 3D view, not the site. Chrome and Firefox report it as a wheel event with the ctrl key, and Safari as gesture events. A scroll up zooms in, and a scroll down zooms out. At normal size, a scroll down moves the page. One scroll does one thing until it ends. Rejected: a wheel that always zooms, because the view fills the screen and visitors could not scroll past it.

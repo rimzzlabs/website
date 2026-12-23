@@ -17,6 +17,7 @@ import {
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { DESK_IDS, PC_PART_IDS } from "@/data/uses/ids";
+import { createDeskZoom } from "./desk-zoom";
 import { attachGestures } from "./gestures";
 import {
 	createGrip,
@@ -24,6 +25,7 @@ import {
 	HELD_LAYER,
 	PART_LAYER,
 	type Target,
+	type ZoomStep,
 } from "./grip";
 import {
 	createRenderer,
@@ -41,6 +43,7 @@ import {
 } from "./poses";
 import { createStage } from "./stage";
 import { createTeardown } from "./teardown";
+import { attachWheelZoom } from "./wheel-zoom";
 
 /** The desk, one item in the hand, or the PC in the hand with an optional part in front of it. */
 export type View =
@@ -56,6 +59,8 @@ export interface PcState {
 
 export interface ViewerOptions {
 	container: HTMLElement;
+	/** The 3D view with its buttons and specs. A trackpad pinch here zooms the 3D view, not the site. */
+	zoomArea: HTMLElement;
 	modelUrl: string;
 	onChange: (view: View, pc: PcState) => void;
 	/** Percent of the model file. Null when the server sends no size. */
@@ -190,6 +195,8 @@ export async function createViewer(
 	controls.enablePan = false;
 	controls.enableZoom = false;
 	controls.maxPolarAngle = Math.PI * 0.53;
+	controls.target.copy(DESK_TARGET);
+	const deskZoom = createDeskZoom(camera, controls.target);
 
 	let view: View = { name: "desk" };
 	const pcState: PcState = { doorOpen: false, backOpen: false, apart: false };
@@ -382,6 +389,7 @@ export async function createViewer(
 			.add(DESK_TARGET);
 		controls.target.copy(DESK_TARGET);
 		controls.update();
+		deskZoom.setHome();
 		needsFrame = true;
 	}
 
@@ -450,9 +458,12 @@ export async function createViewer(
 		last = now;
 		if (!onScreen) return;
 		const moving = advance(dt);
+		const zooming = deskZoom.advance(dt);
 		const orbiting = controls.enabled && controls.update();
-		if (!moving && !orbiting && !needsFrame) return;
+		if (!moving && !zooming && !orbiting && !needsFrame) return;
 		needsFrame = false;
+		// The page hides the title, because the zoomed view is behind it.
+		options.zoomArea.toggleAttribute("data-zoomed", isZoomed());
 		pose();
 		stage.render(camera, grip.levels());
 		options.onFrame?.();
@@ -579,17 +590,33 @@ export async function createViewer(
 		};
 	}
 
-	attachGestures(canvas, {
+	function zoomAt(step: ZoomStep) {
+		if (view.name === "desk") deskZoom.zoomAt(step);
+		else grip.zoomAt(step);
+	}
+
+	const gestures = attachGestures(canvas, {
 		isHolding: () => view.name !== "desk",
 		onSpin: (dx, dy) => {
 			grip.spin(dx, dy);
 			needsFrame = true;
 		},
 		onFling: grip.fling,
-		onZoom: grip.zoomAt,
+		onZoom: zoomAt,
 		onTap,
 		onHover,
 		onBack: goBack,
+	});
+	function isZoomed() {
+		return view.name === "desk" ? deskZoom.isZoomed() : grip.isZoomed();
+	}
+
+	const detachWheelZoom = attachWheelZoom({
+		area: options.zoomArea,
+		view: container,
+		isZoomed,
+		isTouching: gestures.isTouching,
+		onZoom: zoomAt,
 	});
 	container.append(canvas);
 	const resizeObserver = new ResizeObserver(resize);
@@ -626,6 +653,7 @@ export async function createViewer(
 				object.material.dispose();
 			}
 		});
+		detachWheelZoom();
 		stage.dispose();
 		renderer.dispose();
 		canvas.remove();

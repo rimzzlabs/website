@@ -42,7 +42,7 @@ const groups = [
   <NavigationBar {locale} />
 
   <main id="main">
-    <header class="wrapper relative z-1 pt-10 lg:pt-4">
+    <header class="wrapper relative z-1 pt-10 transition-opacity duration-300 lg:pt-4 lg:in-[main:has([data-zoomed])]:opacity-0">
       <h1 class="pt-6 pb-4 text-[2em] font-semibold text-balance leading-tight tracking-tight font-serif">
         {t.uses.title}
       </h1>
