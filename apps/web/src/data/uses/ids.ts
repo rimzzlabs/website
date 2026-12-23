@@ -7,6 +7,7 @@ export const DESK_IDS = [
 	"mouse",
 	"iem",
 	"soundbar",
+	"webcam",
 	"ups",
 	"iphone",
 	"redmi",

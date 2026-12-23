@@ -77,6 +77,18 @@ export const USES_EN: UsesText = {
 			{ label: "Color", value: "Black" },
 		],
 	},
+	webcam: {
+		name: "NYK Nemesis A96",
+		kind: "Webcam",
+		specs: [
+			{ label: "Sensor", value: "5 MP" },
+			{ label: "Video", value: "2560 x 1920 at 30 fps, 1080p at 60 fps" },
+			{ label: "Focus", value: "Autofocus" },
+			{ label: "Microphone", value: "Built in" },
+			{ label: "Mount", value: "Clip on the monitor, turns 360°" },
+			{ label: "Connection", value: "USB, gold-plated plug" },
+		],
+	},
 	iem: {
 		name: "Kefine Loric",
 		kind: "Earphones",

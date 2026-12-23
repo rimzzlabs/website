@@ -12,7 +12,7 @@ import { getUses, groupUses } from "@/data/uses";
 import type { UsesId } from "@/data/uses/ids";
 
 /** Size of uses-desk.glb in MB. Update it together with the model. */
-const MODEL_SIZE = "5.9";
+const MODEL_SIZE = "6.1";
 
 export function getStaticPaths() {
   return localeStaticPaths();
@@ -53,13 +53,12 @@ const TILE_SIZE: Partial<Record<UsesId, UsesTileSize>> = {
   monitor: "large",
   keyboard: "wide",
   soundbar: "wide",
-  ups: "wide",
   macbook: "large",
   iphone: "tall",
   redmi: "tall",
 };
 /** On the right, so the large tiles of the groups do not make one column. */
-const MONITOR_CLASS = "sm:max-lg:col-span-1 lg:col-start-3 lg:row-start-1";
+const MONITOR_CLASS = "lg:col-start-3 lg:row-start-1";
 ---
 
 <Root {locale}>

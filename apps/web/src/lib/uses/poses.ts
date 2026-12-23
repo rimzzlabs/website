@@ -5,11 +5,13 @@ type Direction = readonly [number, number, number];
 /** Side of each object that faces the eye first: the direction from the object toward the eye. */
 export const ANGLES: Record<string, Direction> = {
 	pc: [-0.95, 0.3, 1],
-	monitor: [-0.25, 0.14, 1],
+	// From a little above. A flatter view fills the screen with the reflection of a lamp.
+	monitor: [-0.25, 0.33, 1],
 	macbook: [0.25, 0.45, 1],
 	keyboard: [-0.12, 1, 0.85],
 	mouse: [-0.5, 0.85, 1],
 	soundbar: [-0.35, 0.45, 1],
+	webcam: [0.4, 0.14, 1],
 	iem: [-0.12, 1, 0.75],
 	ups: [-0.6, 0.35, 1],
 	iphone: [-0.35, 0.06, -1],

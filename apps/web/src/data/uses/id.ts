@@ -77,6 +77,18 @@ export const USES_ID: UsesText = {
 			{ label: "Warna", value: "Hitam" },
 		],
 	},
+	webcam: {
+		name: "NYK Nemesis A96",
+		kind: "Webcam",
+		specs: [
+			{ label: "Sensor", value: "5 MP" },
+			{ label: "Video", value: "2560 x 1920 di 30 fps, 1080p di 60 fps" },
+			{ label: "Fokus", value: "Autofokus" },
+			{ label: "Mikrofon", value: "Terpasang di dalam" },
+			{ label: "Dudukan", value: "Klip di monitor, berputar 360°" },
+			{ label: "Koneksi", value: "USB, colokan berlapis emas" },
+		],
+	},
 	iem: {
 		name: "Kefine Loric",
 		kind: "Earphone",

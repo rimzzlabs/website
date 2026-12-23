@@ -113,11 +113,11 @@ type Hit =
 	| { kind: "entry"; view: View };
 
 const DESK_EYE = new Vector3(-1.05, 0.86, 2.45);
-const DESK_TARGET = new Vector3(0, -0.12, 0);
+const DESK_TARGET = new Vector3(0, -0.1, 0);
 /** Below this container aspect ratio the camera moves back. */
 const DESK_MIN_ASPECT = 1.38;
 /** Free space around the desk. */
-const DESK_ROOM = 1.146;
+const DESK_ROOM = 1.19;
 /** From this window width, the specs are beside the object. In CSS pixels. */
 const SPECS_BESIDE_FROM = 1024;
 const SPECS_WIDTH = 256;
@@ -174,6 +174,11 @@ export async function createViewer(
 		return { ok: false, error: new Error("The model has no 'pc' node") };
 	const pc = found;
 	const pcCords = root.getObjectByName("cords_pc");
+	const webcamCord = root.getObjectByName("cords_webcam");
+	/** The lead runs from the webcam, down the monitor, to the PC. */
+	const webcamCordEnds = ["pc", "monitor", "webcam"].flatMap(
+		(id) => root.getObjectByName(id) ?? [],
+	);
 	const teardown = createTeardown(pc);
 	const camera = new PerspectiveCamera(32, 1, 0.01, 20);
 	function getFreeAspect() {
@@ -306,6 +311,10 @@ export async function createViewer(
 		});
 		// Unplug first: the leads vanish as soon as the PC leaves the desk.
 		if (pcCords) pcCords.visible = grip.amountOf(pc) < 0.02;
+		if (webcamCord)
+			webcamCord.visible = webcamCordEnds.every(
+				(end) => grip.amountOf(end) < 0.02,
+			);
 		grip.pose();
 	}
 
