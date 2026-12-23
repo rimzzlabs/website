@@ -35,7 +35,7 @@ export const USES_ID: UsesText = {
 			{ label: "Penyimpanan", value: "SSD 256GB" },
 			{ label: "Layar", value: "IPS 13.3 inci, 2560 x 1600, 400 nit" },
 			{ label: "Baterai", value: "49.9 Wh, hingga 18 jam video" },
-			{ label: "Port", value: "2 Thunderbolt / USB 4, audio 3.5 mm" },
+			{ label: "Port", value: "2 USB-C di kiri, jack 3.5 mm di kanan" },
 			{ label: "Berat", value: "1.29 kg" },
 		],
 	},

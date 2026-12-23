@@ -35,7 +35,10 @@ export const USES_EN: UsesText = {
 			{ label: "Storage", value: "256GB SSD" },
 			{ label: "Display", value: "13.3-inch IPS, 2560 x 1600, 400 nits" },
 			{ label: "Battery", value: "49.9 Wh, up to 18 hours of video" },
-			{ label: "Ports", value: "2 Thunderbolt / USB 4, 3.5 mm audio" },
+			{
+				label: "Ports",
+				value: "2 USB-C on the left, 3.5 mm jack on the right",
+			},
 			{ label: "Weight", value: "1.29 kg" },
 		],
 	},
