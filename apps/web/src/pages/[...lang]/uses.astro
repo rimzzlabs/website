@@ -1,0 +1,134 @@
+---
+import { getImage } from "astro:assets";
+import { getDictionary, type Locale, localeStaticPaths } from "@rimzzlabs/i18n";
+import poster from "@/assets/uses/uses-desk-poster.webp";
+import Footer from "@/components/layouts/footer.astro";
+import NavigationBar from "@/components/layouts/navigation-bar.astro";
+import Root from "@/components/layouts/root.astro";
+import Seo from "@/components/layouts/seo.astro";
+import { UsesDesk } from "@/components/uses/uses-desk";
+import UsesItem, { type UsesTileSize } from "@/components/uses/uses-item.astro";
+import { getUses, groupUses } from "@/data/uses";
+import type { UsesId } from "@/data/uses/ids";
+
+/** Size of uses-desk.glb in MB. Update it together with the model. */
+const MODEL_SIZE = "6.1";
+
+export function getStaticPaths() {
+  return localeStaticPaths();
+}
+
+interface Props {
+  locale: Locale;
+}
+
+const locale = Astro.props.locale;
+const t = getDictionary(locale);
+const uses = getUses(locale);
+const still = await getImage({ src: poster, width: 1240, format: "webp" });
+
+const items = groupUses(uses);
+const groups = [
+  {
+    id: "uses-pc",
+    title: t.uses.listPc,
+    entries: [...items.pc, ...items.pcParts],
+  },
+  {
+    id: "uses-desk",
+    title: t.uses.listDesk,
+    entries: items.desk,
+  },
+  {
+    id: "uses-portable",
+    title: t.uses.listPortable,
+    entries: items.portable,
+  },
+];
+/** The tiles of the bento grid. Each group fills its rows of four columns. All other items are small. */
+const TILE_SIZE: Partial<Record<UsesId, UsesTileSize>> = {
+  pc: "large",
+  pc_gpu: "wide",
+  pc_motherboard: "wide",
+  monitor: "large",
+  keyboard: "wide",
+  soundbar: "wide",
+  macbook: "large",
+  iphone: "tall",
+  redmi: "tall",
+};
+/** On the right, so the large tiles of the groups do not make one column. */
+const MONITOR_CLASS = "lg:col-start-3 lg:row-start-1";
+---
+
+<Root {locale}>
+  <Seo
+    slot="meta"
+    {locale}
+    title={t.uses.seoTitle}
+    description={t.uses.seoDescription}
+  />
+
+  <NavigationBar {locale} />
+
+  <main id="main" class="overflow-x-clip">
+    {/* From lg, the 3D view fills the screen behind the navigation bar and the title. */}
+    <div class="lg:-mt-12 lg:grid">
+      <header class="wrapper pt-10 transition-opacity duration-300 lg:pointer-events-none lg:z-1 lg:self-start lg:pt-14 lg:[grid-area:1/1] lg:in-[main:has([data-busy])]:opacity-0">
+        <h1 class="pt-6 pb-4 lg:pt-3 lg:pb-3 text-[2em] font-semibold text-balance leading-tight tracking-tight font-serif">
+          {t.uses.title}
+        </h1>
+
+        <p class="max-w-[65ch] text-pretty lg:max-w-none text-muted-foreground">
+          {t.uses.intro}
+        </p>
+      </header>
+
+      <div class="pt-4 lg:pt-0 lg:[grid-area:1/1]">
+        <UsesDesk
+          client:visible
+          copy={t.uses.viewer}
+          {uses}
+          poster={{
+            src: still.src,
+            width: poster.width,
+            height: poster.height,
+          }}
+          modelSize={MODEL_SIZE}
+        />
+      </div>
+    </div>
+
+    <section class="wrapper pt-16 lg:max-w-6xl" aria-labelledby="uses-list">
+      <h2
+        id="uses-list"
+        class="font-serif text-[1.6em] leading-snug font-semibold"
+      >
+        {t.uses.listTitle}
+      </h2>
+      {groups.map((group) => (
+        <section
+          class="pt-10 not-first-of-type:pt-20"
+          aria-labelledby={group.id}
+        >
+          <h3 id={group.id} class="pb-4 font-serif text-[1.25em] font-medium">
+            {group.title}
+          </h3>
+          <ul class="grid gap-x-8 gap-y-8 sm:grid-cols-2 sm:gap-y-12 lg:auto-rows-[minmax(14rem,auto)] lg:grid-cols-4 lg:gap-3">
+            {group.entries.map((entry) => (
+              <UsesItem
+                {entry}
+                hasName={entry.id !== "pc"}
+                size={TILE_SIZE[entry.id] ?? "small"}
+                specsLabel={t.uses.specs}
+                class={entry.id === "monitor" ? MONITOR_CLASS : undefined}
+              />
+            ))}
+          </ul>
+        </section>
+      ))}
+    </section>
+  </main>
+
+  <Footer {locale} />
+</Root>

@@ -14,6 +14,7 @@ import {
 	buildNoteMarkdown,
 	buildNotesMarkdown,
 	buildNowMarkdown,
+	buildUsesMarkdown,
 } from "@/lib/agent/pages";
 import { getGuestbookAtBuild } from "@/lib/guestbook/build";
 import { getNotes } from "@/lib/notes";
@@ -56,6 +57,7 @@ async function localePaths(locale: Locale): Promise<Array<MarkdownPath>> {
 		guestbook: () => buildGuestbookMarkdown(locale, guestbook),
 		feedback: () => buildFeedbackMarkdown(locale),
 		inspiration: () => buildInspirationMarkdown(locale),
+		uses: () => buildUsesMarkdown(locale),
 		privacy: legal("privacy"),
 		accessibility: legal("accessibility"),
 	};

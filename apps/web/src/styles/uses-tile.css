@@ -1,0 +1,123 @@
+/* Motion of the bento tiles on /uses. All movement needs data-motion="full". */
+
+/* The parts slot together, as when the PC closes in the 3D view.
+   --side is the place of the tile in the grid: -1 is left, 1 is right. */
+@keyframes uses-tile-slot {
+	from {
+		opacity: 0;
+		translate: calc(var(--side, 0) * 9rem) 6rem;
+		rotate: calc(var(--side, 0) * 4deg);
+		scale: 0.86;
+	}
+	35% {
+		opacity: 1;
+	}
+	to {
+		opacity: 1;
+		translate: none;
+		rotate: none;
+		scale: none;
+	}
+}
+
+@keyframes uses-picture-settle {
+	from {
+		translate: 0 var(--rise, 1rem);
+		scale: var(--start, 0.9);
+	}
+	to {
+		translate: none;
+		scale: none;
+	}
+}
+
+/* tile-motion.ts sets --entry: how far the tile is above the bottom edge of the window, in rem.
+   A paused animation shows that moment. Without the script, the grid is finished. */
+[data-motion="full"] {
+	& .uses-tile {
+		/* On phones only the picture moves, because the text is always readable there. */
+		--picture-from: 0;
+		--picture-to: 16;
+
+		@media (min-width: 64rem) {
+			/* The picture arrives after its tile, so it looks set down on it. */
+			--picture-from: 6;
+			--picture-to: 26;
+			--rise: 2.5rem;
+			--start: 0.72;
+
+			animation: uses-tile-slot 1s linear both paused;
+			animation-delay: calc(clamp(0, var(--entry, 99) / 21, 1) * -1s);
+		}
+	}
+
+	& .uses-tile-picture img {
+		animation: uses-picture-settle 1s ease-out both paused;
+		animation-delay: calc(
+			clamp(
+				0,
+				(var(--entry, 99) - var(--picture-from)) /
+				(var(--picture-to) - var(--picture-from)),
+				1
+			) *
+			-1s
+		);
+	}
+}
+
+/* --x and --y are the place of the mouse on the tile, from -1 to 1. */
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+	[data-motion="full"] .uses-tile {
+		transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+		&:hover {
+			z-index: 1;
+			transform: perspective(56rem) rotateX(calc(var(--y, 0) * -3.5deg))
+				rotateY(calc(var(--x, 0) * 3.5deg));
+		}
+
+		&:active {
+			transform: perspective(56rem) scale(0.985);
+		}
+	}
+
+	[data-motion="full"] .uses-tile-picture {
+		transition:
+			transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
+			opacity 200ms;
+	}
+
+	/* The item lifts off the tile and moves more than it, so it looks closer. */
+	[data-motion="full"] .uses-tile:hover .uses-tile-picture {
+		transform: translate(
+				calc(var(--x, 0) * 0.6rem),
+				calc(var(--y, 0) * 0.6rem - 0.4rem)
+			)
+			scale(1.06);
+	}
+}
+
+/* A small tile swaps its picture for the specs: the picture moves back, and the rows come in one by one. */
+@media (min-width: 64rem) {
+	[data-motion="full"] .uses-tile[data-size="small"] {
+		& .uses-tile-specs > * {
+			translate: 0 0.6rem;
+			opacity: 0;
+			transition:
+				translate 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
+				opacity 200ms;
+		}
+
+		&:is(:hover, :has([aria-expanded="true"])) {
+			& .uses-tile-picture {
+				transform: translateY(-0.5rem) scale(0.88);
+			}
+
+			& .uses-tile-specs > * {
+				translate: none;
+				opacity: 1;
+				transition-delay: calc(var(--row) * 35ms);
+			}
+		}
+	}
+}

@@ -216,7 +216,8 @@
 }
 
 @utility wrapper {
-	--wrapper-max: 36rem;
+	/* The six links of the navigation bar need 41rem in Indonesian. */
+	--wrapper-max: 42rem;
 	width: calc(100% * 11 / 12);
 	max-width: var(--wrapper-max);
 	margin-inline: auto;
@@ -229,10 +230,10 @@
 	   step adds a little width. */
 	@media (width >= 64rem) {
 		:root[data-layout="wide"] & {
-			--wrapper-max: 42rem;
+			--wrapper-max: 48rem;
 		}
 		:root[data-layout="wider"] & {
-			--wrapper-max: 48rem;
+			--wrapper-max: 54rem;
 		}
 	}
 	@media (width >= 96rem) {

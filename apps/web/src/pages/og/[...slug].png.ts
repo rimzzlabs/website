@@ -158,6 +158,14 @@ async function localePaths(
 			description: t.inspiration.intro,
 			watermark: "",
 		},
+		uses: {
+			kind: "page",
+			label: t.nav.uses,
+			meta: "",
+			title: t.uses.title,
+			description: t.uses.intro,
+			watermark: "",
+		},
 	};
 
 	for (const note of notes) {

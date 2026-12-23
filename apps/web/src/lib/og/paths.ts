@@ -9,6 +9,7 @@ export const OG_PAGES = [
 	"accessibility",
 	"feedback",
 	"inspiration",
+	"uses",
 ] as const;
 
 const NOTE_PATH = /^notes\/[^/]+$/;

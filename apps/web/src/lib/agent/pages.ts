@@ -13,6 +13,7 @@ import {
 	type NowLink,
 } from "@/data/now";
 import { MAYARIN_BOOKING, PROJECTS } from "@/data/projects";
+import { getUses, groupUses, type UsesEntry } from "@/data/uses";
 import { htmlToMarkdown, richText } from "@/lib/agent/convert";
 import { imageMarkdown } from "@/lib/agent/images";
 import { noteBodyMarkdown } from "@/lib/agent/note-body";
@@ -88,6 +89,7 @@ export function buildHomeMarkdown(locale: Locale, notes: ReadonlyArray<Note>) {
 		`- [${t.nav.about}](${siteUrl("/about", locale)})`,
 		`- [${t.nav.guestbook}](${siteUrl("/guestbook", locale)})`,
 		`- [${t.footer.inspiration}](${siteUrl("/inspiration", locale)})`,
+		`- [${t.nav.uses}](${siteUrl("/uses", locale)})`,
 		`- [${t.footer.resume}](${SITE}/attachments/rizki_citra_resume.pdf)`,
 		"- [GitHub](https://github.com/rimzzlabs)",
 		"- [LinkedIn](https://www.linkedin.com/in/rimzzlabs)",
@@ -295,6 +297,36 @@ export function buildInspirationMarkdown(locale: Locale) {
 			(person) =>
 				`- [${person.name}](${person.url}) (${inspirationDomain(person)})`,
 		),
+		"",
+	].join("\n");
+}
+
+function usesLine(entry: UsesEntry) {
+	const specs = entry.specs.map((spec) => `${spec.label}: ${spec.value}`);
+	return `- **${entry.name}** (${entry.kind}): ${specs.join("; ")}`;
+}
+
+export function buildUsesMarkdown(locale: Locale) {
+	const t = getDictionary(locale);
+	const groups = groupUses(getUses(locale));
+	return [
+		...header(
+			t.uses.title,
+			t.uses.seoDescription,
+			siteUrl("/uses", locale),
+			locale,
+		),
+		`## ${t.uses.listPc}`,
+		"",
+		...[...groups.pc, ...groups.pcParts].map(usesLine),
+		"",
+		`## ${t.uses.listDesk}`,
+		"",
+		...groups.desk.map(usesLine),
+		"",
+		`## ${t.uses.listPortable}`,
+		"",
+		...groups.portable.map(usesLine),
 		"",
 	].join("\n");
 }

@@ -15,6 +15,7 @@ export const id = {
 		notes: "Catatan",
 		guestbook: "Buku Tamu",
 		now: "Sekarang",
+		uses: "Perangkat",
 		settings: "Pengaturan",
 		language: "Bahasa",
 		animation: "Animasi",
@@ -312,6 +313,48 @@ export const id = {
 		intro:
 			"Banyak orang yang menginspirasi saya membuat situs ini. Ini sebagian di antaranya, dan masih banyak developer lain yang situsnya sudah tidak saya ingat.",
 		sectionLabel: "Situs yang menginspirasi saya",
+	},
+	uses: {
+		seoTitle: "Perangkat, Rizki Citra",
+		seoDescription:
+			"Meja kerja saya dalam model 3D yang bisa kamu buka: PC beserta semua isinya, MacBook Air M1, monitor 27 inci, dan dua ponsel.",
+		title: "Perangkat",
+		intro:
+			"Ini meja kerja saya, dibuat ulang dalam 3D. Ambil salah satu barang lalu putar, atau buka PC-nya dan bongkar isinya.",
+		viewer: {
+			label: "Model 3D meja kerja saya",
+			hints: {
+				desk: "Arahkan kursor untuk melihat namanya. Klik untuk mengambilnya.",
+				deskTouch: "Ketuk salah satu barang untuk mengambilnya.",
+				pc: "Klik komponen, kaca, atau panel belakang. Geser untuk memutar, scroll atau cubit untuk zoom.",
+				pcTouch:
+					"Ketuk komponen, kaca, atau panel belakang. Usap untuk memutar.",
+				apart:
+					"Klik komponen untuk mengambilnya. Geser untuk memutar, scroll atau cubit untuk zoom.",
+				apartTouch: "Ketuk komponen untuk mengambilnya. Usap untuk memutar.",
+				held: "Geser untuk memutar, scroll atau cubit untuk zoom. Klik kanan atau Esc untuk kembali.",
+				heldTouch: "Usap untuk memutar, cubit untuk zoom.",
+			},
+			loading: "Memuat meja 3D",
+			load: "Muat meja 3D ({size} MB)",
+			dataSaver:
+				"Browser kamu sedang menghemat data, jadi meja 3D belum dimuat.",
+			error: "Meja 3D gagal dimuat. Daftar lengkapnya ada di bawah.",
+			backToDesk: "Kembali ke meja",
+			backToPc: "Kembali ke PC",
+			openDoor: "Buka pintu kaca",
+			closeDoor: "Tutup pintu kaca",
+			openBack: "Buka panel belakang",
+			closeBack: "Tutup panel belakang",
+			takeApart: "Bongkar",
+			putBack: "Rakit kembali",
+			pullApart: "Tarik terpisah",
+		},
+		listTitle: "Daftar lengkap",
+		specs: "Spesifikasi",
+		listPc: "PC rakitan",
+		listDesk: "Perlengkapan meja",
+		listPortable: "Laptop dan ponsel",
 	},
 	now: {
 		seoTitle: "Sekarang, Rizki Citra",
