@@ -1,4 +1,5 @@
 import {
+	DesktopIcon,
 	HouseIcon,
 	type Icon,
 	NotebookIcon,
@@ -24,6 +25,7 @@ const LINK_ICONS: Record<NavigationLinkId, Icon> = {
 	about: UserIcon,
 	notes: NotebookIcon,
 	now: PulseIcon,
+	uses: DesktopIcon,
 	guestbook: SignatureIcon,
 };
 
@@ -45,7 +47,7 @@ export function NavigationBarMobile(props: NavigationBarMobileProps) {
 			<div className="flex h-12 items-center px-1.5">
 				<nav
 					aria-label={props.copy.main}
-					className="inline-flex items-center gap-1 text-muted-foreground pr-4"
+					className="flex min-w-0 items-center gap-1 pr-2 text-muted-foreground max-[374px]:gap-0"
 				>
 					{props.links.map((link) => {
 						const LinkIcon = LINK_ICONS[link.id];
@@ -57,7 +59,8 @@ export function NavigationBarMobile(props: NavigationBarMobileProps) {
 								aria-current={current ? "page" : undefined}
 								className={cn(
 									buttonVariants({ variant: "ghost", size: "icon" }),
-									"aria-[current=page]:text-foreground",
+									// Six links do not fit at full width on the smallest phones.
+									"min-w-0 shrink aria-[current=page]:text-foreground",
 								)}
 							>
 								<LinkIcon aria-hidden="true" className="size-5" />
@@ -69,10 +72,10 @@ export function NavigationBarMobile(props: NavigationBarMobileProps) {
 
 				<Separator
 					orientation="vertical"
-					className="ml-auto bg-foreground/10"
+					className="ml-auto shrink-0 bg-foreground/10"
 				/>
 
-				<div className="pl-4 inline-flex items-center gap-1">
+				<div className="inline-flex shrink-0 items-center gap-1 pl-2">
 					<NavigationBarTheme copy={props.copy} />
 					<NavigationBarSettings
 						copy={props.copy}

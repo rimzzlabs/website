@@ -89,7 +89,7 @@ export function buildHomeMarkdown(locale: Locale, notes: ReadonlyArray<Note>) {
 		`- [${t.nav.about}](${siteUrl("/about", locale)})`,
 		`- [${t.nav.guestbook}](${siteUrl("/guestbook", locale)})`,
 		`- [${t.footer.inspiration}](${siteUrl("/inspiration", locale)})`,
-		`- [${t.footer.uses}](${siteUrl("/uses", locale)})`,
+		`- [${t.nav.uses}](${siteUrl("/uses", locale)})`,
 		`- [${t.footer.resume}](${SITE}/attachments/rizki_citra_resume.pdf)`,
 		"- [GitHub](https://github.com/rimzzlabs)",
 		"- [LinkedIn](https://www.linkedin.com/in/rimzzlabs)",

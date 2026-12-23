@@ -5,7 +5,13 @@ import {
 	localizePath,
 } from "@rimzzlabs/i18n";
 
-export type NavigationLinkId = "home" | "about" | "notes" | "guestbook" | "now";
+export type NavigationLinkId =
+	| "home"
+	| "about"
+	| "notes"
+	| "guestbook"
+	| "now"
+	| "uses";
 
 export interface NavigationLink {
 	id: NavigationLinkId;
@@ -20,6 +26,7 @@ export function getNavigationLinks(locale: Locale): Array<NavigationLink> {
 		{ id: "about", label: t.about, href: localizePath("/about", locale) },
 		{ id: "now", label: t.now, href: localizePath("/now", locale) },
 		{ id: "notes", label: t.notes, href: localizePath("/notes", locale) },
+		{ id: "uses", label: t.uses, href: localizePath("/uses", locale) },
 		{
 			id: "guestbook",
 			label: t.guestbook,

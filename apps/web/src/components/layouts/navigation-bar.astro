@@ -16,6 +16,8 @@ const props = Astro.props;
 const copy = getDictionary(props.locale).nav;
 const links = getNavigationLinks(props.locale);
 const pathname = Astro.url.pathname;
+// The Indonesian labels are longer, and the bar has a fixed width.
+const isTight = props.locale === "id";
 ---
 
 <div class="relative hidden h-12 md:block">
@@ -30,7 +32,10 @@ const pathname = Astro.url.pathname;
     >
       <nav
         aria-label={copy.main}
-        class="-ml-2.5 inline-flex items-center gap-1 text-muted-foreground transition-[margin] duration-300 ease-out group-data-[state=pill]/header:ml-0"
+        class={cn(
+          "inline-flex items-center gap-1 text-muted-foreground transition-[margin] duration-300 ease-out group-data-[state=pill]/header:ml-0",
+          isTight ? "-ml-1.5" : "-ml-2.5",
+        )}
       >
         {links.map((link) => (
           <a
@@ -41,6 +46,7 @@ const pathname = Astro.url.pathname;
             class={cn(
               buttonVariants({ variant: "ghost" }),
               "aria-[current=page]:text-foreground",
+              isTight && "px-1.5",
             )}
           >
             {link.label}

@@ -160,7 +160,7 @@ async function localePaths(
 		},
 		uses: {
 			kind: "page",
-			label: t.footer.uses,
+			label: t.nav.uses,
 			meta: "",
 			title: t.uses.title,
 			description: t.uses.intro,
