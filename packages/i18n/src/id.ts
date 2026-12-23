@@ -325,7 +325,8 @@ export const id = {
 			label: "Model 3D meja kerja saya",
 			hints: {
 				desk: "Arahkan kursor untuk melihat namanya. Klik untuk mengambilnya.",
-				deskTouch: "Ketuk salah satu barang untuk mengambilnya.",
+				deskTouch:
+					"Ketuk salah satu barang untuk mengambilnya. Daftar lengkap ada di bawah.",
 				pc: "Klik komponen, kaca, atau panel belakang. Geser untuk memutar, scroll atau cubit untuk zoom.",
 				pcTouch:
 					"Ketuk komponen, kaca, atau panel belakang. Usap untuk memutar.",
@@ -349,6 +350,7 @@ export const id = {
 			takeApart: "Bongkar",
 			putBack: "Rakit kembali",
 			pullApart: "Tarik terpisah",
+			specs: "Spesifikasi",
 		},
 		listTitle: "Daftar lengkap",
 		specs: "Spesifikasi",

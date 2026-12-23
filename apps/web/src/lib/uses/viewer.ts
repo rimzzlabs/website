@@ -115,7 +115,7 @@ type Hit =
 const DESK_EYE = new Vector3(-1.05, 0.86, 2.45);
 const DESK_TARGET = new Vector3(0, -0.1, 0);
 /** Below this container aspect ratio the camera moves back. */
-const DESK_MIN_ASPECT = 1.38;
+const DESK_MIN_ASPECT = 1.15;
 /** Free space around the desk. */
 const DESK_ROOM = 1.19;
 /** From this window width, the specs are beside the object. In CSS pixels. */
@@ -626,6 +626,10 @@ export async function createViewer(
 		},
 		onFling: grip.fling,
 		onZoom: zoomAt,
+		// OrbitControls keeps the first finger, so it would turn the desk during a pinch.
+		onPinch: (active) => {
+			controls.enableRotate = !active;
+		},
 		onTap,
 		onHover,
 		onBack: goBack,

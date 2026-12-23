@@ -4,6 +4,8 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* A phone on its side. */
+@custom-variant short (@media (max-width: 63.99rem) and (max-height: 30rem));
 @custom-variant motion-ok (
 	&:where([data-motion="full"], [data-motion="full"] *)
 );

@@ -31,7 +31,7 @@ export function UsesControls(props: Props) {
 	const isWholePc = view.name === "pc" && view.part === null;
 
 	return (
-		<div className="flex mx-auto min-h-20 w-11/12 flex-col items-center gap-3 pt-3 lg:pointer-events-none lg:absolute lg:inset-x-0 lg:bottom-0 lg:z-1 lg:min-h-0 lg:pt-0 lg:pb-9 lg:*:pointer-events-auto">
+		<div className="pointer-events-none absolute inset-x-0 bottom-0 z-1 mx-auto flex w-11/12 flex-col items-center gap-3 pb-[calc(4.75rem+env(safe-area-inset-bottom))] *:pointer-events-auto md:pb-9">
 			{view.name !== "desk" && (
 				<div className="grid w-full max-w-sm grid-cols-2 gap-2 sm:flex sm:w-auto sm:max-w-none sm:justify-center">
 					<Button
@@ -62,7 +62,7 @@ function Hint(props: Props) {
 	const { hints } = props.copy;
 	const key = hintKey(props.viewer);
 	return (
-		<p className="text-center text-xs text-pretty text-muted-foreground transition-opacity lg:pointer-events-none! lg:group-data-zoomed/viewer:opacity-0">
+		<p className="text-center text-xs text-pretty text-muted-foreground transition-opacity pointer-events-none! not-only:short:hidden group-data-zoomed/viewer:opacity-0">
 			<span className="[@media(hover:none)]:hidden">{hints[key]}</span>
 			<span className="hidden [@media(hover:none)]:inline">
 				{hints[`${key}Touch`]}

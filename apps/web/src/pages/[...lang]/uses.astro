@@ -72,9 +72,9 @@ const MONITOR_CLASS = "lg:col-start-3 lg:row-start-1";
   <NavigationBar {locale} />
 
   <main id="main" class="overflow-x-clip">
-    {/* From lg, the 3D view fills the screen behind the navigation bar and the title. */}
-    <div class="lg:-mt-12 lg:grid">
-      <header class="wrapper pt-10 transition-opacity duration-300 lg:pointer-events-none lg:z-1 lg:self-start lg:pt-14 lg:[grid-area:1/1] lg:in-[main:has([data-busy])]:opacity-0">
+    {/* The 3D view fills the screen. From lg, the title is on top of it. On smaller screens, it is below. */}
+    <div class="flex flex-col md:-mt-12 lg:grid">
+      <header class="wrapper pt-4 max-lg:order-1 transition-opacity duration-300 lg:pointer-events-none lg:z-1 lg:self-start lg:pt-14 lg:[grid-area:1/1] lg:in-[main:has([data-busy])]:opacity-0">
         <h1 class="pt-6 pb-4 lg:pt-3 lg:pb-3 text-[2em] font-semibold text-balance leading-tight tracking-tight font-serif">
           {t.uses.title}
         </h1>
@@ -84,7 +84,7 @@ const MONITOR_CLASS = "lg:col-start-3 lg:row-start-1";
         </p>
       </header>
 
-      <div class="pt-4 lg:pt-0 lg:[grid-area:1/1]">
+      <div class="lg:[grid-area:1/1]">
         <UsesDesk
           client:visible
           copy={t.uses.viewer}
