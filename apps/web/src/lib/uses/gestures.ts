@@ -9,6 +9,8 @@ export interface GestureHandlers {
 	/** Speed at release, in pixels per second. */
 	onFling: (vx: number, vy: number) => void;
 	onZoom: (step: ZoomStep) => void;
+	/** True from the second finger until all fingers are up. */
+	onPinch: (active: boolean) => void;
 	onTap: (event: PointerEvent) => void;
 	/** Null when the mouse leaves the canvas or starts to drag. */
 	onHover: (event: PointerEvent | null) => void;
@@ -53,13 +55,16 @@ export function attachGestures(
 			handlers.onFling(0, 0);
 		}
 		pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+		if (pointers.size > 1) {
+			pinched = true;
+			handlers.onPinch(true);
+		}
 		if (handlers.isHolding()) canvas.setPointerCapture(event.pointerId);
 	}
 
 	function pinch(event: PointerEvent, from: Track) {
 		const other = [...pointers].find(([id]) => id !== event.pointerId)?.[1];
 		if (!other) return;
-		pinched = true;
 		const before = Math.hypot(from.x - other.x, from.y - other.y);
 		const after = Math.hypot(event.clientX - other.x, event.clientY - other.y);
 		if (after === 0) return;
@@ -83,7 +88,8 @@ export function attachGestures(
 		const dy = event.clientY - from.y;
 		travel += Math.hypot(dx, dy);
 		if (pointers.size > 1) pinch(event, from);
-		else if (handlers.isHolding() && travel > TAP_PIXELS)
+		// The finger that stays down after a pinch must not spin the object.
+		else if (handlers.isHolding() && !pinched && travel > TAP_PIXELS)
 			handlers.onSpin(dx, dy);
 		pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
 		trail = [
@@ -94,6 +100,7 @@ export function attachGestures(
 
 	function onPointerUp(event: PointerEvent) {
 		if (!pointers.delete(event.pointerId) || pointers.size > 0) return;
+		handlers.onPinch(false);
 		if (travel <= TAP_PIXELS && !pinched) {
 			handlers.onTap(event);
 			return;
@@ -117,6 +124,12 @@ export function attachGestures(
 
 	function onPointerCancel(event: PointerEvent) {
 		pointers.delete(event.pointerId);
+		if (pointers.size === 0) handlers.onPinch(false);
+	}
+
+	/** Two fingers zoom, so the page must not scroll under them. */
+	function onTouch(event: TouchEvent) {
+		if (event.touches.length > 1 && event.cancelable) event.preventDefault();
 	}
 
 	/** A long press on a touch screen also fires this event, so ignore touch. */
@@ -130,6 +143,8 @@ export function attachGestures(
 	canvas.addEventListener("pointermove", onPointerMove);
 	canvas.addEventListener("pointerup", onPointerUp);
 	canvas.addEventListener("pointercancel", onPointerCancel);
+	canvas.addEventListener("touchstart", onTouch, { passive: false });
+	canvas.addEventListener("touchmove", onTouch, { passive: false });
 	canvas.addEventListener("pointerleave", () => handlers.onHover(null));
 	canvas.addEventListener("contextmenu", onContextMenu);
 	return { isTouching: () => pointers.size > 0 };

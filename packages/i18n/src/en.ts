@@ -318,7 +318,7 @@ export const en = {
 			label: "3D model of my desk",
 			hints: {
 				desk: "Point at something to see what it is. Click to pick it up.",
-				deskTouch: "Tap something to pick it up.",
+				deskTouch: "Tap something to pick it up. The full list is below.",
 				pc: "Click a part, the glass, or the back panel. Drag to spin, scroll or pinch to zoom.",
 				pcTouch: "Tap a part, the glass, or the back panel. Swipe to spin.",
 				apart:
@@ -340,6 +340,7 @@ export const en = {
 			takeApart: "Take it apart",
 			putBack: "Put it back",
 			pullApart: "Pull apart",
+			specs: "Specs",
 		},
 		listTitle: "The full list",
 		specs: "Specs",

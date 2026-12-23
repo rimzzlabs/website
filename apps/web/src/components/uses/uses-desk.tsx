@@ -123,8 +123,8 @@ export function UsesDesk(props: Props) {
 		<section
 			ref={rootRef}
 			aria-label={copy.label}
-			// From lg, the view fills the screen, and the title and the buttons float on it.
-			className="group/viewer relative [--stage:max(16rem,100svh-22rem)] lg:[--stage:calc(max(32rem,100svh)-8.5rem)]"
+			// The view fills the screen, and the buttons and the specs float on it.
+			className="group/viewer relative [--stage:max(20rem,100svh)] lg:[--stage:calc(max(32rem,100svh)-8.5rem)]"
 		>
 			<div
 				ref={stageRef}
@@ -137,14 +137,18 @@ export function UsesDesk(props: Props) {
 			>
 				<div
 					ref={frameRef}
-					className="pointer-events-none absolute inset-0 lg:top-18 lg:bottom-16"
+					className="pointer-events-none absolute inset-x-0 top-18 bottom-50 [container-type:size] sm:bottom-40 md:top-28 md:bottom-28 lg:top-18 lg:bottom-16 short:top-12 short:bottom-20"
 				>
 					<img
 						src={poster.src}
 						width={poster.width}
 						height={poster.height}
 						alt=""
-						className={cn("size-full object-contain", isReady && "hidden")}
+						className={cn(
+							// 1069 / (1069 * DESK_MIN_ASPECT / DESK_ROOM). The camera cuts the same empty sides.
+							"absolute top-1/2 left-1/2 h-[min(100cqh,103.5cqw)] w-auto max-w-none -translate-1/2",
+							isReady && "hidden",
+						)}
 					/>
 				</div>
 				{!isReady && (
@@ -179,8 +183,10 @@ export function UsesDesk(props: Props) {
 			{/* The labels name the loose parts, so the specs of the PC step aside. */}
 			{entry && !(pc.apart && id === "pc") && (
 				<SpecsTooltip
+					key={entry.id}
 					entry={entry}
 					headingRef={headingRef}
+					specsLabel={copy.specs}
 					side={pc.backOpen ? "left" : "right"}
 				/>
 			)}
@@ -199,7 +205,7 @@ function LoadStatus(props: LoadStatusProps) {
 	const { copy, load } = props;
 	if (load.status === "waiting") {
 		return (
-			<div className="absolute inset-x-4 bottom-4 lg:bottom-9 flex flex-col items-center gap-2 text-center text-sm text-muted-foreground">
+			<div className="absolute inset-x-4 bottom-20 md:bottom-9 flex flex-col items-center gap-2 text-center text-sm text-muted-foreground">
 				<p>{copy.dataSaver}</p>
 				<Button onClick={props.onStart}>
 					{fill(copy.load, { size: props.modelSize })}
@@ -214,7 +220,7 @@ function LoadStatus(props: LoadStatusProps) {
 	return (
 		<p
 			role="status"
-			className="absolute inset-x-4 bottom-4 lg:bottom-9 text-center text-sm text-muted-foreground"
+			className="absolute inset-x-4 bottom-20 md:bottom-9 text-center text-sm text-muted-foreground"
 		>
 			{load.status === "error" ? copy.error : copy.loading}
 			<span aria-hidden="true" className="tabular-nums">

@@ -1,6 +1,7 @@
+import { CaretDownIcon } from "@phosphor-icons/react";
 import type { Dictionary } from "@rimzzlabs/i18n/en";
 import { cn } from "cn";
-import type { RefObject } from "react";
+import { type RefObject, useId, useState } from "react";
 import type { UsesEntry } from "@/data/uses";
 import type { PcState } from "@/lib/uses/viewer";
 
@@ -74,18 +75,21 @@ export function ObjectLabels(props: ObjectLabelsProps) {
 interface SpecsTooltipProps {
 	entry: UsesEntry;
 	headingRef: RefObject<HTMLHeadingElement | null>;
+	specsLabel: string;
 	/** The back panel opens to the right, so the specs move to the left. */
 	side: "left" | "right";
 }
 
-/** The specs of the object in the hand. Beside it on a wide screen, below it on a phone. */
+/** The object in the hand. On a wide screen its specs are beside it. On a small one, a tap on its name shows them. */
 export function SpecsTooltip(props: SpecsTooltipProps) {
 	const { entry, side } = props;
+	const [isOpen, setIsOpen] = useState(false);
+	const specsId = useId();
 	return (
 		<div
 			className={cn(
 				SURFACE,
-				"mx-auto mt-4 w-11/12 max-w-sm p-4 text-sm lg:absolute lg:top-[calc(4.5rem+var(--stage)/2)] lg:z-1 lg:mt-0 lg:w-60 lg:-translate-y-1/2",
+				"absolute inset-x-4 top-4 z-1 mx-auto max-w-sm px-4 py-2.5 text-sm md:top-16 short:right-auto short:w-64 lg:inset-x-auto lg:top-[calc(4.5rem+var(--stage)/2)] lg:mx-0 lg:w-60 lg:-translate-y-1/2 lg:p-4",
 				"lg:before:absolute lg:before:top-1/2 lg:before:size-3 lg:before:-translate-y-1/2 lg:before:rotate-45 lg:before:rounded-[2px] lg:before:bg-popover",
 				side === "right"
 					? "lg:left-[min(50%+var(--stage)*0.54,100%-16rem)] lg:before:-left-1.5"
@@ -95,14 +99,36 @@ export function SpecsTooltip(props: SpecsTooltipProps) {
 			<h2
 				ref={props.headingRef}
 				tabIndex={-1}
-				className="font-serif text-lg leading-snug font-semibold text-balance outline-none"
+				className="font-serif leading-snug font-semibold outline-none max-lg:truncate max-lg:pr-16 lg:text-lg lg:text-balance"
 			>
 				{entry.name}
 			</h2>
 			<p className="text-xs text-muted-foreground">{entry.kind}</p>
-			<dl className="grid gap-2 pt-3">
+			<button
+				type="button"
+				aria-expanded={isOpen}
+				aria-controls={specsId}
+				onClick={() => setIsOpen(!isOpen)}
+				className="absolute inset-x-0 top-0 flex h-15 items-center justify-end gap-1.5 rounded-md px-4 text-xs text-muted-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/60 lg:hidden"
+			>
+				{props.specsLabel}
+				<CaretDownIcon
+					aria-hidden="true"
+					className={cn("transition-transform", isOpen && "rotate-180")}
+				/>
+			</button>
+			<dl
+				id={specsId}
+				className={cn(
+					"grid gap-1.5 pt-3 max-lg:max-h-[45svh] max-lg:overflow-y-auto lg:gap-2",
+					!isOpen && "max-lg:hidden",
+				)}
+			>
 				{entry.specs.map((spec) => (
-					<div key={spec.label}>
+					<div
+						key={spec.label}
+						className="max-lg:grid max-lg:grid-cols-[6.5rem_1fr] max-lg:items-baseline"
+					>
 						<dt className="text-xs text-muted-foreground">{spec.label}</dt>
 						<dd>{spec.value}</dd>
 					</div>
