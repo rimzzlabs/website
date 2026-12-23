@@ -1,41 +1,71 @@
 ---
 import { Image } from "astro:assets";
+import { PlusIcon } from "@phosphor-icons/react";
 import { cn } from "cn";
 import type { UsesEntry } from "@/data/uses";
 import { getUsesPicture } from "@/data/uses/pictures";
 
+/**
+ * The size of the tile in the bento grid, from lg up. A small tile has room
+ * for the picture or the specs, so it shows the specs on hover or on a click.
+ */
+export type UsesTileSize = "large" | "tall" | "wide" | "small";
+
 interface Props {
   entry: UsesEntry;
-  /**
-   * feature: a wide picture with the text beside it.
-   * tile: a picture above the text.
-   * On phones, a tile has a small picture beside the name, and the specs below.
-   */
-  layout: "feature" | "tile";
+  size: UsesTileSize;
+  /** Label of the button on a small tile. */
+  specsLabel: string;
   /** False if the heading of the group already names the item. */
   hasName?: boolean;
+  class?: string;
 }
 
-const { entry, layout, hasName = true } = Astro.props;
-const sizes = {
-  feature: "(min-width: 40rem) 26rem, 100vw",
-  tile: "(min-width: 40rem) 22rem, 7rem",
-}[layout];
+const { entry, size, specsLabel, hasName = true } = Astro.props;
+const isSmall = size === "small";
+const specsId = `uses-specs-${entry.id}`;
+
+const TILE = {
+  large: "sm:col-span-2 lg:row-span-2",
+  tall: "lg:row-span-2 lg:justify-between",
+  wide: "lg:col-span-2 lg:flex-row lg:items-center",
+  small: "lg:grid lg:grid-cols-1",
+};
+const PICTURE = {
+  large: "w-full",
+  tall: "w-28 sm:w-full",
+  wide: "w-28 sm:w-full lg:w-1/2",
+  small:
+    "w-28 sm:w-full lg:self-start lg:transition-opacity lg:duration-200 lg:[grid-area:1/1] lg:group-hover/tile:opacity-0 lg:group-has-aria-expanded/tile:opacity-0",
+};
+const SPECS = {
+  large: "lg:grid-cols-[auto_1fr_auto_1fr] lg:gap-x-4",
+  tall: "",
+  wide: "",
+  small:
+    "lg:pt-0 lg:invisible lg:opacity-0 lg:transition-[opacity,visibility] lg:duration-200 lg:group-hover/tile:visible lg:group-hover/tile:opacity-100 lg:group-has-aria-expanded/tile:visible lg:group-has-aria-expanded/tile:opacity-100",
+};
+const IMAGE_SIZES = {
+  large: "(min-width: 64rem) 36rem, 100vw",
+  tall: "(min-width: 64rem) 18rem, (min-width: 40rem) 45vw, 7rem",
+  wide: "(min-width: 64rem) 20rem, (min-width: 40rem) 45vw, 7rem",
+  small: "(min-width: 64rem) 18rem, (min-width: 40rem) 45vw, 7rem",
+};
 ---
 
 <li
   class={cn(
-    layout === "feature" &&
-      "flex flex-col gap-4 sm:col-span-full sm:flex-row sm:items-center sm:gap-8",
-    layout === "tile" &&
-      "grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-2 sm:flex sm:flex-col sm:items-stretch sm:gap-3",
+    "group/tile relative grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-2 sm:flex sm:flex-col sm:items-stretch sm:gap-3",
+    "lg:gap-3 lg:rounded-2xl lg:bg-muted lg:p-4 lg:dark:bg-popover",
+    size === "large" && "flex flex-col items-stretch",
+    TILE[size],
+    Astro.props.class,
   )}
 >
   <div
     class={cn(
-      "shrink-0 self-start overflow-hidden rounded-xl bg-muted dark:bg-popover",
-      layout === "feature" && "w-full sm:w-3/5",
-      layout === "tile" && "w-28 sm:w-full",
+      "shrink-0 overflow-hidden rounded-xl bg-muted lg:rounded-none lg:bg-transparent dark:bg-popover lg:dark:bg-transparent",
+      PICTURE[size],
     )}
   >
     <Image
@@ -43,28 +73,41 @@ const sizes = {
       alt=""
       widths={[280, 560, 800, 1000, 1200]}
       quality={90}
-      {sizes}
-      class="aspect-4/3 w-full object-contain"
+      sizes={IMAGE_SIZES[size]}
+      class={cn(
+        "aspect-4/3 w-full object-contain",
+        size === "tall" && "lg:aspect-3/4",
+      )}
     />
   </div>
 
-  <div class={cn("min-w-0 flex-1", layout === "tile" && "contents sm:block")}>
+  <div
+    class={cn(
+      "contents min-w-0 sm:block lg:flex lg:flex-col",
+      size === "wide" && "lg:flex-1",
+      isSmall && "lg:[grid-area:1/1]",
+    )}
+  >
     {hasName && (
-      <div>
+      <div class={cn(isSmall && "lg:order-last lg:mt-auto lg:pt-3 lg:pr-6")}>
         <p class="text-xs text-muted-foreground">{entry.kind}</p>
         <h4
           class={cn(
-            "font-serif font-medium text-pretty",
-            layout === "feature"
-              ? "text-[1.3em] leading-snug"
-              : "text-[1.05em]",
+            "font-serif text-[1.05em] font-medium text-pretty",
+            size === "large" && "text-[1.3em] leading-snug",
           )}
         >
           {entry.name}
         </h4>
       </div>
     )}
-    <dl class="col-span-full grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 pt-1.5 text-sm text-pretty">
+    <dl
+      id={specsId}
+      class={cn(
+        "col-span-full grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 pt-1.5 text-sm text-pretty",
+        SPECS[size],
+      )}
+    >
       {entry.specs.map((spec) => (
         <>
           <dt class="text-muted-foreground">{spec.label}</dt>
@@ -73,4 +116,29 @@ const sizes = {
       ))}
     </dl>
   </div>
+
+  {isSmall && (
+    <button
+      type="button"
+      data-uses-specs
+      aria-expanded="false"
+      aria-controls={specsId}
+      aria-label={`${specsLabel}: ${entry.name}`}
+      class="absolute inset-0 hidden cursor-pointer rounded-2xl outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring lg:block"
+    >
+      <PlusIcon
+        className="absolute right-4 bottom-4 size-4 text-muted-foreground transition-transform duration-200 in-aria-expanded:rotate-45"
+        aria-hidden="true"
+      />
+    </button>
+  )}
 </li>
+
+<script>
+  for (const button of document.querySelectorAll("[data-uses-specs]")) {
+    button.addEventListener("click", () => {
+      const isOpen = button.getAttribute("aria-expanded") === "true";
+      button.setAttribute("aria-expanded", String(!isOpen));
+    });
+  }
+</script>

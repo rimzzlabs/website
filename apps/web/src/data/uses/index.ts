@@ -21,12 +21,12 @@ const PORTABLE_IDS: ReadonlyArray<UsesEntry["id"]> = [
 	"redmi",
 ];
 
-/** The most important parts first. The viewer uses another order: the one to take them out. */
+/** The order fills the rows of the bento grid. The viewer uses another order: the one to take them out. */
 const PART_ORDER: ReadonlyArray<UsesEntry["id"]> = [
 	"pc_cpu",
+	"pc_ram",
 	"pc_gpu",
 	"pc_motherboard",
-	"pc_ram",
 	"pc_ssd",
 	"pc_cooler",
 	"pc_psu",

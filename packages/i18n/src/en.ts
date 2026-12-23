@@ -342,6 +342,7 @@ export const en = {
 			pullApart: "Pull apart",
 		},
 		listTitle: "The full list",
+		specs: "Specs",
 		listPc: "Custom PC",
 		listDesk: "Desk setup",
 		listPortable: "Laptop and phones",

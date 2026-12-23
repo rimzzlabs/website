@@ -351,6 +351,7 @@ export const id = {
 			pullApart: "Tarik terpisah",
 		},
 		listTitle: "Daftar lengkap",
+		specs: "Spesifikasi",
 		listPc: "PC rakitan",
 		listDesk: "Perlengkapan meja",
 		listPortable: "Laptop dan ponsel",

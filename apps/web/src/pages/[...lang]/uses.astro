@@ -7,11 +7,12 @@ import NavigationBar from "@/components/layouts/navigation-bar.astro";
 import Root from "@/components/layouts/root.astro";
 import Seo from "@/components/layouts/seo.astro";
 import { UsesDesk } from "@/components/uses/uses-desk";
-import UsesItem from "@/components/uses/uses-item.astro";
+import UsesItem, { type UsesTileSize } from "@/components/uses/uses-item.astro";
 import { getUses, groupUses } from "@/data/uses";
+import type { UsesId } from "@/data/uses/ids";
 
 /** Size of uses-desk.glb in MB. Update it together with the model. */
-const MODEL_SIZE = "5.8";
+const MODEL_SIZE = "5.9";
 
 export function getStaticPaths() {
   return localeStaticPaths();
@@ -44,8 +45,21 @@ const groups = [
     entries: items.portable,
   },
 ];
-/** These get the full width. */
-const FEATURED = ["pc", "macbook"];
+/** The tiles of the bento grid. Each group fills its rows of four columns. All other items are small. */
+const TILE_SIZE: Partial<Record<UsesId, UsesTileSize>> = {
+  pc: "large",
+  pc_gpu: "wide",
+  pc_motherboard: "wide",
+  monitor: "large",
+  keyboard: "wide",
+  soundbar: "wide",
+  ups: "wide",
+  macbook: "large",
+  iphone: "tall",
+  redmi: "tall",
+};
+/** On the right, so the large tiles of the groups do not make one column. */
+const MONITOR_CLASS = "sm:max-lg:col-span-1 lg:col-start-3 lg:row-start-1";
 ---
 
 <Root {locale}>
@@ -86,7 +100,7 @@ const FEATURED = ["pc", "macbook"];
       </div>
     </div>
 
-    <section class="wrapper pt-16" aria-labelledby="uses-list">
+    <section class="wrapper pt-16 lg:max-w-6xl" aria-labelledby="uses-list">
       <h2
         id="uses-list"
         class="font-serif text-[1.6em] leading-snug font-semibold"
@@ -101,12 +115,14 @@ const FEATURED = ["pc", "macbook"];
           <h3 id={group.id} class="pb-4 font-serif text-[1.25em] font-medium">
             {group.title}
           </h3>
-          <ul class="grid gap-x-8 gap-y-8 sm:grid-cols-2 sm:gap-y-12">
+          <ul class="grid gap-x-8 gap-y-8 sm:grid-cols-2 sm:gap-y-12 lg:auto-rows-[minmax(14rem,auto)] lg:grid-cols-4 lg:gap-3">
             {group.entries.map((entry) => (
               <UsesItem
                 {entry}
                 hasName={entry.id !== "pc"}
-                layout={FEATURED.includes(entry.id) ? "feature" : "tile"}
+                size={TILE_SIZE[entry.id] ?? "small"}
+                specsLabel={t.uses.specs}
+                class={entry.id === "monitor" ? MONITOR_CLASS : undefined}
               />
             ))}
           </ul>
