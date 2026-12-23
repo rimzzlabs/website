@@ -42,17 +42,18 @@ const groups = [
   <NavigationBar {locale} />
 
   <main id="main">
-    <header class="wrapper pt-10">
+    <header class="wrapper relative z-1 pt-10 lg:pt-4">
       <h1 class="pt-6 pb-4 text-[2em] font-semibold text-balance leading-tight tracking-tight font-serif">
         {t.uses.title}
       </h1>
 
-      <p class="max-w-[65ch] text-pretty text-muted-foreground">
+      <p class="max-w-[65ch] text-pretty lg:max-w-none text-muted-foreground">
         {t.uses.intro}
       </p>
     </header>
 
-    <div class="pt-4">
+    {/* The top of the 3D view is empty, so it can start behind the title. */}
+    <div class="pt-4 lg:-mt-16 lg:pt-0">
       <UsesDesk
         client:visible
         copy={t.uses.viewer}

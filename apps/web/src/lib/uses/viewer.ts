@@ -37,6 +37,7 @@ import {
 	BACK_ANGLE,
 	OPEN_DOOR_ANGLE,
 	STANDS,
+	WIDTHS,
 } from "./poses";
 import { createStage } from "./stage";
 import { createTeardown } from "./teardown";
@@ -110,6 +111,9 @@ const DESK_TARGET = new Vector3(0, -0.12, 0);
 const DESK_MIN_ASPECT = 1.38;
 /** Free space around the desk. */
 const DESK_ROOM = 1.146;
+/** From this window width, the specs are beside the object. In CSS pixels. */
+const SPECS_BESIDE_FROM = 1024;
+const SPECS_WIDTH = 256;
 const TEARDOWN_SECONDS = 2.4;
 const DOOR_SECONDS = 0.9;
 const BACK_SECONDS = 1.3;
@@ -165,7 +169,12 @@ export async function createViewer(
 	const pcCords = root.getObjectByName("cords_pc");
 	const teardown = createTeardown(pc);
 	const camera = new PerspectiveCamera(32, 1, 0.01, 20);
-	const grip = createGrip(camera);
+	function getFreeAspect() {
+		const { clientWidth, clientHeight } = container;
+		if (window.innerWidth < SPECS_BESIDE_FROM) return camera.aspect;
+		return (clientWidth - 2 * SPECS_WIDTH) / clientHeight;
+	}
+	const grip = createGrip(camera, getFreeAspect);
 	const restore = createRestPose(
 		DESK_IDS.flatMap((id) => root.getObjectByName(id) ?? []),
 	);
@@ -265,6 +274,7 @@ export async function createViewer(
 			stand: STANDS[id],
 			ball: id === "pc" ? pcBall : () => ball,
 			fit: fits.get(id) ?? 1,
+			wide: WIDTHS[id] ?? 1,
 		};
 	}
 

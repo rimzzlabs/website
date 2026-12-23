@@ -39,6 +39,8 @@ export interface Target {
 	ball: () => Sphere;
 	/** Distance factor. Tall objects need more than wide ones. */
 	fit: number;
+	/** Largest width while the object spins, as a part of the ball. */
+	wide: number;
 }
 
 interface Grip extends Target {
@@ -105,8 +107,14 @@ function createGripState(target: Target): Grip {
 	};
 }
 
-/** Holds objects in front of the camera. The object turns; the camera does not move. */
-export function createGrip(camera: PerspectiveCamera) {
+/**
+ * Holds objects in front of the camera. The object turns; the camera does not move.
+ * `getFreeAspect` gives the shape of the area that the specs leave free.
+ */
+export function createGrip(
+	camera: PerspectiveCamera,
+	getFreeAspect: () => number,
+) {
 	let grips: readonly Grip[] = [];
 
 	/** The object that the pointer moves: a part before the PC. */
@@ -166,7 +174,7 @@ export function createGrip(camera: PerspectiveCamera) {
 		const half = MathUtils.degToRad(camera.fov / 2);
 		return (
 			(grip.ball().radius / Math.sin(half)) *
-			Math.max(grip.fit, 1 / camera.aspect)
+			Math.max(grip.fit, 1 / camera.aspect, grip.wide / getFreeAspect())
 		);
 	}
 

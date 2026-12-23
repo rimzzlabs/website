@@ -47,3 +47,10 @@ export const STANDS: Record<string, Quaternion> = {
 	// Fans to the eye, the RADEON edge up, the bracket on the left.
 	pc_gpu: around([0, 0, 1], -90).multiply(around([1, 0, 0], -90)),
 };
+
+/** Upright objects are not as wide as the ball around them: width while they turn, as a part of the ball. */
+export const WIDTHS: Record<string, number> = {
+	pc: 0.75,
+	iphone: 0.5,
+	redmi: 0.5,
+};
