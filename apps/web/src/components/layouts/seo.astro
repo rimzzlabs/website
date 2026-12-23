@@ -8,9 +8,12 @@ import {
   LOCALES,
   type Locale,
   localizePath,
-  stripLocale,
 } from "@rimzzlabs/i18n/config";
 import { SEO, type SEOProps } from "astro-seo";
+import {
+  getNavigationLinks,
+  isCurrentLink,
+} from "@/components/layouts/navigation-links";
 import potrait from "@/assets/images/potrait.png";
 import { toMarkdownPath } from "@/lib/agent/markdown-path";
 import { ogImagePath } from "@/lib/og/paths";
@@ -116,13 +119,16 @@ function toBreadcrumbList(
 }
 
 function breadcrumbNodes() {
-  const path = stripLocale(pathname);
-  if (!path.startsWith("/notes/")) return [];
+  // The section of the main navigation that holds this page.
+  const section = getNavigationLinks(locale).find(
+    (link) => link.id !== "home" && isCurrentLink(link.href, pathname),
+  );
+  if (!section) return [];
   const crumbs = [
     { name: t.nav.home, url: toAbsolute(homePath) },
-    { name: t.nav.notes, url: toAbsolute(notesPath) },
+    { name: section.label, url: toAbsolute(section.href) },
   ];
-  if (path === "/notes/") return [toBreadcrumbList(crumbs)];
+  if (pathname === section.href) return [toBreadcrumbList(crumbs)];
   return [toBreadcrumbList([...crumbs, { name: title, url: canonical }])];
 }
 
