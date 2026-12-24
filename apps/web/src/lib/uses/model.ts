@@ -22,6 +22,16 @@ export function prepareMaterials(root: Object3D, anisotropy: number) {
 		object.receiveShadow = material.name !== "Glass";
 		if (material.map) material.map.anisotropy = anisotropy;
 		if (material.emissiveMap) material.emissiveMap.anisotropy = anisotropy;
+		// The key light is one strong lamp. On smooth glass it turns the full screen white
+		// at some angles. Real screens have a coating against this.
+		if (material.emissiveMap || material.name === "Bezel")
+			material.roughness = 1;
+		// A screen picture always wins from the glass directly behind it.
+		if (material.emissiveMap) {
+			material.polygonOffset = true;
+			material.polygonOffsetFactor = -2;
+			material.polygonOffsetUnits = -2;
+		}
 		if (!material.transparent) return;
 		// Perforated steel writes depth, so parts behind it still sort correctly. Labels sit on surfaces and must not.
 		const isMesh = material.name === "CaseMesh";

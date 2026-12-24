@@ -7,6 +7,11 @@ Each entry says what was decided, why, and what was rejected. The newest entry i
 - **Full screen:** touch screens have a button that opens the 3D view over the full page. In the page, a vertical swipe must scroll, so a finger can turn the desk only to the sides. In full screen the page does not scroll, so one finger turns the desk in every direction. The rest of the page is inert until the visitor closes it. Rejected: the Fullscreen API of the browser, because Safari on the iPhone allows it only for videos. Rejected: a desk in the page that takes every swipe, because visitors could not scroll past it. Rejected: full screen by itself on a tap, because a visitor who only wants to look at one item did not ask for it.
 - **Two fingers move the view:** the point between the fingers stays under them, also when they move. Before, the zoom started at that point but did not follow it.
 
+## 2026-12-24: no lamp reflection on the 3D screens
+
+- **Screens do not reflect the key light:** the viewer sets screens and their black glass to fully rough. The key light is one strong lamp, so smooth glass turned the full laptop screen white at some angles. It looked like lightning while the desk turned. Rejected: a weaker key light, because the desk and the white case then look flat.
+- **Depth range per view:** the near plane of the camera follows the distance to the object. Thin layers, such as a screen 0.06 mm above its glass, then keep their order.
+
 ## 2026-12-23: breadcrumb data for the main pages
 
 - **Breadcrumbs:** each page in the main navigation has a `BreadcrumbList` for search engines, with the label from the navigation. Before, only the notes had one. It helps Google show the place of a page in the site. Google chooses the sitelinks below the home result by itself, so this does not guarantee a place there. Rejected: a visible breadcrumb on these pages, because they are one level deep and the navigation already marks the current page.
