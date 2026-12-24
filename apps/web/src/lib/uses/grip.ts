@@ -65,6 +65,9 @@ export interface ZoomStep {
 	/** Pointer place in the frame, from -1 to 1. Outside the frame it is larger. */
 	x: number;
 	y: number;
+	/** How far two fingers moved together, in the same units. The object follows them. */
+	moveX?: number;
+	moveY?: number;
 }
 
 function isContactShadow(object: Object3D) {
@@ -190,12 +193,13 @@ export function createGrip(
 			ZOOM_MIN,
 			step.stopAtNormal ? Math.max(1, before) : ZOOM_MAX,
 		);
-		const reach =
-			Math.tan(MathUtils.degToRad(camera.fov / 2)) *
-			distanceOf(grip) *
-			(grip.zoomGoal - before);
-		grip.panGoal.x += step.x * camera.aspect * reach;
-		grip.panGoal.y += step.y * reach;
+		const full =
+			Math.tan(MathUtils.degToRad(camera.fov / 2)) * distanceOf(grip);
+		const reach = full * (grip.zoomGoal - before);
+		const move = full * before;
+		grip.panGoal.x +=
+			(step.x * reach + (step.moveX ?? 0) * move) * camera.aspect;
+		grip.panGoal.y += step.y * reach + (step.moveY ?? 0) * move;
 		// At normal size the object is centred again.
 		grip.panGoal.clampLength(
 			0,

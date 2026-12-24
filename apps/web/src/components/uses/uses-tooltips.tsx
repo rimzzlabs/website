@@ -89,7 +89,7 @@ export function SpecsTooltip(props: SpecsTooltipProps) {
 		<div
 			className={cn(
 				SURFACE,
-				"absolute inset-x-4 top-4 z-1 mx-auto max-w-sm px-4 py-2.5 text-sm md:top-16 short:right-auto short:w-64 lg:inset-x-auto lg:top-[calc(4.5rem+var(--stage)/2)] lg:mx-0 lg:w-60 lg:-translate-y-1/2 lg:p-4",
+				"absolute inset-x-4 top-4 z-1 mx-auto max-w-sm px-4 py-2.5 text-sm md:top-16 short:right-auto short:w-64 max-lg:group-data-full/viewer:top-[max(1rem,env(safe-area-inset-top))] max-lg:group-data-full/viewer:right-20 short:group-data-full/viewer:right-auto lg:inset-x-auto lg:top-[calc(4.5rem+var(--stage)/2)] lg:mx-0 lg:w-60 lg:-translate-y-1/2 lg:p-4",
 				"lg:before:absolute lg:before:top-1/2 lg:before:size-3 lg:before:-translate-y-1/2 lg:before:rotate-45 lg:before:rounded-[2px] lg:before:bg-popover",
 				side === "right"
 					? "lg:left-[min(50%+var(--stage)*0.54,100%-16rem)] lg:before:-left-1.5"

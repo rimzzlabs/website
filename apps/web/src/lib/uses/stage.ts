@@ -24,6 +24,9 @@ const RIM_DIRECTION = new Vector3(1.4, 1.5, -1.8).normalize();
 const HAND_KEY = new Vector3(-0.5, 0.72, 0.62).normalize();
 const HAND_RIM = new Vector3(0.55, 0.5, -0.8).normalize();
 const WIDE_SHADOW = 1.25;
+/** Nothing on the desk comes this close to the camera, in metres. */
+const DESK_NEAR = 0.1;
+const HELD_NEAR_MIN = 0.005;
 /** How far the things behind each level fade out. The PC stays readable behind a part. */
 const DIM: Record<number, number> = { [HELD_LAYER]: 0.86, [PART_LAYER]: 0.72 };
 
@@ -101,8 +104,28 @@ export function createStage(scene: Scene, renderer: WebGLRenderer) {
 		aimShadow(ball.center, ball.radius * 1.15);
 	}
 
+	/**
+	 * The depth buffer is most exact when the near plane is far from the camera.
+	 * Too close, thin layers flicker: a screen is only 0.06 mm above its glass.
+	 */
+	function setNear(camera: PerspectiveCamera, near: number) {
+		camera.near = near;
+		camera.updateProjectionMatrix();
+	}
+
+	function nearOf(camera: PerspectiveCamera, ball: Sphere) {
+		// Measured along the view, because a zoomed object can be far from the middle.
+		const depth = ball.center
+			.clone()
+			.sub(camera.position)
+			.dot(camera.getWorldDirection(new Vector3()));
+		const gap = depth - ball.radius;
+		return Math.max(HELD_NEAR_MIN, gap * 0.5);
+	}
+
 	function render(camera: PerspectiveCamera, levels: readonly Level[]) {
 		renderer.clear();
+		setNear(camera, DESK_NEAR);
 		aimAtDesk();
 		camera.layers.set(0);
 		renderer.render(scene, camera);
@@ -112,6 +135,7 @@ export function createStage(scene: Scene, renderer: WebGLRenderer) {
 			renderer.render(veilScene, veilCamera);
 			renderer.clearDepth();
 			aimAtHand(level.ball, camera.quaternion);
+			setNear(camera, nearOf(camera, level.ball));
 			camera.layers.set(level.layer);
 			renderer.render(scene, camera);
 		}

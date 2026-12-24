@@ -113,6 +113,7 @@ export function useDeskViewer(options: Options) {
 		setDoor: (open: boolean) => viewerRef.current?.setDoor(open),
 		setBack: (open: boolean) => viewerRef.current?.setBack(open),
 		setApart: (apart: boolean) => viewerRef.current?.setApart(apart),
+		setFullScreen: (full: boolean) => viewerRef.current?.setFullScreen(full),
 		setTeardown: (amount: number) => viewerRef.current?.setTeardown(amount),
 	};
 }

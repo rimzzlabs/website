@@ -319,6 +319,8 @@ export const en = {
 			hints: {
 				desk: "Point at something to see what it is. Click to pick it up.",
 				deskTouch: "Tap something to pick it up. The full list is below.",
+				fullTouch:
+					"One finger turns the desk. Two fingers zoom and move it. Tap something to pick it up.",
 				pc: "Click a part, the glass, or the back panel. Drag to spin, scroll or pinch to zoom.",
 				pcTouch: "Tap a part, the glass, or the back panel. Swipe to spin.",
 				apart:
@@ -331,6 +333,8 @@ export const en = {
 			load: "Load the 3D desk ({size} MB)",
 			dataSaver: "Your browser saves data, so the 3D desk waits for you.",
 			error: "The 3D desk did not load. The full list is below.",
+			openFullScreen: "Full screen",
+			closeFullScreen: "Close full screen",
 			backToDesk: "Back to the desk",
 			backToPc: "Back to the PC",
 			openDoor: "Open glass door",

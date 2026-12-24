@@ -102,6 +102,8 @@ export interface Viewer {
 	setBack: (open: boolean) => void;
 	setApart: (apart: boolean) => void;
 	setTeardown: (amount: number) => void;
+	/** In full screen no page scrolls behind the desk, so a finger turns it in every direction. */
+	setFullScreen: (full: boolean) => void;
 	project: (id: string) => ScreenBounds | null;
 	dispose: () => void;
 }
@@ -205,6 +207,7 @@ export async function createViewer(
 	const deskZoom = createDeskZoom(camera, controls.target);
 
 	let view: View = { name: "desk" };
+	let isFullScreen = false;
 	const pcState: PcState = { doorOpen: false, backOpen: false, apart: false };
 	let amount = 0;
 	let door = 0;
@@ -333,10 +336,20 @@ export async function createViewer(
 		if (!pcState.apart) scrubbing = false;
 		grip.hold(targetsFor(next).filter((target) => target !== null));
 		controls.enabled = next.name === "desk";
-		// On the desk, vertical swipes belong to the page.
-		canvas.style.touchAction = next.name === "desk" ? "pan-y" : "none";
+		updateTouchAction();
 		needsFrame = true;
 		announce();
+	}
+
+	/** On the desk in the page, vertical swipes scroll the page. */
+	function updateTouchAction() {
+		canvas.style.touchAction =
+			view.name === "desk" && !isFullScreen ? "pan-y" : "none";
+	}
+
+	function setFullScreen(full: boolean) {
+		isFullScreen = full;
+		updateTouchAction();
 	}
 
 	function goBack() {
@@ -615,6 +628,7 @@ export async function createViewer(
 	function zoomAt(step: ZoomStep) {
 		if (view.name === "desk") deskZoom.zoomAt(step);
 		else grip.zoomAt(step);
+		needsFrame = true;
 	}
 
 	const gestures = attachGestures(canvas, {
@@ -696,6 +710,7 @@ export async function createViewer(
 			setBack,
 			setApart,
 			setTeardown,
+			setFullScreen,
 			project,
 			dispose,
 		},
